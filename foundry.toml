@@ -1,0 +1,40 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+auto_detect_remappings = false
+remappings = ["@uniswap/v4-core/=lib/v4-core/", "@openzeppelin/uniswap-hooks/=lib/uniswap-hooks/", "forge-std/=lib/v4-core/lib/forge-std/src/", "solmate/=lib/v4-core/lib/solmate/", "@openzeppelin/contracts/=lib/v4-core/lib/openzeppelin-contracts/contracts/"]
+fs_permissions = [
+  { access = "read", path = "out" },
+  { access = "read", path = "data/derived" },
+  { access = "read", path = "test/vectors" },
+  { access = "read-write", path = "data/results" },
+]
+
+[profile.default.fuzz]
+runs = 256
+
+[profile.default.invariant]
+runs = 64
+depth = 100
+fail_on_revert = false
+
+# Full-tape replay: FOUNDRY_PROFILE=replay RUN_ID=full forge test --match-contract ReplayFull -vv
+[profile.replay]
+gas_limit = "18446744073709551615"
+memory_limit = 536870912
+
+# Pre-submission invariant run: FOUNDRY_PROFILE=deep forge test --match-path 'test/invariant/*'
+[profile.deep.invariant]
+runs = 512
+depth = 300
+fail_on_revert = false
+
+[fmt]
+line_length = 120
