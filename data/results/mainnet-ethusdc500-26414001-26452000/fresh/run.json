@@ -1,0 +1,85 @@
+{
+  "config": {
+    "clampXWad": "50000000000000000",
+    "curatorCapWad": "500000000000000000",
+    "demoteThresholdWad": "100000000000000000",
+    "entryPriorWad": "250000000000000000",
+    "epochLength": 14400,
+    "etaWad": "2482200000000000000",
+    "maxCentreDistanceTicks": 1000,
+    "maxDeviationTicks": 150,
+    "maxShiftPerEpochTicks": 1500,
+    "minStakeShares": "232418108753",
+    "minWidthTicks": 60,
+    "moveCooldown": 3600,
+    "passiveFloorWad": "200000000000000000",
+    "passiveLower": -887270,
+    "passiveUpper": 887270,
+    "perfFeeBps": 1000,
+    "rebalanceBandBps": 50,
+    "slashBps": 5000,
+    "twapWindow": 1800,
+    "unstakeDelayEpochs": 2
+  },
+  "counts": {
+    "demotions": 0,
+    "longest_settle_delay_seconds": 156,
+    "moves_accepted": 62,
+    "moves_refused_code_1": 0,
+    "moves_refused_code_2": 3,
+    "moves_refused_code_3": 2,
+    "moves_refused_code_4": 0,
+    "moves_refused_code_5": 0,
+    "moves_refused_deliberate": 5,
+    "moves_submitted": 67,
+    "settle_retries_oracle_not_ready": 0,
+    "settle_retries_price_deviation": 0,
+    "settlements": 31,
+    "swaps_replayed": 9428,
+    "swaps_skipped_equal_price": 0
+  },
+  "curators": {
+    "1": {
+      "curator_id": 1,
+      "label": "Steady: wide and patient",
+      "sleeve": 1,
+      "width": 1220
+    },
+    "2": {
+      "curator_id": 2,
+      "label": "Set and forget: the typical LP",
+      "sleeve": 2,
+      "width": 1220
+    },
+    "3": {
+      "curator_id": 3,
+      "label": "Reckless: narrow and chasing",
+      "sleeve": 3,
+      "width": 60
+    }
+  },
+  "dataset": "mainnet-ethusdc500-26414001-26452000",
+  "forge_version": "forge Version: 1.5.0-stable",
+  "gas": {
+    "set_range_max": 311939,
+    "set_range_median": 236543,
+    "set_range_min": 152800,
+    "settle_max": 1036048,
+    "settle_median": 426045,
+    "settle_min": 345352
+  },
+  "git_commit": "084a2054dcd1b90e5a96309b48ab2ac8f0c73e76",
+  "liquidity_share": {
+    "max_wad": "52884710132842321",
+    "mean_wad": "12803705409291620"
+  },
+  "row_from": 0,
+  "row_to": 9428,
+  "run_id": "fresh",
+  "seed": {
+    "shares": "23241810875305",
+    "value_token1_raw": "2000000000"
+  },
+  "swaps_sha256": "4c7a26159f585defa36a8244e54229e2424564d2f8fcb285b93343978e569f75",
+  "tape_bin_sha256": "0x99814d2a9a62a240db82d5d5be6f3ec30a4e8a07c5cef16c172be8a8080a15d0"
+}

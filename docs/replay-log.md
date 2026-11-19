@@ -54,3 +54,16 @@ Parameters and curator rules are frozen at the values above (spec §6.13 "Replay
   returned to the others, and every deliberate out-of-mandate move was refused. The sweep shows faster learning
   would not have rescued this month, because all three curators lost together.
 
+
+## 2026-11-20 — `fresh` (dataset B, after the freeze)
+
+- Dataset `mainnet-ethusdc500-26414001-26452000`: blocks 26,414,001–26,452,000 (2026-11-14 to 2026-11-19), 9,429 swaps, fetched after the freeze,
+  pinned, and cross-checked against a second operator (0 missing, 0 extra, 0 different). The curators keep their
+  frozen calibration from dataset A (widths 1,220 / 1,220 / 60); dataset B's own LP widths are not used.
+- Result: vault -1.87%, passive sleeve -1.51%, standalone
+  full-range LP -1.51%; Steady -0.20%, Drifter
+  -0.40%, Reckless -6.28%; no demotion. Vault liquidity at most
+  5.29% of the real pool's.
+- Reading: out of sample, two of the three curators beat passive, but the reckless curator's loss outweighed them at
+  the slow learning rate, so the vault again trails passive, by a smaller margin.
+

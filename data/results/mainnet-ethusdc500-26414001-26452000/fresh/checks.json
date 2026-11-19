@@ -1,0 +1,32 @@
+{
+  "conservation": {
+    "max_abs_unit_difference": 4,
+    "ok": true,
+    "settlements": 31
+  },
+  "dataset": "mainnet-ethusdc500-26414001-26452000",
+  "must_pass": true,
+  "passive_model": {
+    "epochs_compared": 30,
+    "max_relative_error": 2.2271923191468345e-08,
+    "ok": true
+  },
+  "run": "fresh",
+  "standalone_passive_lp": {
+    "final_value_token1_raw": "1959413859",
+    "initial_value_token1_raw": "1989549654",
+    "ok": true,
+    "return": -0.015147043422320134
+  },
+  "tick_math": {
+    "inconsistent": 0,
+    "ok": true,
+    "rows": 9429
+  },
+  "weights": {
+    "epochs": 31,
+    "max_abs_error_wad": 3,
+    "ok": true,
+    "score_record_recurrence_errors": 0
+  }
+}

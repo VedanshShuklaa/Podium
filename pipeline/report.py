@@ -334,14 +334,18 @@ def runs_block(dataset: str) -> str:
                                                 key=lambda n: float(n.split("-")[-1]))
     out = ["| Run | Rows | Vault | Passive sleeve | Standalone passive LP | Best curator | Demotions |",
            "|---|---|---|---|---|---|---|"]
-    for r in order:
-        f = base / r / "summary.json"
+    paths = [base / r / "summary.json" for r in order]
+    paths += sorted(p for p in (common.DATA / "results").glob("*/fresh/summary.json"))
+    for f in paths:
+        r = f.parent.name
         if not f.exists():
             continue
         s = json.loads(f.read_text())
         best = max(s["curators"][1:], key=lambda c: c["return"])
         name = {"dev": "`dev` (tuning allowed)", "holdout": "`holdout` (after the freeze)",
-                "full": "`full` (headline)"}.get(r, f"`{r}` (learning rate × {r.split('-')[-1]})")
+                "full": "`full` (headline)",
+                "fresh": f"`fresh` (dataset B, fetched after the freeze: `{f.parent.parent.name}`)"}.get(
+            r, f"`{r}` (learning rate × {r.split('-')[-1]})")
         lp = s["standalone_passive_lp_return"]["value"]
         out.append(f"| {name} | {s['rows'][0]:,}–{s['rows'][1]:,} | {s['vault_return']['value'] * 100:+.2f}% | "
                    f"{s['passive_return']['value'] * 100:+.2f}% | {(lp or 0) * 100:+.2f}% | "
