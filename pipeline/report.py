@@ -271,7 +271,8 @@ def readme_table(s: dict) -> str:
         f"| Worst-case regret bound | {s['regret_bound']['value']:.4f} (log; {s['regret_bound']['source']}) |",
         f"| Moves accepted / refused | {s['moves']['value']['accepted']} / "
         f"{sum(s['moves']['value']['refused_by_reason'].values())} "
-        f"(refusals by rule: {s['moves']['value']['refused_by_reason']}) |",
+        "(" + ", ".join(f"rule {k}: {v}" for k, v in sorted(s['moves']['value']['refused_by_reason'].items()))
+        + f"; {s['moves']['value']['deliberate_refusals']} were deliberate tests) |",
         f"| Demotions | {s['demotions']['value']} |",
         f"| Vault liquidity / real pool liquidity | mean {s['liquidity_share']['value']['mean'] * 100:.2f}%, "
         f"max {s['liquidity_share']['value']['max'] * 100:.2f}% |",
@@ -282,6 +283,81 @@ def readme_table(s: dict) -> str:
         f"{s['scale']['value']['settlements']} settlements, {s['scale']['value']['tests']} tests |",
     ]
     return "\n".join(lines)
+
+
+def realstats_block(dataset: str) -> str:
+    lp = json.loads((common.derived_dir(dataset) / "lp_behaviour.json").read_text())
+    days = lp["span_seconds"] / 86400
+    w = lp["added_width_ticks"]
+    return "\n".join([
+        f"- **{lp['swaps']:,} swaps** and **{int(lp['volume_token1_raw']) / 1e12:,.1f}M USDC** of volume passed through "
+        f"the mainnet v4 ETH/USDC 0.05% pool in **{days:.1f} days**.",
+        f"- In the same window **{lp['positions_touched']} positions** were touched in "
+        f"**{lp['liquidity_transactions']} liquidity transactions**, and only **{lp['same_tx_remove_and_add']}** of those "
+        "transactions removed and re-added liquidity in the same transaction (a rebalance done in two transactions is "
+        "not counted).",
+        f"- Real LPs chose ranges **{w['p10']} ticks** wide at the 10th percentile, **{w['p50']:,}** at the median and "
+        f"**{w['p90']:,}** at the 90th ({w['n']} additions).",
+        f"- The largest one-hour move was a log change of **{lp['largest_hourly_log_move'] * 100:.1f}%** "
+        f"({(math.exp(lp['largest_hourly_log_move']) - 1) * 100:.1f}% in price).",
+        "",
+        "Generated from `data/derived/<dataset>/lp_behaviour.json` (definitions inside) by `make report`.",
+    ])
+
+
+def gas_block(dataset: str) -> str | None:
+    g = common.DATA / "results" / "gas.json"
+    if not g.exists():
+        return None
+    gas = json.loads(g.read_text())
+    lp = json.loads((common.derived_dir(dataset) / "lp_behaviour.json").read_text())
+    eth = _price_usd(int(lp["median_sqrt_price_x96"]))
+    usd = lambda n, fee: n * int(fee) / 1e18 * eth
+    rows = [("`afterSwap` overhead per swap", gas["after_swap_overhead"]),
+            ("`deposit` with four sleeves", gas["deposit_4_sleeves"]),
+            ("`withdraw` with four sleeves", gas["withdraw_4_sleeves"]),
+            ("`setRange`", gas["set_range"]),
+            ("`settle()` with four sleeves", gas["settle_4_sleeves"]),
+            ("`settle()` with six sleeves", gas["settle_6_sleeves"])]
+    out = ["| Operation | Gas | At the window's median / p90 base fee |", "|---|---|---|"]
+    for name, n in rows:
+        out.append(f"| {name} | {n:,} | ${usd(n, lp['base_fee_wei']['p50']):.3f} / "
+                   f"${usd(n, lp['base_fee_wei']['p90']):.3f} |")
+    out += ["", f"Measured by `forge test --match-test test_gasReport` (written to `data/results/gas.json`); dollars at "
+            f"the tape's median ETH price, ${eth:,.0f}. Reported, not asserted."]
+    return "\n".join(out)
+
+
+def runs_block(dataset: str) -> str:
+    base = common.DATA / "results" / dataset
+    order = ["dev", "holdout", "full"] + sorted((p.name for p in base.glob("sweep-eta-*")),
+                                                key=lambda n: float(n.split("-")[-1]))
+    out = ["| Run | Rows | Vault | Passive sleeve | Standalone passive LP | Best curator | Demotions |",
+           "|---|---|---|---|---|---|---|"]
+    for r in order:
+        f = base / r / "summary.json"
+        if not f.exists():
+            continue
+        s = json.loads(f.read_text())
+        best = max(s["curators"][1:], key=lambda c: c["return"])
+        name = {"dev": "`dev` (tuning allowed)", "holdout": "`holdout` (after the freeze)",
+                "full": "`full` (headline)"}.get(r, f"`{r}` (learning rate × {r.split('-')[-1]})")
+        lp = s["standalone_passive_lp_return"]["value"]
+        out.append(f"| {name} | {s['rows'][0]:,}–{s['rows'][1]:,} | {s['vault_return']['value'] * 100:+.2f}% | "
+                   f"{s['passive_return']['value'] * 100:+.2f}% | {(lp or 0) * 100:+.2f}% | "
+                   f"{best['label'].split(':')[0]} {best['return'] * 100:+.2f}% | {s['demotions']['value']} |")
+    out += ["", "Each row: `make replay RUN=<run>`, `make reference RUN=<run>`, `make report RUN=<run>`; figures from "
+            "that run's `summary.json`, over its first-to-last settlement window."]
+    return "\n".join(out)
+
+
+def _fill(text: str, name: str, body: str) -> str:
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    if start not in text or end not in text:
+        return text
+    pre, rest = text.split(start, 1)
+    _, post = rest.split(end, 1)
+    return pre + start + "\n" + body + "\n" + end + post
 
 
 def main(argv=None) -> int:
@@ -300,12 +376,14 @@ def main(argv=None) -> int:
     readme = common.ROOT / "README.md"
     if a.run == HEADLINE_RUN and readme.exists():
         text = readme.read_text()
-        start, end = "<!-- results:start -->", "<!-- results:end -->"
-        if start in text and end in text:
-            pre, rest = text.split(start, 1)
-            _, post = rest.split(end, 1)
-            readme.write_text(pre + start + "\n" + readme_table(s) + "\n" + end + post)
-            print("README results table updated")
+        text = _fill(text, "results", readme_table(s))
+        text = _fill(text, "realstats", realstats_block(a.dataset))
+        text = _fill(text, "runs", runs_block(a.dataset))
+        gb = gas_block(a.dataset)
+        if gb:
+            text = _fill(text, "gas", gb)
+        readme.write_text(text)
+        print("README generated blocks updated")
     print(json.dumps({k: s[k] for k in ("vault_return", "passive_return", "standalone_passive_lp_return",
                                         "measured_regret", "regret_bound")}, indent=1))
     return 0
