@@ -29,3 +29,28 @@ holdout rows 29,704–47,255 (split at 2026-11-04T00:00:00Z).
 
 Parameters and curator rules are frozen at the values above (spec §6.13 "Replay" column, bots as in
 `src/demo/bots/`). The `holdout`, `full` and `sweep-eta-*` runs below come from commits after this entry.
+
+## 2026-11-20 — harness fix after the freeze (no parameter or rule change)
+
+- The first `full` attempt stopped when the reckless curator was demoted: the harness kept asking the demoted
+  sleeve to make its daily out-of-mandate move, and the hook answered `SleeveNotActive`, which the harness
+  treats as fatal. Fix (test code only, commit "fix(replay): stop poking curators whose sleeve was demoted or
+  exited"): the harness no longer pokes or prods a sleeve that is not Active. Hook, parameters and bot rules
+  are unchanged; every run below was re-made from that commit.
+
+## 2026-11-20 — `holdout`, `full` and `sweep-eta-*` (after the freeze)
+
+- `holdout` (rows 29,704–47,255): vault -10.75%, passive sleeve -8.01%,
+  standalone full-range LP -8.08%; Steady -14.04%,
+  Drifter -14.45%, Reckless -15.08%; no demotion.
+- `full` (rows 0–47,255, the headline): vault -13.30%, passive sleeve -10.74%,
+  standalone full-range LP -11.57%; Steady -15.70%,
+  Drifter -15.07%, Reckless -14.12% and demoted. Measured regret
+  0.0290 against a bound of 1.111.
+- Reading, published as it came out (spec §10.6 rule 3): in a month where ETH fell about 21%, every scripted
+  curator — each concentrated, so each bought ETH all the way down — did worse than full-range passive, and with
+  the tuned learning rate the vault kept 20–45% of its capital with them. The vault therefore trails both passive
+  benchmarks. The mechanisms did what they are for: the reckless curator was demoted and slashed, its capital
+  returned to the others, and every deliberate out-of-mandate move was refused. The sweep shows faster learning
+  would not have rescued this month, because all three curators lost together.
+

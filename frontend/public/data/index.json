@@ -1,8 +1,40 @@
 {
   "runs": [
     {
+      "id": "full",
+      "label": "Full tape (headline)"
+    },
+    {
       "id": "dev",
       "label": "Development part"
+    },
+    {
+      "id": "holdout",
+      "label": "Holdout part (after the freeze)"
+    },
+    {
+      "id": "sweep-eta-0",
+      "label": "sweep-eta-0"
+    },
+    {
+      "id": "sweep-eta-0.5",
+      "label": "sweep-eta-0.5"
+    },
+    {
+      "id": "sweep-eta-1",
+      "label": "sweep-eta-1"
+    },
+    {
+      "id": "sweep-eta-2",
+      "label": "sweep-eta-2"
+    },
+    {
+      "id": "sweep-eta-4",
+      "label": "sweep-eta-4"
+    },
+    {
+      "id": "sweep-eta-8",
+      "label": "sweep-eta-8"
     }
   ]
 }

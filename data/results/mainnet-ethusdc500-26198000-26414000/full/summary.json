@@ -1,0 +1,168 @@
+{
+  "best_in_hindsight": {
+    "source": "largest product of growth_wad per sleeve",
+    "value": "Passive (full range)"
+  },
+  "checks": {
+    "conservation": true,
+    "passive_model": true,
+    "standalone_passive_lp": true,
+    "tick_math": true,
+    "weights": true
+  },
+  "curators": [
+    {
+      "curator_id": 0,
+      "demoted_at_epoch": null,
+      "epochs_scored": 178,
+      "fee_shares": "0",
+      "final_record": 0.0,
+      "final_weight": 0.6954750827182676,
+      "label": "Passive (full range)",
+      "max_drawdown": 0.0,
+      "mean_idle_share": 0.03436149662190057,
+      "mean_weight": 0.6054745292583854,
+      "moves_accepted": 0,
+      "moves_refused": {},
+      "return": -0.10741756622857679,
+      "sleeve": 0,
+      "status": "Active"
+    },
+    {
+      "curator_id": 1,
+      "demoted_at_epoch": null,
+      "epochs_scored": 178,
+      "fee_shares": "7159824360",
+      "final_record": -0.05720636275426857,
+      "final_weight": 0.150852598253512,
+      "label": "Steady: wide and patient",
+      "max_drawdown": 0.08010789558944931,
+      "mean_idle_share": 0.008255215174555434,
+      "mean_weight": 0.15288392893442238,
+      "moves_accepted": 23,
+      "moves_refused": {},
+      "return": -0.15704589891887732,
+      "sleeve": 1,
+      "status": "Active"
+    },
+    {
+      "curator_id": 2,
+      "demoted_at_epoch": null,
+      "epochs_scored": 178,
+      "fee_shares": "7112231985",
+      "final_record": -0.049745502480197254,
+      "final_weight": 0.15367231902822032,
+      "label": "Set and forget: the typical LP",
+      "max_drawdown": 0.0724852177994293,
+      "mean_idle_share": 0.20882571892758056,
+      "mean_weight": 0.15270775468245423,
+      "moves_accepted": 0,
+      "moves_refused": {},
+      "return": -0.1507332164148314,
+      "sleeve": 2,
+      "status": "Active"
+    },
+    {
+      "curator_id": 3,
+      "demoted_at_epoch": 125,
+      "epochs_scored": 125,
+      "fee_shares": "0",
+      "final_record": -0.11630573542624176,
+      "final_weight": 0.0,
+      "label": "Reckless: narrow and chasing",
+      "max_drawdown": 0.11630573542624176,
+      "mean_idle_share": 0.007086350731046197,
+      "mean_weight": 0.08893378712473796,
+      "moves_accepted": 198,
+      "moves_refused": {
+        "2": 11,
+        "3": 10
+      },
+      "return": -0.1412119746706273,
+      "sleeve": 3,
+      "status": "Demoted"
+    }
+  ],
+  "dataset": "mainnet-ethusdc500-26198000-26414000",
+  "demotions": {
+    "source": "run.json counts.demotions",
+    "value": 1
+  },
+  "gas": {
+    "source": "run.json gas; lp_behaviour.json base_fee_wei and median price",
+    "value": {
+      "eth_usd": 2295.653625295795,
+      "set_range_median": 238985,
+      "settle_median": 421128,
+      "settle_usd_at_median_base_fee": 0.06245148813863423,
+      "settle_usd_at_p90_base_fee": 0.3315077802378889
+    }
+  },
+  "liquidity_share": {
+    "source": "run.json liquidity_share (vault active liquidity / real active liquidity)",
+    "value": {
+      "max": 0.015914766756156436,
+      "mean": 0.004790489741703301
+    }
+  },
+  "measured_regret": {
+    "source": "ln(best sleeve growth) - ln(vault growth)",
+    "unit": "log units",
+    "value": 0.029047121469727447
+  },
+  "moves": {
+    "source": "moves.csv",
+    "value": {
+      "accepted": 221,
+      "deliberate_refusals": 21,
+      "refused_by_reason": {
+        "2": 11,
+        "3": 10
+      },
+      "submitted": 242
+    }
+  },
+  "passive_return": {
+    "source": "sleeves.csv sleeve 0: product of growth_wad, minus 1",
+    "value": -0.10741756622857679
+  },
+  "regret_bound": {
+    "source": "2 * clampX * sqrt(T ln N / 2), T=178, N=4",
+    "unit": "log units",
+    "value": 1.110766393710533
+  },
+  "rows": [
+    0,
+    47255
+  ],
+  "run": "full",
+  "scale": {
+    "source": "run.json counts; test functions in test/ and pipeline/tests/",
+    "value": {
+      "settlements": 179,
+      "swaps_replayed": 47255,
+      "tests": 118
+    }
+  },
+  "settle_retries": {
+    "longest_delay_seconds": 1416,
+    "price_deviation": 0
+  },
+  "standalone_passive_lp_return": {
+    "source": "checks.json: full-range LP from the tape alone (sim/checks.py)",
+    "value": -0.1157140115371077
+  },
+  "swaps_sha256": "a9a8a605a2876206584d296c9b092bd81cc172e8a57ee9ef48f9eccb0d1a30d6",
+  "tape_bin_sha256": "0xca28e55bae8aa053165deeb3984923998d3945e17542b6f84fe40c68f1484bf9",
+  "vault_return": {
+    "source": "epochs.csv: product of vault_growth_wad after the first settlement, minus 1",
+    "value": -0.13297158455660207
+  },
+  "window": {
+    "source": "epochs.csv settle_ts of the first and last settlement: every figure uses this window",
+    "value": [
+      1792082891,
+      1794663959
+    ]
+  }
+}

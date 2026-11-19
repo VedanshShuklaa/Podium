@@ -68,7 +68,7 @@
     "settle_median": 441228,
     "settle_min": 364636
   },
-  "git_commit": "4f2a590dcb3543086cffce6ac042716897f2ac22",
+  "git_commit": "6ef0a3fdc27ea46430cbe4de68507615ecda2245",
   "liquidity_share": {
     "max_wad": "15914766760186899",
     "mean_wad": "6742884254443753"

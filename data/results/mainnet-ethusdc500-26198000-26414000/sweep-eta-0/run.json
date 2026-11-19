@@ -1,0 +1,85 @@
+{
+  "config": {
+    "clampXWad": "50000000000000000",
+    "curatorCapWad": "500000000000000000",
+    "demoteThresholdWad": "100000000000000000",
+    "entryPriorWad": "250000000000000000",
+    "epochLength": 14400,
+    "etaWad": "0",
+    "maxCentreDistanceTicks": 1000,
+    "maxDeviationTicks": 150,
+    "maxShiftPerEpochTicks": 1500,
+    "minStakeShares": "206083264665",
+    "minWidthTicks": 60,
+    "moveCooldown": 3600,
+    "passiveFloorWad": "200000000000000000",
+    "passiveLower": -887270,
+    "passiveUpper": 887270,
+    "perfFeeBps": 1000,
+    "rebalanceBandBps": 50,
+    "slashBps": 5000,
+    "twapWindow": 1800,
+    "unstakeDelayEpochs": 2
+  },
+  "counts": {
+    "demotions": 1,
+    "longest_settle_delay_seconds": 1416,
+    "moves_accepted": 222,
+    "moves_refused_code_1": 0,
+    "moves_refused_code_2": 11,
+    "moves_refused_code_3": 10,
+    "moves_refused_code_4": 0,
+    "moves_refused_code_5": 0,
+    "moves_refused_deliberate": 21,
+    "moves_submitted": 243,
+    "settle_retries_oracle_not_ready": 0,
+    "settle_retries_price_deviation": 0,
+    "settlements": 179,
+    "swaps_replayed": 47255,
+    "swaps_skipped_equal_price": 0
+  },
+  "curators": {
+    "1": {
+      "curator_id": 1,
+      "label": "Steady: wide and patient",
+      "sleeve": 1,
+      "width": 1220
+    },
+    "2": {
+      "curator_id": 2,
+      "label": "Set and forget: the typical LP",
+      "sleeve": 2,
+      "width": 1220
+    },
+    "3": {
+      "curator_id": 3,
+      "label": "Reckless: narrow and chasing",
+      "sleeve": 3,
+      "width": 60
+    }
+  },
+  "dataset": "mainnet-ethusdc500-26198000-26414000",
+  "forge_version": "forge Version: 1.5.0-stable",
+  "gas": {
+    "set_range_max": 317069,
+    "set_range_median": 239027,
+    "set_range_min": 144072,
+    "settle_max": 1116185,
+    "settle_median": 416545,
+    "settle_min": 291924
+  },
+  "git_commit": "6ef0a3fdc27ea46430cbe4de68507615ecda2245",
+  "liquidity_share": {
+    "max_wad": "17462112145702216",
+    "mean_wad": "5156577057382588"
+  },
+  "row_from": 0,
+  "row_to": 47255,
+  "run_id": "sweep-eta-0",
+  "seed": {
+    "shares": "20608326466518",
+    "value_token1_raw": "2000000000"
+  },
+  "swaps_sha256": "a9a8a605a2876206584d296c9b092bd81cc172e8a57ee9ef48f9eccb0d1a30d6",
+  "tape_bin_sha256": "0xca28e55bae8aa053165deeb3984923998d3945e17542b6f84fe40c68f1484bf9"
+}

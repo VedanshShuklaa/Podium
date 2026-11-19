@@ -1,0 +1,85 @@
+{
+  "config": {
+    "clampXWad": "50000000000000000",
+    "curatorCapWad": "500000000000000000",
+    "demoteThresholdWad": "100000000000000000",
+    "entryPriorWad": "250000000000000000",
+    "epochLength": 14400,
+    "etaWad": "2482200000000000000",
+    "maxCentreDistanceTicks": 1000,
+    "maxDeviationTicks": 150,
+    "maxShiftPerEpochTicks": 1500,
+    "minStakeShares": "209734273179",
+    "minWidthTicks": 60,
+    "moveCooldown": 3600,
+    "passiveFloorWad": "200000000000000000",
+    "passiveLower": -887270,
+    "passiveUpper": 887270,
+    "perfFeeBps": 1000,
+    "rebalanceBandBps": 50,
+    "slashBps": 5000,
+    "twapWindow": 1800,
+    "unstakeDelayEpochs": 2
+  },
+  "counts": {
+    "demotions": 0,
+    "longest_settle_delay_seconds": 444,
+    "moves_accepted": 105,
+    "moves_refused_code_1": 0,
+    "moves_refused_code_2": 5,
+    "moves_refused_code_3": 5,
+    "moves_refused_code_4": 0,
+    "moves_refused_code_5": 0,
+    "moves_refused_deliberate": 10,
+    "moves_submitted": 115,
+    "settle_retries_oracle_not_ready": 0,
+    "settle_retries_price_deviation": 0,
+    "settlements": 63,
+    "swaps_replayed": 17551,
+    "swaps_skipped_equal_price": 0
+  },
+  "curators": {
+    "1": {
+      "curator_id": 1,
+      "label": "Steady: wide and patient",
+      "sleeve": 1,
+      "width": 1220
+    },
+    "2": {
+      "curator_id": 2,
+      "label": "Set and forget: the typical LP",
+      "sleeve": 2,
+      "width": 1220
+    },
+    "3": {
+      "curator_id": 3,
+      "label": "Reckless: narrow and chasing",
+      "sleeve": 3,
+      "width": 60
+    }
+  },
+  "dataset": "mainnet-ethusdc500-26198000-26414000",
+  "forge_version": "forge Version: 1.5.0-stable",
+  "gas": {
+    "set_range_max": 312121,
+    "set_range_median": 209897,
+    "set_range_min": 131426,
+    "settle_max": 1035964,
+    "settle_median": 426872,
+    "settle_min": 338757
+  },
+  "git_commit": "6ef0a3fdc27ea46430cbe4de68507615ecda2245",
+  "liquidity_share": {
+    "max_wad": "27342475669302614",
+    "mean_wad": "6652017676535291"
+  },
+  "row_from": 29704,
+  "row_to": 47255,
+  "run_id": "holdout",
+  "seed": {
+    "shares": "20973427317973",
+    "value_token1_raw": "2000000000"
+  },
+  "swaps_sha256": "a9a8a605a2876206584d296c9b092bd81cc172e8a57ee9ef48f9eccb0d1a30d6",
+  "tape_bin_sha256": "0xca28e55bae8aa053165deeb3984923998d3945e17542b6f84fe40c68f1484bf9"
+}
