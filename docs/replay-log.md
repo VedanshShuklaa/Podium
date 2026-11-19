@@ -49,7 +49,7 @@ Parameters and curator rules are frozen at the values above (spec §6.13 "Replay
   0.0290 against a bound of 1.111.
 - Reading, published as it came out (spec §10.6 rule 3): in a month where ETH fell about 21%, every scripted
   curator — each concentrated, so each bought ETH all the way down — did worse than full-range passive, and with
-  the tuned learning rate the vault kept 20–45% of its capital with them. The vault therefore trails both passive
+  the tuned learning rate the vault kept 30–43% of its capital with them (43% at the prior, 30% at the end). The vault therefore trails both passive
   benchmarks. The mechanisms did what they are for: the reckless curator was demoted and slashed, its capital
   returned to the others, and every deliberate out-of-mandate move was refused. The sweep shows faster learning
   would not have rescued this month, because all three curators lost together.
