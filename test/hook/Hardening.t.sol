@@ -34,7 +34,9 @@ contract HardeningTest is PodiumTestBase {
         // Every entrypoint the token might try, from inside the hook's own transfer.
         bytes[3] memory attempts = [
             abi.encodeCall(PodiumHook.withdraw, (1e6, 0, 0, address(this), block.timestamp)),
-            abi.encodeCall(PodiumHook.deposit, (1e6, type(uint256).max, type(uint256).max, address(this), block.timestamp)),
+            abi.encodeCall(
+                PodiumHook.deposit, (1e6, type(uint256).max, type(uint256).max, address(this), block.timestamp)
+            ),
             abi.encodeCall(PodiumHook.settle, ())
         ];
         for (uint256 i; i < 3; ++i) {
@@ -54,7 +56,9 @@ contract HardeningTest is PodiumTestBase {
         manager.initialize(plain, START_PRICE);
         weth.approve(address(modifyLiquidityRouter), type(uint256).max);
         usdc.approve(address(modifyLiquidityRouter), type(uint256).max);
-        modifyLiquidityRouter.modifyLiquidity(plain, ModifyLiquidityParams(-887_270, 887_270, int256(seedShares), 0), "");
+        modifyLiquidityRouter.modifyLiquidity(
+            plain, ModifyLiquidityParams(-887_270, 887_270, int256(seedShares), 0), ""
+        );
         uint256 g = gasleft();
         _swapIn(plain, c - 50);
         uint256 plainSwap = g - gasleft();
@@ -135,9 +139,7 @@ contract HardeningTest is PodiumTestBase {
         swapRouter.swap(
             k,
             SwapParams({
-                zeroForOne: true,
-                amountSpecified: -int256(1e36),
-                sqrtPriceLimitX96: TickMath.getSqrtPriceAtTick(tick)
+                zeroForOne: true, amountSpecified: -int256(1e36), sqrtPriceLimitX96: TickMath.getSqrtPriceAtTick(tick)
             }),
             PoolSwapTest.TestSettings({takeClaims: false, settleUsingBurn: false}),
             ""

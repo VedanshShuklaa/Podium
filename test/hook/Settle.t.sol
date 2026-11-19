@@ -133,9 +133,8 @@ contract SettleTest is PodiumTestBase {
             i0 += s.idle0;
             i1 += s.idle1;
             // I2: the stored liquidity mirrors the PoolManager.
-            (uint128 l,,) = manager.getPositionInfo(
-                pkey.toId(), address(hook), s.tickLower, s.tickUpper, bytes32(uint256(i))
-            );
+            (uint128 l,,) =
+                manager.getPositionInfo(pkey.toId(), address(hook), s.tickLower, s.tickUpper, bytes32(uint256(i)));
             assertEq(l, s.liquidity);
         }
         // I1: claims equal the sum of idle balances (nobody gifted claims here).

@@ -312,8 +312,7 @@ abstract contract ReplayHarness is PodiumTestBase {
             uint256 before = lens.sharePrice();
             daveShares = hook.totalSupply() / 100;
             vm.prank(dave);
-            (daveIn0, daveIn1) =
-                hook.deposit(daveShares, type(uint256).max, type(uint256).max, dave, block.timestamp);
+            (daveIn0, daveIn1) = hook.deposit(daveShares, type(uint256).max, type(uint256).max, dave, block.timestamp);
             daveBlock = r.blockNumber;
             // Continuous up to rounding, which favours the vault (one raw unit per token per sleeve).
             assertGe(lens.sharePrice() + _valuationSlack(), before, "a deposit never lowers the share price");
@@ -478,7 +477,14 @@ abstract contract ReplayHarness is PodiumTestBase {
     function _sleeveTail(SleeveEvt memory e, uint256 fee) internal view returns (string memory) {
         IPodium.Sleeve memory s = hook.getSleeve(e.i);
         string memory a = string.concat(
-            vm.toString(e.growth), ",", vm.toString(e.excess), ",", vm.toString(e.score), ",", vm.toString(e.record), ","
+            vm.toString(e.growth),
+            ",",
+            vm.toString(e.excess),
+            ",",
+            vm.toString(e.score),
+            ",",
+            vm.toString(e.record),
+            ","
         );
         return string.concat(
             a,

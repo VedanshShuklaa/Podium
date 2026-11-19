@@ -27,13 +27,11 @@ library WeightMath {
 
     /// @dev Weights over the masked sleeves, normalised to `total`. Exponents are taken relative to the largest
     /// masked score, which keeps them non-positive (no overflow) and keeps precision among the sleeves compared.
-    function _raw(
-        int256[6] memory scores,
-        uint256[6] memory priors,
-        bool[6] memory mask,
-        uint256 etaWad,
-        uint256 total
-    ) private pure returns (uint256[6] memory w) {
+    function _raw(int256[6] memory scores, uint256[6] memory priors, bool[6] memory mask, uint256 etaWad, uint256 total)
+        private
+        pure
+        returns (uint256[6] memory w)
+    {
         int256 emax = type(int256).min;
         for (uint256 i; i < N; ++i) {
             if (mask[i] && scores[i] > emax) emax = scores[i];

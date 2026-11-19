@@ -62,7 +62,8 @@ contract VaultTest is PodiumTestBase {
     }
 
     function test_onlyInitializerCanInitialise() public {
-        PodiumHook other = deployHook(Currency.wrap(WETH_ADDR), Currency.wrap(USDC_ADDR), address(0xBEEF), defaultConfig());
+        PodiumHook other =
+            deployHook(Currency.wrap(WETH_ADDR), Currency.wrap(USDC_ADDR), address(0xBEEF), defaultConfig());
         PoolKey memory k = other.poolKey();
         vm.expectRevert(
             abi.encodeWithSelector(
@@ -228,8 +229,7 @@ contract VaultTest is PodiumTestBase {
     function test_feeOnTransferTokenIsRejected() public {
         address taxed = address(0x3000000000000000000000000000000000000003); // sorts after mWETH
         deployCodeTo("HostileToken.sol:HostileToken", abi.encode(uint8(6)), taxed);
-        PodiumHook h =
-            deployHook(Currency.wrap(WETH_ADDR), Currency.wrap(taxed), address(this), defaultConfig());
+        PodiumHook h = deployHook(Currency.wrap(WETH_ADDR), Currency.wrap(taxed), address(this), defaultConfig());
         manager.initialize(h.poolKey(), START_PRICE);
         HostileToken(taxed).mint(address(this), 1e24);
         HostileToken(taxed).approve(address(h), type(uint256).max);

@@ -78,7 +78,9 @@ library SettleLogic {
         int256 cx = int256(p.clampXWad);
         for (uint256 i = 1; i < N; ++i) {
             Row memory r = rows[i];
-            if (r.baseline == 0 || (r.status != IPodium.Status.Active && r.status != IPodium.Status.Retiring)) continue;
+            if (r.baseline == 0 || (r.status != IPodium.Status.Active && r.status != IPodium.Status.Retiring)) {
+                continue;
+            }
             uint256 g = _growth(r, p.supply);
             o.scored[i] = true;
             o.growth[i] = g;

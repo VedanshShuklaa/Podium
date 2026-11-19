@@ -6,13 +6,7 @@ import {Mandate} from "../../src/libraries/Mandate.sol";
 
 contract MandateTest is Test {
     function rules() internal pure returns (Mandate.Rules memory r) {
-        r = Mandate.Rules({
-            tickSpacing: 10,
-            minWidth: 60,
-            maxCentreDistance: 1000,
-            maxShift: 1500,
-            cooldown: 3600
-        });
+        r = Mandate.Rules({tickSpacing: 10, minWidth: 60, maxCentreDistance: 1000, maxShift: 1500, cooldown: 3600});
     }
 
     function state(int24 twap, int24 startCentre, uint64 lastMove) internal pure returns (Mandate.State memory s) {

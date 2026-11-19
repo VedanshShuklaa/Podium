@@ -126,7 +126,9 @@ contract PodiumLens {
         return Mandate.check(
             lo,
             hi,
-            Mandate.Rules(hook.tickSpacing(), c.minWidthTicks, c.maxCentreDistanceTicks, c.maxShiftPerEpochTicks, c.moveCooldown),
+            Mandate.Rules(
+                hook.tickSpacing(), c.minWidthTicks, c.maxCentreDistanceTicks, c.maxShiftPerEpochTicks, c.moveCooldown
+            ),
             Mandate.State(hook.twapTick(), s.epochStartCentre, s.lastMoveAt),
             true
         );

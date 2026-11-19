@@ -1,0 +1,79 @@
+# Spec §14.4. The full-tape replay runs on demand (workflow_dispatch), not on every push.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: "Also run the full-tape replay"
+        type: boolean
+        default: false
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.0
+      - name: Format
+        run: forge fmt --check src test script
+      - name: Hook under the 24,576-byte limit
+        run: forge build --sizes --skip test --skip script
+      - name: Tests (unit, hook, invariant, 2,000-row replay, fee-growth check)
+        run: forge test
+      - name: Full-tape replay
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.replay }}
+        run: |
+          FOUNDRY_PROFILE=replay RUN_ID=scratch-ci ROW_FROM=0 ROW_TO=47255 forge test --match-contract ReplayFull -vv
+          FOUNDRY_PROFILE=replay FEE_GROWTH_FULL=true forge test --match-contract FeeGrowthTest
+
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.0
+      - name: Pipeline unit tests
+        run: python3 -m unittest discover -s pipeline/tests -t .
+      - name: Committed tape validates offline
+        run: python3 -m pipeline.validate --dataset mainnet-ethusdc500-26198000-26414000
+      - name: Derived files are reproducible
+        run: |
+          python3 -m pipeline.derive --dataset mainnet-ethusdc500-26198000-26414000
+          git diff --exit-code data/derived
+      - name: Committed results pass the independent checks
+        run: |
+          for r in dev holdout full; do python3 -m sim.reference --dataset mainnet-ethusdc500-26198000-26414000 --run $r; done
+          git diff --exit-code data/results
+      - name: Local end-to-end check on anvil
+        run: python3 scripts/check-local.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.32.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build

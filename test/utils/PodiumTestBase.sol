@@ -24,8 +24,7 @@ abstract contract PodiumTestBase is Test, Deployers {
     // Real ETH/USDC sqrt price at the first tape row (about 2,354.59 USDC per ETH, tick -198,710).
     uint160 internal constant START_PRICE = 3844473380358301063055715;
     uint160 internal constant HOOK_FLAGS = uint160(
-        Hooks.AFTER_INITIALIZE_FLAG | Hooks.BEFORE_ADD_LIQUIDITY_FLAG | Hooks.AFTER_SWAP_FLAG
-            | Hooks.BEFORE_DONATE_FLAG
+        Hooks.AFTER_INITIALIZE_FLAG | Hooks.BEFORE_ADD_LIQUIDITY_FLAG | Hooks.AFTER_SWAP_FLAG | Hooks.BEFORE_DONATE_FLAG
     );
     address internal constant WETH_ADDR = address(0x1000000000000000000000000000000000000001);
     address internal constant USDC_ADDR = address(0x2000000000000000000000000000000000000002);

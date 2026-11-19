@@ -76,7 +76,9 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
         address initializer_,
         Config memory cfg
     ) BaseHook(manager) ERC20("Podium Vault Share", "POD") {
-        if (Currency.unwrap(c0) >= Currency.unwrap(c1) || Currency.unwrap(c0) == address(0)) revert InvalidPool();
+        if (Currency.unwrap(c0) >= Currency.unwrap(c1) || Currency.unwrap(c0) == address(0)) {
+            revert InvalidPool();
+        }
         if (cfg.passiveLower % tickSpacing_ != 0 || cfg.passiveUpper % tickSpacing_ != 0) revert InvalidPool();
         currency0 = c0;
         currency1 = c1;

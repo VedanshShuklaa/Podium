@@ -27,8 +27,9 @@ library SleeveOps {
         public
         returns (int256 p0, int256 p1)
     {
-        (BalanceDelta callerDelta, BalanceDelta fees) =
-            pm.modifyLiquidity(key, ModifyLiquidityParams(s.tickLower, s.tickUpper, delta, bytes32(uint256(i))), "");
+        (BalanceDelta callerDelta, BalanceDelta fees) = pm.modifyLiquidity(
+            key, ModifyLiquidityParams(s.tickLower, s.tickUpper, delta, bytes32(uint256(i))), ""
+        );
         uint256 f0 = uint256(int256(fees.amount0()));
         uint256 f1 = uint256(int256(fees.amount1()));
         s.idle0 += f0;
@@ -147,7 +148,9 @@ library SleeveOps {
         uint256[6] memory weights
     ) public {
         for (uint8 i; i < 6; ++i) {
-            if (i == 0 || sleeves[i].status == IPodium.Status.Active) deployIdle(pm, key, sleeves[i], i);
+            if (i == 0 || sleeves[i].status == IPodium.Status.Active) {
+                deployIdle(pm, key, sleeves[i], i);
+            }
         }
         (uint160 sp,,,) = pm.getSlot0(key.toId());
         for (uint8 i; i < 6; ++i) {

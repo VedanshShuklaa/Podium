@@ -23,8 +23,8 @@ library Mandate {
     /// @param full false at registration (rules 1-3 only), true for setRange (rules 1-5)
     function check(int24 lo, int24 hi, Rules memory r, State memory s, bool full) internal view returns (uint8) {
         if (
-            lo >= hi || lo % r.tickSpacing != 0 || hi % r.tickSpacing != 0
-                || lo < TickMath.minUsableTick(r.tickSpacing) || hi > TickMath.maxUsableTick(r.tickSpacing)
+            lo >= hi || lo % r.tickSpacing != 0 || hi % r.tickSpacing != 0 || lo < TickMath.minUsableTick(r.tickSpacing)
+                || hi > TickMath.maxUsableTick(r.tickSpacing)
         ) return 1;
         if (int256(hi) - int256(lo) < int256(r.minWidth)) return 2;
         int256 centre = (int256(lo) + int256(hi)) / 2;

@@ -158,7 +158,8 @@ contract Handler is Test {
         if (bal == 0) return;
         uint256 shares = bound(frac, 1, bal);
         vm.prank(a);
-        try hook.withdraw(shares, 0, 0, a, block.timestamp) {} catch (bytes memory r) {
+        try hook.withdraw(shares, 0, 0, a, block.timestamp) {}
+        catch (bytes memory r) {
             // The only legitimate refusal is the same-block rule.
             if (bytes4(r) != IPodium.SameBlockExit.selector) _flag("I4: a withdrawal reverted");
         }
@@ -220,8 +221,10 @@ contract Handler is Test {
             if (_diff(a0, b0) > 64 || _diff(a1, b1) > 64) _flag("I11: settlement changed token totals");
         } catch (bytes memory r) {
             bytes4 s = bytes4(r);
-            if (s != IPodium.EpochNotOver.selector && s != IPodium.PriceDeviation.selector
-                    && s != IPodium.OracleNotReady.selector) _flag("settle reverted unexpectedly");
+            if (
+                s != IPodium.EpochNotOver.selector && s != IPodium.PriceDeviation.selector
+                    && s != IPodium.OracleNotReady.selector
+            ) _flag("settle reverted unexpectedly");
         }
     }
 
