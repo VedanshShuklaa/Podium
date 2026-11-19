@@ -9,6 +9,9 @@ import {CuratorBot} from "./CuratorBot.sol";
 /// @notice "Reckless: narrow and chasing". Re-places by inventory matching on every poke, at the narrowest width
 /// real LPs use (the 10th percentile). Also submits moves the mandate must refuse, for the demo.
 contract RecklessBot is CuratorBot {
+    int24 public lastOutOfMandateLower;
+    int24 public lastOutOfMandateUpper;
+
     constructor(PodiumHook h, PodiumLens l, int24 w) CuratorBot(h, l, w) {}
 
     function label() external pure override returns (string memory) {
@@ -33,6 +36,7 @@ contract RecklessBot is CuratorBot {
             lo = _floorTo(t + 2000, spacing) - width / 2 / spacing * spacing;
             hi = lo + width;
         }
+        (lastOutOfMandateLower, lastOutOfMandateUpper) = (lo, hi);
         try hook.setRange(sleeve, lo, hi) {
             return 0;
         } catch (bytes memory reason) {

@@ -1,0 +1,8 @@
+{
+  "runs": [
+    {
+      "id": "dev",
+      "label": "Development part"
+    }
+  ]
+}
