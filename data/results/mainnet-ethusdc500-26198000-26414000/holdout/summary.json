@@ -141,7 +141,7 @@
     "value": {
       "settlements": 63,
       "swaps_replayed": 17551,
-      "tests": 118
+      "tests": 123
     }
   },
   "settle_retries": {

@@ -18,27 +18,27 @@
     },
     {
       "id": "sweep-eta-0",
-      "label": "sweep-eta-0"
+      "label": "Learning rate \u00d7 0 (full tape)"
     },
     {
       "id": "sweep-eta-0.5",
-      "label": "sweep-eta-0.5"
+      "label": "Learning rate \u00d7 0.5 (full tape)"
     },
     {
       "id": "sweep-eta-1",
-      "label": "sweep-eta-1"
+      "label": "Learning rate \u00d7 1 (full tape)"
     },
     {
       "id": "sweep-eta-2",
-      "label": "sweep-eta-2"
+      "label": "Learning rate \u00d7 2 (full tape)"
     },
     {
       "id": "sweep-eta-4",
-      "label": "sweep-eta-4"
+      "label": "Learning rate \u00d7 4 (full tape)"
     },
     {
       "id": "sweep-eta-8",
-      "label": "sweep-eta-8"
+      "label": "Learning rate \u00d7 8 (full tape)"
     }
   ]
 }

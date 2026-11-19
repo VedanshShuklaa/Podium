@@ -232,7 +232,7 @@ def bundle(dataset: str, run: str, summary: dict) -> dict:
                        "rows": {k: v["rows"] for k, v in man["files"].items()},
                        "sources": [s["host"] for s in man["sources"]],
                        "cross_check": cross, "git_commit": rj.get("git_commit")},
-        "run": {"id": run, "label": RUN_LABELS.get(run, run), "rows": [lo, hi]},
+        "run": {"id": run, "label": RUN_LABELS.get(run, run.replace("sweep-eta-", "Learning rate × ")), "rows": [lo, hi]},
         "config": rj["config"],
         "price": {"ts": [p[0] for p in pts], "tick": [p[1] for p in pts]},
         "epochs": {"epoch": [int(e["epoch"]) for e in epochs], "ts": [int(e["settle_ts"]) for e in epochs],
@@ -376,7 +376,12 @@ def main(argv=None) -> int:
     runs = sorted(p.stem for p in fe.glob("*.json") if p.stem != "index")
     order = ["full", "dev", "holdout", "fresh"]
     runs.sort(key=lambda r: (order.index(r) if r in order else 9, r))
-    common.write_json(fe / "index.json", {"runs": [{"id": r, "label": RUN_LABELS.get(r, r)} for r in runs]})
+    def label(r: str) -> str:
+        if r.startswith("sweep-eta-"):
+            return f"Learning rate × {r.removeprefix('sweep-eta-')} (full tape)"
+        return RUN_LABELS.get(r, r)
+
+    common.write_json(fe / "index.json", {"runs": [{"id": r, "label": label(r)} for r in runs]})
     readme = common.ROOT / "README.md"
     if a.run == HEADLINE_RUN and readme.exists():
         text = readme.read_text()
