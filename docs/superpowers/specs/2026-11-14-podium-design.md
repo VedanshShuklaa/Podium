@@ -493,7 +493,7 @@ Retired(uint8 indexed sleeve)
 StakeWithdrawn(uint8 indexed sleeve, address indexed curator, uint256 shares)
 ```
 
-`SleeveSettled.nav` is the value after reallocation and `excessWad` is that epoch's unclamped excess. Custom errors only, no revert strings: `OnlyHookLiquidity`, `DonationsDisabled`, `InvalidPool`, `NotInitializer`, `NotCurator`, `SleeveNotActive`, `NoFreeSleeve`, `StakeTooLow`, `StakeLocked`, `MandateViolation(uint8 code)`, `EpochNotOver`, `PriceDeviation(int24 spotTick, int24 twapTick)`, `OracleNotReady`, `Slippage`, `DeadlineExpired`, `InvalidRecipient`, `ZeroShares`, `SameBlockExit`, `ShortSettlement` (a user's token transfer settled less than expected, §6.4).
+`SleeveSettled.nav` is the value after reallocation and `excessWad` is that epoch's unclamped excess. Custom errors only, no revert strings: `OnlyHookLiquidity`, `DonationsDisabled`, `InvalidPool`, `NotInitializer`, `NotCurator`, `SleeveNotActive`, `NoFreeSleeve`, `StakeTooLow`, `StakeLocked`, `MandateViolation(uint8 code)`, `EpochNotOver`, `PriceDeviation(int24 spotTick, int24 twapTick)`, `OracleNotReady`, `Slippage`, `DeadlineExpired`, `InvalidRecipient`, `ZeroShares`, `SameBlockExit`, `ShortSettlement` (a user's token transfer settled less than expected, §6.4), `NoPendingOperation` (`unlockCallback` called while the hook-initiated flag is not set, §6.4).
 
 ### 6.13 Parameters
 
@@ -1263,7 +1263,7 @@ A review on 2026-11-20 checked the data facts against the recon files (row count
 | 7 | §10.3, §10.4 | Bots are poked on the cooldown cadence, not clock hours | Clock-hour pokes can come less than 3,600 s apart and be refused |
 | 8 | §6.1, §6.16, §15.1 | `SettleLogic` is a linked library from M4 | The hook would very likely exceed the code-size limit |
 | 9 | §6.5 | `twapTick` floors toward negative infinity explicitly | Solidity rounds toward zero, and every tick in this pool is negative |
-| 10 | §6.12 | Removed the unused `NoPendingOperation` error; documented `ShortSettlement` | Unused leftover |
+| 10 | §6.12 | Documented `ShortSettlement` and `NoPendingOperation` (the error for an uninvited `unlockCallback`) | Their purpose was not stated |
 | 11 | §10.3 | Settlement delays in fast markets are expected and reported | The deviation gate can hold settlement off for long stretches |
 | 12 | §16.2 | Q3 notes that the rebalance band adds to the slow learning rate | The headline run may look flat |
 | 13 | Whole document | Renamed from Audition to Podium: `podium-hook`, `PodiumHook`, `PodiumLens`, `IPodium`, share symbol `POD`, `PODIUM_RPC_URLS`, `podium-pipeline`, `DeployPodium.s.sol`, the video lines. The project folder and the `audition-recon` research folder keep their paths. | Owner's choice. "Pod shop" and a ranking in one word |
