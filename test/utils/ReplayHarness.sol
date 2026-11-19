@@ -204,6 +204,7 @@ abstract contract ReplayHarness is PodiumTestBase {
 
     function _poke(uint8 b, uint256 k) internal {
         CuratorBot bot = bots[b];
+        if (hook.getSleeve(bot.sleeve()).status != IPodium.Status.Active) return;
         try bot.poke() returns (bool moved) {
             if (!moved) return;
             ++movesSubmitted;
@@ -221,6 +222,8 @@ abstract contract ReplayHarness is PodiumTestBase {
 
     function _outOfMandate(uint256 k) internal {
         RecklessBot rb = RecklessBot(address(bots[3]));
+        // A demoted or exited sleeve can no longer move at all; there is nothing left to refuse.
+        if (hook.getSleeve(rb.sleeve()).status != IPodium.Status.Active) return;
         uint8 code = rb.pokeOutOfMandate(oomKind);
         require(code != 0, "the mandate accepted a deliberately out-of-mandate move");
         ++movesSubmitted;
