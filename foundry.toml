@@ -24,6 +24,7 @@ runs = 256
 runs = 64
 depth = 100
 fail_on_revert = false
+show_metrics = true
 
 # Full-tape replay: FOUNDRY_PROFILE=replay RUN_ID=full forge test --match-contract ReplayFull -vv
 [profile.replay]
