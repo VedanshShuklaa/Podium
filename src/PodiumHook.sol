@@ -14,7 +14,6 @@ import {Currency} from "@uniswap/v4-core/src/types/Currency.sol";
 import {BalanceDelta} from "@uniswap/v4-core/src/types/BalanceDelta.sol";
 import {ModifyLiquidityParams, SwapParams} from "@uniswap/v4-core/src/types/PoolOperation.sol";
 import {Hooks} from "@uniswap/v4-core/src/libraries/Hooks.sol";
-import {TickMath} from "@uniswap/v4-core/src/libraries/TickMath.sol";
 import {FullMath} from "@uniswap/v4-core/src/libraries/FullMath.sol";
 import {StateLibrary} from "@uniswap/v4-core/src/libraries/StateLibrary.sol";
 import {TransientStateLibrary} from "@uniswap/v4-core/src/libraries/TransientStateLibrary.sol";
@@ -24,8 +23,9 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {IPodium} from "./interfaces/IPodium.sol";
 import {TwapOracle} from "./libraries/TwapOracle.sol";
-import {SleeveMath} from "./libraries/SleeveMath.sol";
 import {Mandate} from "./libraries/Mandate.sol";
+import {SettleLogic} from "./libraries/SettleLogic.sol";
+import {SleeveOps} from "./libraries/SleeveOps.sol";
 
 /// @title Podium: a pod shop for liquidity
 /// @notice One Uniswap v4 hook that owns every position in its pool, split into a passive sleeve and up to five
@@ -45,6 +45,7 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
     uint8 internal constant ACTION_DEPOSIT = 1;
     uint8 internal constant ACTION_WITHDRAW = 2;
     uint8 internal constant ACTION_SET_RANGE = 3;
+    uint8 internal constant ACTION_SETTLE = 4;
 
     Currency public immutable currency0;
     Currency public immutable currency1;
@@ -284,27 +285,119 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
 
     function _doSetRange(bytes memory p) internal returns (bytes memory) {
         (uint8 id, int24 lower, int24 upper) = abi.decode(p, (uint8, int24, int24));
-        Sleeve storage s = _sleeves[id];
-        if (s.liquidity > 0) {
-            (int256 p0, int256 p1) = _modify(id, -int256(uint256(s.liquidity)));
-            s.idle0 += uint256(p0);
-            s.idle1 += uint256(p1);
-        }
-        s.tickLower = lower;
-        s.tickUpper = upper;
-        _deployIdle(id);
+        SleeveOps.setRange(poolManager, poolKey(), _sleeves[id], id, lower, upper);
         return "";
     }
 
-    /// @dev Add the largest liquidity sleeve `id`'s idle balances allow in its current range at the spot price.
-    function _deployIdle(uint8 id) internal {
-        Sleeve storage s = _sleeves[id];
-        (uint160 p,,,) = poolManager.getSlot0(poolId);
-        uint128 l = SleeveMath.maxLiquidity(p, s.tickLower, s.tickUpper, s.idle0, s.idle1);
-        if (l == 0) return;
-        (int256 p0, int256 p1) = _modify(id, int256(uint256(l)));
-        s.idle0 -= uint256(-p0);
-        s.idle1 -= uint256(-p1);
+    // ================================================================= settlement
+
+    /// @notice Close the epoch: collect fees, value every sleeve, score against passive, update weights, move
+    /// capital in kind, compound, set new baselines. Permissionless.
+    function settle() external nonReentrant {
+        _oracle.touch(_cfg.twapWindow);
+        if (block.timestamp < uint256(epochStart) + _cfg.epochLength) revert EpochNotOver();
+        int24 tw = twapTick();
+        (, int24 spot,,) = poolManager.getSlot0(poolId);
+        int256 dev = int256(spot) - int256(tw);
+        if (dev > _cfg.maxDeviationTicks || -dev > _cfg.maxDeviationTicks) revert PriceDeviation(spot, tw);
+        _unlock(abi.encode(ACTION_SETTLE, abi.encode(tw, spot)));
+    }
+
+    function _doSettle(bytes memory p) internal returns (bytes memory) {
+        (int24 tw, int24 spot) = abi.decode(p, (int24, int24));
+        // 1. Collect: poke every position with liquidity; fees go to that sleeve's idle balance.
+        for (uint8 i; i < MAX_SLEEVES; ++i) {
+            if (_sleeves[i].liquidity > 0) _modify(i, 0);
+        }
+        // 2. Value: quantities at spot, token0 priced at the TWAP.
+        (uint160 sp,,,) = poolManager.getSlot0(poolId);
+        uint160 st = SleeveOps.sqrtPriceAt(tw);
+        SettleLogic.Row[6] memory rows;
+        uint256[6] memory navs;
+        for (uint8 i; i < MAX_SLEEVES; ++i) {
+            navs[i] = SleeveOps.nav(_sleeves[i], sp, st);
+            rows[i] = _row(i, navs[i]);
+        }
+        // 3-8. Score, vest, fee, demote, weights, targets.
+        SettleLogic.Out memory o = SettleLogic.run(rows, _params());
+        _apply(o);
+        _weights = o.weights;
+        if (o.move) SleeveOps.reallocate(poolManager, poolKey(), _sleeves, navs, o.targets);
+        // 9-10. Compound every participating sleeve; baselines from the supply after fee mints and burns.
+        SleeveOps.compoundAndBaseline(
+            poolManager, poolKey(), _sleeves, epoch, totalSupply(), st, o.growth, o.excess, o.weights
+        );
+        emit EpochSettled(epoch, tw, spot, o.totalNav, totalSupply());
+        epoch += 1;
+        epochStart = uint64(block.timestamp);
+        return "";
+    }
+
+    function _row(uint8 i, uint256 nav) internal view returns (SettleLogic.Row memory r) {
+        Sleeve storage s = _sleeves[i];
+        r = SettleLogic.Row(
+            s.status,
+            nav,
+            s.baseline,
+            s.score,
+            s.record,
+            s.peakRecord,
+            s.maxDrawdown,
+            s.growthIndex,
+            s.prior,
+            s.stake,
+            s.unvested,
+            s.claimable
+        );
+    }
+
+    function _params() internal view returns (SettleLogic.Params memory) {
+        return SettleLogic.Params(
+            totalSupply(),
+            _cfg.etaWad,
+            _cfg.clampXWad,
+            _cfg.passiveFloorWad,
+            _cfg.curatorCapWad,
+            _cfg.demoteThresholdWad,
+            _cfg.perfFeeBps,
+            _cfg.slashBps,
+            _cfg.rebalanceBandBps
+        );
+    }
+
+    /// @dev Write the new records back; mint fee shares to the hook, burn slashed stake and clawed-back fees.
+    function _apply(SettleLogic.Out memory o) internal {
+        uint256 minted;
+        uint256 burned;
+        uint64 unlockAt = epoch + 1 + _cfg.unstakeDelayEpochs;
+        for (uint8 i; i < MAX_SLEEVES; ++i) {
+            Sleeve storage s = _sleeves[i];
+            SettleLogic.Row memory r = o.rows[i];
+            Status old = s.status;
+            s.status = r.status;
+            s.score = r.score;
+            s.record = r.record;
+            s.peakRecord = r.peakRecord;
+            s.maxDrawdown = r.maxDrawdown;
+            s.growthIndex = r.growthIndex;
+            s.stake = r.stake;
+            s.unvested = r.unvested;
+            s.claimable = r.claimable;
+            if (o.scored[i]) s.epochsScored += 1;
+            if (o.feeShares[i] > 0) {
+                minted += o.feeShares[i];
+                emit FeeAccrued(epoch, i, o.feeShares[i]);
+            }
+            if (r.status != old && (r.status == Status.Demoted || r.status == Status.Exited)) {
+                s.unlockEpoch = unlockAt;
+                if (r.status == Status.Demoted) {
+                    burned += o.slashed[i] + o.burnedUnvested[i];
+                    emit Demoted(epoch, i, o.slashed[i], o.burnedUnvested[i]);
+                }
+            }
+        }
+        if (minted > 0) _mint(address(this), minted);
+        if (burned > 0) _burn(address(this), burned);
     }
 
     // ================================================================= unlock plumbing
@@ -321,6 +414,7 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
         if (action == ACTION_DEPOSIT) ret = _doDeposit(p);
         else if (action == ACTION_WITHDRAW) ret = _doWithdraw(p);
         else if (action == ACTION_SET_RANGE) ret = _doSetRange(p);
+        else if (action == ACTION_SETTLE) ret = _doSettle(p);
         else revert NoPendingOperation();
         _sweep();
     }
@@ -413,20 +507,9 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
         return abi.encode(out0, out1);
     }
 
-    /// @dev Change sleeve `i`'s liquidity by `delta`. Fees the call collects are credited to the sleeve's idle
-    /// balance before anything else. Returns the principal part of the delta (negative: the hook owes).
+    /// @dev Change sleeve `i`'s liquidity by `delta`; fees collected are credited to its idle balance first.
     function _modify(uint8 i, int256 delta) internal returns (int256 p0, int256 p1) {
-        Sleeve storage sl = _sleeves[i];
-        (BalanceDelta callerDelta, BalanceDelta fees) = poolManager.modifyLiquidity(
-            poolKey(), ModifyLiquidityParams(sl.tickLower, sl.tickUpper, delta, bytes32(uint256(i))), ""
-        );
-        uint256 f0 = uint256(int256(fees.amount0()));
-        uint256 f1 = uint256(int256(fees.amount1()));
-        sl.idle0 += f0;
-        sl.idle1 += f1;
-        p0 = int256(callerDelta.amount0()) - int256(f0);
-        p1 = int256(callerDelta.amount1()) - int256(f1);
-        sl.liquidity = delta >= 0 ? sl.liquidity + uint128(uint256(delta)) : sl.liquidity - uint128(uint256(-delta));
+        return SleeveOps.modify(poolManager, poolKey(), _sleeves[i], i, delta);
     }
 
     function _pay(Currency c, address payer, uint256 amount) internal {
