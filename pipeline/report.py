@@ -30,8 +30,8 @@ RUN_LABELS = {
 CURATOR_LABELS = {0: "Passive (full range)", 1: "Steady: wide and patient", 2: "Set and forget: the typical LP",
                   3: "Reckless: narrow and chasing"}
 STATUS = {0: "Empty", 1: "Active", 2: "Retiring", 3: "Exited", 4: "Demoted"}
-REASONS = {1: "range misaligned or outside the usable ticks", 2: "narrower than the minimum width",
-           3: "centre too far from the market (TWAP)", 4: "moved too far within one epoch",
+REASONS = {1: "misaligned or outside the usable ticks", 2: "narrower than the minimum width",
+           3: "centred too far from the market price (TWAP)", 4: "shifted too far within one epoch",
            5: "moved again before the cooldown ended"}
 
 
