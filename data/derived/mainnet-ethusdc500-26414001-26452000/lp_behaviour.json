@@ -1,0 +1,42 @@
+{
+  "added_width_ticks": {
+    "n": 40,
+    "p10": 500,
+    "p50": 500,
+    "p90": 3980
+  },
+  "base_fee_wei": {
+    "max": "1022903123",
+    "p10": "97189550",
+    "p50": "179328938",
+    "p90": "698502486"
+  },
+  "bot_widths": {
+    "drifter": 500,
+    "reckless": 500,
+    "steady": 500
+  },
+  "definitions": {
+    "added_width_ticks": "tick_upper - tick_lower over rows with liquidity_delta > 0, ascending, element at index floor(n * p)",
+    "base_fee_wei": "baseFeePerGas of blocks.csv, quantiles as above",
+    "bot_widths": "steady and drifter use p50, reckless uses p10, rounded to the tick spacing",
+    "largest_hourly_log_move": "2 * ln(sqrtP_b / sqrtP_a) between the last price of consecutive clock hours",
+    "liquidity_transactions": "distinct tx_hash in liquidity_events.csv",
+    "median_sqrt_price_x96": "median post-swap sqrtPriceX96 over the tape (for pricing gas in token1)",
+    "positions_touched": "distinct (sender, salt) in liquidity_events.csv",
+    "same_tx_remove_and_add": "transactions with at least one negative and one positive liquidity_delta",
+    "span_seconds": "last minus first swap timestamp",
+    "swaps": "rows of swaps.csv",
+    "volume_token1_raw": "sum of abs(amount1) in raw token1 units"
+  },
+  "largest_hourly_log_move": -0.027385,
+  "largest_hourly_move_hour_start": 1794682800,
+  "liquidity_events": 116,
+  "liquidity_transactions": 60,
+  "median_sqrt_price_x96": "3365948850597555428400302",
+  "positions_touched": 44,
+  "same_tx_remove_and_add": 2,
+  "span_seconds": 457068,
+  "swaps": 9429,
+  "volume_token1_raw": "13498239788038"
+}

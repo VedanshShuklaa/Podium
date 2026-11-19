@@ -187,8 +187,9 @@ def derive(dataset: str, out: Path) -> None:
             "sample_rows": {"rows": SAMPLE_ROWS, "fee_growth_global0_x128": _fx(g_sample[0]),
                             "fee_growth_global1_x128": _fx(g_sample[1])},
         },
+        # The dev/holdout split (spec §10.6) lies inside dataset A; a dataset wholly after it has no dev rows.
         "split": {"holdout_from_timestamp": 1793750400,
-                  "dev_last_index": max(i for i, r in enumerate(recs) if r[1] < 1793750400)},
+                  "dev_last_index": max((i for i, r in enumerate(recs) if r[1] < 1793750400), default=None)},
     }
     common.write_json(out / "replay" / "fixture.json", fixture)
 

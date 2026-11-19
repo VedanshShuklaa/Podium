@@ -76,5 +76,16 @@ class DatasetTest(unittest.TestCase):
                 self.assertEqual(p.read_bytes(), (out2 / p.relative_to(self.out)).read_bytes(), p.name)
 
 
+class FreshWindowTest(unittest.TestCase):
+    def test_derive_works_for_a_dataset_after_the_split(self):
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            derive.derive("mainnet-ethusdc500-26414001-26452000", out)
+            fx = json.loads((out / "replay" / "fixture.json").read_text())
+            self.assertIsNone(fx["split"]["dev_last_index"])
+            self.assertEqual(fx["records"], 9429)
+
+
 if __name__ == "__main__":
     unittest.main()

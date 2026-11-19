@@ -18,3 +18,23 @@ header_every = 1200
 swaps_sha256            = "a9a8a605a2876206584d296c9b092bd81cc172e8a57ee9ef48f9eccb0d1a30d6"
 liquidity_events_sha256 = "db86c8a9f7b3bbf56d0bd4f18a799fa6551a6d61a04a13c3e4aca4c0c3d09bd5"
 blocks_sha256           = "4a792740d3fad9dd04617a273b70cd76288a846f63842fd5e4e47164998edfb9"
+
+# Dataset B: the fresh window (spec §7.5), fetched after the freeze recorded in docs/replay-log.md.
+# Ends at a block finalized on 2026-11-19; a later window to ~2026-12-01 would be a new dataset id.
+[mainnet-ethusdc500-26414001-26452000]
+label        = "Ethereum mainnet · v4 ETH/USDC 0.05% · 2026-11-14 to 2026-11-19 (fresh window)"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x21c67e77068de97969ba93d4aab21826d33ca12bb9f565d8496e8fda8a82ca27"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH",  decimals = 18 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 26414001
+to_block     = 26452000
+header_every = 1200
+swaps_sha256 = "4c7a26159f585defa36a8244e54229e2424564d2f8fcb285b93343978e569f75"
+liquidity_events_sha256 = "3eea8e81846c768659fe500c09b09f8aff79128ee8c15e72053a17d7d599d61b"
+blocks_sha256 = "a7d7cc8c0c238e8b26a56ec8b0ecbf66d2ad391d5bf338c7e5c669f91d759557"

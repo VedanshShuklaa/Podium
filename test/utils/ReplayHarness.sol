@@ -35,6 +35,7 @@ abstract contract ReplayHarness is PodiumTestBase {
         uint256 rowTo; // inclusive
         uint256 etaMultBps; // 10_000 = the configured learning rate
         uint256 seedToken1; // seed value in raw token1 units (2,000 USDC = 2_000e6)
+        string widthsDataset; // the curators' widths come from here: the frozen calibration (dataset A)
     }
 
     struct Mv {
@@ -110,7 +111,8 @@ abstract contract ReplayHarness is PodiumTestBase {
         // The replay refuses to run on a tape whose checksum differs (spec §5 rule 2).
         require(tapeSha == fx.readBytes32(".tape_bin_sha256"), "tape.bin checksum differs from fixture.json");
         require(c.rowTo < TapeReader.rows(tape) && c.rowFrom < c.rowTo, "row range");
-        string memory lp = vm.readFile(string.concat(dDir, "lp_behaviour.json"));
+        // Curator rules are frozen (docs/replay-log.md): widths come from the calibration dataset, not the tape.
+        string memory lp = vm.readFile(string.concat("data/derived/", c.widthsDataset, "/lp_behaviour.json"));
 
         _prepareOutput();
         _setUp(lp, TapeReader.row(tape, c.rowFrom));

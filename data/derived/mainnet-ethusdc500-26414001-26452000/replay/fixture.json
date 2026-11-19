@@ -1,0 +1,78 @@
+{
+  "dataset": "mainnet-ethusdc500-26414001-26452000",
+  "fee_growth": {
+    "all_rows": {
+      "fee_growth_global0_x128": "4860718773243752446767122111502957021712",
+      "fee_growth_global1_x128": "8509861428285436444981849996910",
+      "rows": 9429
+    },
+    "definition": "Appendix C.1 closed form at fee 500, summed over transitions between consecutive rows (the pool starts at row 0's price), floored to an integer; X128 units",
+    "lp_fee": 500,
+    "sample_rows": {
+      "fee_growth_global0_x128": "1539275451354797071747704633799449994244",
+      "fee_growth_global1_x128": "2598166583036185171782115114278",
+      "rows": 2000
+    }
+  },
+  "head": [
+    {
+      "abs_amount1": "46391293",
+      "block": 26414010,
+      "index": 0,
+      "liquidity": "69177068108547690",
+      "sqrt_price_x96": "3408863575189157038124108",
+      "timestamp": 1794668759
+    },
+    {
+      "abs_amount1": "55501115",
+      "block": 26414012,
+      "index": 1,
+      "liquidity": "69177068108547690",
+      "sqrt_price_x96": "3408800010029263326531405",
+      "timestamp": 1794668783
+    },
+    {
+      "abs_amount1": "1308295681",
+      "block": 26414013,
+      "index": 2,
+      "liquidity": "69147044741273219",
+      "sqrt_price_x96": "3407301375059105683603456",
+      "timestamp": 1794668795
+    }
+  ],
+  "layout_version": 1,
+  "record_bytes": 64,
+  "records": 9429,
+  "split": {
+    "dev_last_index": null,
+    "holdout_from_timestamp": 1793750400
+  },
+  "swaps_sha256": "4c7a26159f585defa36a8244e54229e2424564d2f8fcb285b93343978e569f75",
+  "tail": [
+    {
+      "abs_amount1": "466044527",
+      "block": 26451993,
+      "index": 9426,
+      "liquidity": "43254739883211668",
+      "sqrt_price_x96": "3307418716466299594434552",
+      "timestamp": 1795125743
+    },
+    {
+      "abs_amount1": "113041717",
+      "block": 26451993,
+      "index": 9427,
+      "liquidity": "43254739883211668",
+      "sqrt_price_x96": "3307211661989737048349098",
+      "timestamp": 1795125743
+    },
+    {
+      "abs_amount1": "629335611",
+      "block": 26452000,
+      "index": 9428,
+      "liquidity": "43254739883211668",
+      "sqrt_price_x96": "3308363673098567219349951",
+      "timestamp": 1795125827
+    }
+  ],
+  "tape_bin_sha256": "99814d2a9a62a240db82d5d5be6f3ec30a4e8a07c5cef16c172be8a8080a15d0"
+}

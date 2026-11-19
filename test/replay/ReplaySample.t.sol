@@ -7,7 +7,17 @@ import {ReplayHarness} from "../utils/ReplayHarness.sol";
 /// (spec §10.3). Output goes to a scratch folder that git ignores.
 contract ReplaySampleTest is ReplayHarness {
     function test_replaySample() public {
-        runReplay(RunCfg("mainnet-ethusdc500-26198000-26414000", "scratch-sample", 0, 1999, 10_000, 2_000e6));
+        runReplay(
+            RunCfg(
+                "mainnet-ethusdc500-26198000-26414000",
+                "scratch-sample",
+                0,
+                1999,
+                10_000,
+                2_000e6,
+                "mainnet-ethusdc500-26198000-26414000"
+            )
+        );
         assertGt(settlements, 3, "settled several epochs");
         assertGt(deliberateRefused, 0, "the mandate refused the reckless bot");
         assertGt(swapsReplayed, 1900);
