@@ -25,6 +25,7 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 import {IPodium} from "./interfaces/IPodium.sol";
 import {TwapOracle} from "./libraries/TwapOracle.sol";
 import {SleeveMath} from "./libraries/SleeveMath.sol";
+import {Mandate} from "./libraries/Mandate.sol";
 
 /// @title Podium: a pod shop for liquidity
 /// @notice One Uniswap v4 hook that owns every position in its pool, split into a passive sleeve and up to five
@@ -43,6 +44,7 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
 
     uint8 internal constant ACTION_DEPOSIT = 1;
     uint8 internal constant ACTION_WITHDRAW = 2;
+    uint8 internal constant ACTION_SET_RANGE = 3;
 
     Currency public immutable currency0;
     Currency public immutable currency1;
@@ -199,6 +201,112 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
         emit Withdraw(msg.sender, to, shares, amount0, amount1);
     }
 
+    // ================================================================= curators
+
+    /// @notice Open a curator sleeve. Permissionless; needs a stake of vault shares and a range inside rules 1-3.
+    function register(int24 lower, int24 upper, uint256 stakeShares) external nonReentrant returns (uint8 id) {
+        _oracle.touch(_cfg.twapWindow);
+        if (stakeShares < _cfg.minStakeShares) revert StakeTooLow();
+        for (id = 1; id < MAX_SLEEVES; ++id) {
+            if (_sleeves[id].status == Status.Empty) break;
+        }
+        if (id == MAX_SLEEVES) revert NoFreeSleeve();
+        uint8 code = Mandate.check(lower, upper, _rules(), Mandate.State(twapTick(), 0, 0), false);
+        if (code != 0) revert MandateViolation(code);
+        _transfer(msg.sender, address(this), stakeShares);
+        Sleeve storage s = _sleeves[id];
+        s.curator = msg.sender;
+        s.status = Status.Active;
+        s.tickLower = lower;
+        s.tickUpper = upper;
+        s.epochStartCentre = _centre(lower, upper);
+        s.growthIndex = WAD;
+        s.prior = _cfg.entryPriorWad;
+        s.stake = stakeShares;
+        emit CuratorRegistered(id, msg.sender, lower, upper, stakeShares);
+    }
+
+    /// @notice Move the sleeve's range. Removes the position into idle, then adds back the largest liquidity
+    /// that fits at the spot price. Never swaps.
+    function setRange(uint8 id, int24 lower, int24 upper) external nonReentrant {
+        _oracle.touch(_cfg.twapWindow);
+        Sleeve storage s = _curatorSleeve(id);
+        if (s.status != Status.Active) revert SleeveNotActive();
+        int24 tw = twapTick();
+        uint8 code = Mandate.check(lower, upper, _rules(), Mandate.State(tw, s.epochStartCentre, s.lastMoveAt), true);
+        if (code != 0) revert MandateViolation(code);
+        _unlock(abi.encode(ACTION_SET_RANGE, abi.encode(id, lower, upper)));
+        s.lastMoveAt = uint64(block.timestamp);
+        s.moves += 1;
+        emit RangeSet(id, lower, upper, s.liquidity, s.idle0, s.idle1, tw);
+    }
+
+    /// @notice Leave at the next settlement: the sleeve is scored once more, emptied, and becomes Exited.
+    function retire(uint8 id) external nonReentrant {
+        Sleeve storage s = _curatorSleeve(id);
+        if (s.status != Status.Active) revert SleeveNotActive();
+        s.status = Status.Retiring;
+        emit Retired(id);
+    }
+
+    /// @notice After exit or demotion and the unlock delay: return the stake and any fee shares, free the slot.
+    function withdrawStake(uint8 id) external nonReentrant {
+        Sleeve storage s = _curatorSleeve(id);
+        if ((s.status != Status.Exited && s.status != Status.Demoted) || epoch < s.unlockEpoch) revert StakeLocked();
+        uint256 amount = s.stake + s.unvested + s.claimable;
+        // An emptied sleeve holds nothing; any rounding dust left in idle goes to the passive sleeve.
+        _sleeves[0].idle0 += s.idle0;
+        _sleeves[0].idle1 += s.idle1;
+        delete _sleeves[id];
+        if (amount > 0) _transfer(address(this), msg.sender, amount);
+        emit StakeWithdrawn(id, msg.sender, amount);
+    }
+
+    /// @notice Transfer vested performance-fee shares to the curator.
+    function claimFees(uint8 id) external nonReentrant {
+        Sleeve storage s = _curatorSleeve(id);
+        uint256 amount = s.claimable;
+        s.claimable = 0;
+        if (amount > 0) _transfer(address(this), msg.sender, amount);
+    }
+
+    function _curatorSleeve(uint8 id) internal view returns (Sleeve storage s) {
+        if (id == 0 || id >= MAX_SLEEVES) revert NotCurator();
+        s = _sleeves[id];
+        if (s.curator != msg.sender) revert NotCurator();
+    }
+
+    function _rules() internal view returns (Mandate.Rules memory) {
+        return Mandate.Rules(
+            tickSpacing, _cfg.minWidthTicks, _cfg.maxCentreDistanceTicks, _cfg.maxShiftPerEpochTicks, _cfg.moveCooldown
+        );
+    }
+
+    function _doSetRange(bytes memory p) internal returns (bytes memory) {
+        (uint8 id, int24 lower, int24 upper) = abi.decode(p, (uint8, int24, int24));
+        Sleeve storage s = _sleeves[id];
+        if (s.liquidity > 0) {
+            (int256 p0, int256 p1) = _modify(id, -int256(uint256(s.liquidity)));
+            s.idle0 += uint256(p0);
+            s.idle1 += uint256(p1);
+        }
+        s.tickLower = lower;
+        s.tickUpper = upper;
+        _deployIdle(id);
+        return "";
+    }
+
+    /// @dev Add the largest liquidity sleeve `id`'s idle balances allow in its current range at the spot price.
+    function _deployIdle(uint8 id) internal {
+        Sleeve storage s = _sleeves[id];
+        (uint160 p,,,) = poolManager.getSlot0(poolId);
+        uint128 l = SleeveMath.maxLiquidity(p, s.tickLower, s.tickUpper, s.idle0, s.idle1);
+        if (l == 0) return;
+        (int256 p0, int256 p1) = _modify(id, int256(uint256(l)));
+        s.idle0 -= uint256(-p0);
+        s.idle1 -= uint256(-p1);
+    }
+
     // ================================================================= unlock plumbing
 
     function _unlock(bytes memory data) internal returns (bytes memory ret) {
@@ -212,6 +320,7 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
         (uint8 action, bytes memory p) = abi.decode(data, (uint8, bytes));
         if (action == ACTION_DEPOSIT) ret = _doDeposit(p);
         else if (action == ACTION_WITHDRAW) ret = _doWithdraw(p);
+        else if (action == ACTION_SET_RANGE) ret = _doSetRange(p);
         else revert NoPendingOperation();
         _sweep();
     }
