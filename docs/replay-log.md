@@ -67,3 +67,19 @@ Parameters and curator rules are frozen at the values above (spec §6.13 "Replay
 - Reading: out of sample, two of the three curators beat passive, but the reckless curator's loss outweighed them at
   the slow learning rate, so the vault again trails passive, by a smaller margin.
 
+
+## 2026-11-23 — hook fix after the freeze (review at M10; no parameter or rule change)
+
+- The final review with the `code-review` skill found that a curator could call `retire` just before a losing
+  settlement: the sleeve became `Exited`, not `Demoted`, and kept its whole stake and unvested fees. Fix (commit
+  "fix(hook): address the M10 code review after the freeze"): a `Retiring` sleeve faces the same demotion test as
+  an `Active` one (spec §6.9 step 6, amended; §16.5 lists the change). Four smaller fixes in the same commit:
+  `settle` and `register` revert before initialisation, staking fresh shares releases them from the same-block
+  lock, `retire` / `withdrawStake` / `claimFees` touch the oracle first, and the constructor rejects configs that
+  would brick the hook.
+- Parameters and bot rules are unchanged. The scripted curators never retire, so the fix cannot change a run.
+- Every published run (`dev`, `holdout`, `full`, the six `sweep-eta-*`, `fresh`) was re-made from that commit and
+  compared with the committed files: `moves.csv`, `sleeves.csv`, `summary.json` and `checks.json` are
+  byte-identical, and `epochs.csv` differs only in `gas_used`. `settle()` costs about 345 gas more per call, from
+  the initialisation check and the extra oracle bookkeeping. The new gas figures and commit ids are committed with
+  this entry.

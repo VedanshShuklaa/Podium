@@ -64,11 +64,11 @@
     "set_range_max": 311939,
     "set_range_median": 236543,
     "set_range_min": 152800,
-    "settle_max": 1036048,
-    "settle_median": 426045,
-    "settle_min": 345352
+    "settle_max": 1036413,
+    "settle_median": 426410,
+    "settle_min": 345717
   },
-  "git_commit": "084a2054dcd1b90e5a96309b48ab2ac8f0c73e76",
+  "git_commit": "02f70c3940ca14a31b929cb75dde0404ee160c91",
   "liquidity_share": {
     "max_wad": "52884710132842321",
     "mean_wad": "12803705409291620"

@@ -93,9 +93,9 @@
     "value": {
       "eth_usd": 2295.653625295795,
       "set_range_median": 239125,
-      "settle_median": 421100,
-      "settle_usd_at_median_base_fee": 0.06244733585793125,
-      "settle_usd_at_p90_base_fee": 0.33148573891589966
+      "settle_median": 421445,
+      "settle_usd_at_median_base_fee": 0.06249849788802146,
+      "settle_usd_at_p90_base_fee": 0.33175731949040926
     }
   },
   "liquidity_share": {
@@ -141,7 +141,7 @@
     "value": {
       "settlements": 179,
       "swaps_replayed": 47255,
-      "tests": 123
+      "tests": 129
     }
   },
   "settle_retries": {

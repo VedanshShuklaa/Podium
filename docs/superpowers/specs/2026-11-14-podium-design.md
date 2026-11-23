@@ -265,7 +265,7 @@ Notes:
 
 ### 6.3 State
 
-Immutable configuration is one struct passed to the constructor (parameters and defaults in §6.13), together with the two currencies, the fee, the tick spacing and the `initializer` address. There are no setters.
+Immutable configuration is one struct passed to the constructor (parameters and defaults in §6.13), together with the two currencies, the fee, the tick spacing and the `initializer` address. There are no setters, so the constructor rejects (`InvalidPool`) a config that could never seed, average or settle: passive bounds not aligned to the tick spacing, `passiveLower >= passiveUpper`, bounds outside `[MIN_TICK, MAX_TICK]`, `passiveFloorWad` or `curatorCapWad` above `WAD`, or `twapWindow` below 2 seconds. `register` and `settle` revert `InvalidPool` until the pool is initialised.
 
 Storage:
 
@@ -379,7 +379,7 @@ Properties to hold and test:
 - No price is an input. The depositor supplies whatever mix the sleeves hold right now, so depositing at a manipulated spot price transfers no value in either direction.
 - Rounding always favours the vault: up on the way in, down on the way out.
 - No function a curator can call makes `withdraw` revert.
-- **Same-block rule (SHOULD).** Shares received from a deposit cannot leave their address in the block they arrived: a withdrawal or transfer reverts `SameBlockExit` if it would take the balance below `lockedShares` while `lockBlock == block.number`. Transfers to the hook itself for staking are exempt. This stops a deposit–swap–withdraw sandwich inside one block. Only the newly received shares are locked, never the address's earlier balance, so a stranger who deposits dust to someone else's address cannot block that person's exit.
+- **Same-block rule (SHOULD).** Shares received from a deposit cannot leave their address in the block they arrived: a withdrawal or transfer reverts `SameBlockExit` if it would take the balance below `lockedShares` while `lockBlock == block.number`. Transfers to the hook itself for staking are exempt, and count against the newly received shares first: staking them in their deposit block lowers `lockedShares` by the amount staked. This stops a deposit–swap–withdraw sandwich inside one block. Only the newly received shares are locked, never the address's earlier balance, so a stranger who deposits dust to someone else's address cannot block that person's exit.
 
 ### 6.8 Curators and the mandate
 
@@ -393,7 +393,7 @@ claimFees(uint8 sleeve)
 
 - **`register`** is permissionless. It needs `stakeShares >= minStakeShares`, a free slot (`NoFreeSleeve` otherwise) and a range that passes mandate rules 1–3, so it reverts `OracleNotReady` on a pool younger than half the TWAP window. The stake moves into the hook. The sleeve starts `Active`, empty, with `score = record = 0` and `prior = entryPrior`. It receives capital at the next `settle()` and is scored from the epoch after that. A curator may be a contract.
 - **`setRange`** is callable only by the sleeve's curator while `Active`. It checks the mandate, removes the whole position into the sleeve's idle balance (skipped if the sleeve has no liquidity), stores the new range, and adds back the largest liquidity that fits at the spot price (skipped if that is zero). Whatever does not fit stays idle. There is no swap, so there is nothing to sandwich.
-- **`retire`** marks the sleeve `Retiring`. At the next `settle()` it is scored one last time, emptied, and becomes `Exited`.
+- **`retire`** marks the sleeve `Retiring`. At the next `settle()` it is scored one last time, emptied, and becomes `Exited`, or `Demoted` if that last scoring meets the demotion test of §6.9 step 6.
 - **`withdrawStake`** works once `epoch >= unlockEpoch` for an `Exited` or `Demoted` sleeve. It returns the remaining stake and any vested or unvested fee shares, and frees the slot.
 - **`claimFees`** transfers `claimable` shares to the curator.
 
@@ -435,7 +435,7 @@ Known limit: slots are first come, first served. A curator who copies the passiv
    feeShares  = feeValue * S / (totalNav − feeValue)     # minted to the hook, added to unvested_i
    peakRecord_i = record_i
    ```
-6. **Demote and exit.** An `Active` sleeve with `record <= −demoteThreshold`, or one marked in step 3, becomes `Demoted`: burn `stake * slashBps / 10_000` and all of `unvested`, and set `unlockEpoch` to the new epoch number plus `unstakeDelayEpochs`. A `Retiring` sleeve becomes `Exited` with the same unlock rule. Burning shares raises the share price for everyone else, which is how depositors are compensated.
+6. **Demote and exit.** An `Active` or `Retiring` sleeve with `record <= −demoteThreshold`, or one marked in step 3, becomes `Demoted`: burn `stake * slashBps / 10_000` and all of `unvested`, and set `unlockEpoch` to the new epoch number plus `unstakeDelayEpochs`. Any other `Retiring` sleeve becomes `Exited` with the same unlock rule. Retiring therefore cannot be used to dodge a slash the next settlement would bring. Burning shares raises the share price for everyone else, which is how depositors are compensated.
 7. **Weights.** Over the participating set, which is the passive sleeve and the `Active` curators, per §6.10.
 8. **Reallocate.** Targets are `T_i = totalNav * w_i / WAD`; leaving sleeves have a target of zero.
    - If nobody is leaving and `Σ|NAV_i − T_i| / 2 < totalNav * rebalanceBandBps / 10_000`, move nothing.
@@ -1267,6 +1267,19 @@ A review on 2026-11-20 checked the data facts against the recon files (row count
 | 11 | §10.3 | Settlement delays in fast markets are expected and reported | The deviation gate can hold settlement off for long stretches |
 | 12 | §16.2 | Q3 notes that the rebalance band adds to the slow learning rate | The headline run may look flat |
 | 13 | Whole document | Renamed from Audition to Podium: `podium-hook`, `PodiumHook`, `PodiumLens`, `IPodium`, share symbol `POD`, `PODIUM_RPC_URLS`, `podium-pipeline`, `DeployPodium.s.sol`, the video lines. The project folder and the `audition-recon` research folder keep their paths. | Owner's choice. "Pod shop" and a ranking in one word |
+
+### 16.5 Review changes (2026-11-23, after the freeze)
+
+The M10 review with the `code-review` skill (§15.1) found one design hole and five smaller defects. The owner chose to fix the hole and the smaller ones that fit the code-size limit, and to list the rest as known limits. None changes a frozen parameter or bot rule; the replay runs were re-made from the fixing commit (replay log, 2026-11-23).
+
+| # | Section | Change | Why |
+|---|---|---|---|
+| 1 | §6.8, §6.9 | A `Retiring` sleeve faces the demotion test too | A curator who saw a losing settlement coming could `retire` first, exit as `Exited` and keep the whole stake and unvested fees |
+| 2 | §6.2 | `register` and `settle` revert `InvalidPool` before initialisation | Before it, `settle` ran an empty settlement and advanced the epoch number |
+| 3 | §6.7 | Staking fresh shares in their deposit block releases them from the same-block lock | Otherwise the lock counted shares already staked and froze the address's earlier balance |
+| 4 | §6.4 | `retire`, `withdrawStake` and `claimFees` touch the oracle first | §6.4 says every state-changing function does; these three did not |
+| 5 | §6.2 | The constructor rejects configs that would brick the hook | No setters: a bad config could never seed, average or settle |
+| — | Known limit | Not fixed: `withdrawStake` can leave a position whose liquidity is worth less than 1 wei at spot in the PoolManager | The fix touches the hook, `SettleLogic` and `SleeveOps` for value below 1 wei; the next curator in that slot is unaffected, as each sleeve removes only its own recorded liquidity |
 
 ---
 
