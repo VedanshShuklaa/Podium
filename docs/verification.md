@@ -1,84 +1,63 @@
 # Verification
 
-Command outputs pasted as produced on 2026-11-19T20:37Z at commit `a25c9b3` (before this file was committed). A claim without output is not a result (spec §11).
+Command outputs pasted as produced on 2026-11-23T16:11Z at commit `a5f3076` (before this file was committed). A claim without output is not a result (spec §11).
 
 ## forge test
 
 ```
 Ran 8 tests for test/unit/Mandate.t.sol:MandateTest
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 840.21µs (349.91µs CPU time)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 813.14µs (335.59µs CPU time)
 Ran 1 test for test/replay/ReplayFull.t.sol:ReplayFullTest
-Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 8.39ms (73.71µs CPU time)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 3.68ms (66.66µs CPU time)
 Ran 6 tests for test/unit/SettleLogic.t.sol:SettleLogicTest
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 7.18ms (6.64ms CPU time)
-Ran 3 tests for test/hook/Lens.t.sol:LensTest
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 32.94ms (17.58ms CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 4.05ms (3.49ms CPU time)
 Ran 1 test for test/replay/TapeReader.t.sol:TapeReaderTest
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 49.77ms (49.42ms CPU time)
-Ran 6 tests for test/hook/Bots.t.sol:BotsTest
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 74.76ms (40.68ms CPU time)
-Ran 8 tests for test/unit/SleeveMath.t.sol:SleeveMathTest
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 124.34ms (179.67ms CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 28.53ms (28.14ms CPU time)
 Ran 4 tests for test/hook/Deploy.t.sol:DeployTest
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 137.26ms (5.73ms CPU time)
-Ran 6 tests for test/hook/Economics.t.sol:EconomicsTest
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 159.18ms (147.03ms CPU time)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 61.65ms (3.27ms CPU time)
+Ran 8 tests for test/unit/SleeveMath.t.sol:SleeveMathTest
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 95.47ms (149.46ms CPU time)
+Ran 3 tests for test/hook/Lens.t.sol:LensTest
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 146.29ms (8.65ms CPU time)
+Ran 11 tests for test/hook/Curator.t.sol:CuratorTest
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 175.81ms (12.43ms CPU time)
+Ran 6 tests for test/hook/Bots.t.sol:BotsTest
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 178.26ms (46.63ms CPU time)
+Ran 2 tests for test/hook/Hardening.t.sol:HardeningTest
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 184.33ms (66.70ms CPU time)
 Ran 11 tests for test/hook/Settle.t.sol:SettleTest
-Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 221.49ms (293.51ms CPU time)
-Ran 10 tests for test/hook/Curator.t.sol:CuratorTest
-Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 231.22ms (227.33ms CPU time)
-Ran 6 tests for test/unit/TwapOracle.t.sol:TwapOracleTest
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 230.82ms (230.92ms CPU time)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 238.30ms (262.37ms CPU time)
 Ran 1 test for test/replay/FeeGrowth.t.sol:FeeGrowthTest
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 822.69ms (820.04ms CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 880.52ms (876.70ms CPU time)
 Ran 1 test for test/replay/ReplaySample.t.sol:ReplaySampleTest
 Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.64s (1.64s CPU time)
-Ran 19 tests for test/hook/Vault.t.sol:VaultTest
-Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 1.65s (2.61s CPU time)
 Ran 5 tests for test/unit/WeightMath.t.sol:WeightMathTest
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 2.07s (4.11s CPU time)
-Ran 2 tests for test/hook/Hardening.t.sol:HardeningTest
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 11.53s (11.58s CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 2.33s (2.43s CPU time)
+Ran 21 tests for test/hook/Vault.t.sol:VaultTest
+Suite result: ok. 21 passed; 0 failed; 0 skipped; finished in 6.58s (3.32s CPU time)
+Ran 6 tests for test/unit/TwapOracle.t.sol:TwapOracleTest
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 6.67s (6.67s CPU time)
+Ran 9 tests for test/hook/Economics.t.sol:EconomicsTest
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 7.57s (163.39ms CPU time)
 Ran 8 tests for test/invariant/PodiumInvariants.t.sol:PodiumInvariants
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 29.08s (83.57s CPU time)
-Ran 18 test suites in 29.08s (48.08s CPU time): 105 tests passed, 0 failed, 1 skipped (106 total tests)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 23.08s (72.67s CPU time)
+Ran 18 test suites in 23.08s (49.87s CPU time): 111 tests passed, 0 failed, 1 skipped (112 total tests)
 ```
 
 ## Hook size
 
 ```
 | Contract                        | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
-| PodiumHook                      | 23,735           | 26,705            | 841                | 22,447              |
+| PodiumHook                      | 23,957           | 27,088            | 619                | 22,064              |
 | PodiumLens                      | 9,425            | 9,964             | 15,151             | 39,188              |
-| SettleLogic                     | 6,676            | 6,728             | 17,900             | 42,424              |
+| SettleLogic                     | 6,710            | 6,762             | 17,866             | 42,390              |
 | SleeveOps                       | 6,816            | 6,868             | 17,760             | 42,284              |
-15 |     PodiumHook public immutable hook;
-16 |     PodiumLens public immutable lens;
-  --> src/libraries/SettleLogic.sol:77:28
-  --> src/libraries/SettleLogic.sol:95:34
- --> src/libraries/SleeveOps.sol:6:9
-20 |     PodiumHook public immutable hook;
-  --> src/libraries/SleeveOps.sol:31:18
-  --> src/libraries/SleeveOps.sol:37:46
-  --> src/libraries/SleeveOps.sol:38:46
-  --> src/libraries/SleeveOps.sol:39:50
-  --> src/libraries/SleeveOps.sol:39:58
-  --> src/libraries/SleeveOps.sol:39:90
-  --> src/libraries/SleeveOps.sol:39:98
-  --> src/libraries/SleeveOps.sol:48:20
-  --> src/libraries/SleeveOps.sol:49:20
-  --> src/libraries/SleeveOps.sol:58:24
-  --> src/libraries/SleeveOps.sol:59:24
-   --> src/libraries/SleeveOps.sol:125:61
-   --> src/libraries/SleeveOps.sol:126:18
-   --> src/libraries/SleeveOps.sol:127:18
 ```
 
 ## Pipeline unit tests
 
 ```
-Ran 16 tests in 1.234s
-
+Ran 17 tests in 1.352s
 OK
 ```
 
@@ -128,12 +107,19 @@ conservation: {"settlements": 179, "max_abs_unit_difference": 4, "ok": true}
 passive_model: {"epochs_compared": 178, "max_relative_error": 1.3161664562969754e-07, "ok": true}
 standalone_passive_lp: {"initial_value_token1_raw": "2030626446", "final_value_token1_raw": "1795654514", "return": -0.1157140115371077, "ok": true}
 MUST checks: PASS
+[fresh]
+tick_math: {"rows": 9429, "inconsistent": 0, "ok": true}
+weights: {"epochs": 31, "max_abs_error_wad": 3, "score_record_recurrence_errors": 0, "ok": true}
+conservation: {"settlements": 31, "max_abs_unit_difference": 4, "ok": true}
+passive_model: {"epochs_compared": 30, "max_relative_error": 2.2271923191468345e-08, "ok": true}
+standalone_passive_lp: {"initial_value_token1_raw": "1989549654", "final_value_token1_raw": "1959413859", "return": -0.015147043422320134, "ok": true}
+MUST checks: PASS
 ```
 
 ## Full-tape fee-growth check
 
 ```
-[PASS] test_feeGrowthMatchesClosedForm() (gas: 6279419569)
+[PASS] test_feeGrowthMatchesClosedForm() (gas: 5911981547)
 ```
 
 ## Local end-to-end check on anvil
@@ -151,5 +137,6 @@ check-local: PASS
 ## Frontend build
 
 ```
-✓ built in 313ms
+✓ built in 460ms
 ```
+
