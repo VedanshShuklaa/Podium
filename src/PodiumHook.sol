@@ -15,6 +15,7 @@ import {BalanceDelta} from "@uniswap/v4-core/src/types/BalanceDelta.sol";
 import {ModifyLiquidityParams, SwapParams} from "@uniswap/v4-core/src/types/PoolOperation.sol";
 import {Hooks} from "@uniswap/v4-core/src/libraries/Hooks.sol";
 import {FullMath} from "@uniswap/v4-core/src/libraries/FullMath.sol";
+import {TickMath} from "@uniswap/v4-core/src/libraries/TickMath.sol";
 import {StateLibrary} from "@uniswap/v4-core/src/libraries/StateLibrary.sol";
 import {TransientStateLibrary} from "@uniswap/v4-core/src/libraries/TransientStateLibrary.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
@@ -80,6 +81,12 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
             revert InvalidPool();
         }
         if (cfg.passiveLower % tickSpacing_ != 0 || cfg.passiveUpper % tickSpacing_ != 0) revert InvalidPool();
+        // No setters: a config that could never seed, average or settle would brick the hook for good.
+        if (
+            cfg.passiveLower >= cfg.passiveUpper || cfg.passiveLower < TickMath.MIN_TICK
+                || cfg.passiveUpper > TickMath.MAX_TICK || cfg.passiveFloorWad > WAD || cfg.curatorCapWad > WAD
+                || cfg.twapWindow < 2
+        ) revert InvalidPool();
         currency0 = c0;
         currency1 = c1;
         fee = fee_;
@@ -208,6 +215,7 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
 
     /// @notice Open a curator sleeve. Permissionless; needs a stake of vault shares and a range inside rules 1-3.
     function register(int24 lower, int24 upper, uint256 stakeShares) external nonReentrant returns (uint8 id) {
+        if (!initialized) revert InvalidPool();
         _oracle.touch(_cfg.twapWindow);
         if (stakeShares < _cfg.minStakeShares) revert StakeTooLow();
         for (id = 1; id < MAX_SLEEVES; ++id) {
@@ -246,6 +254,7 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
 
     /// @notice Leave at the next settlement: the sleeve is scored once more, emptied, and becomes Exited.
     function retire(uint8 id) external nonReentrant {
+        _oracle.touch(_cfg.twapWindow);
         Sleeve storage s = _curatorSleeve(id);
         if (s.status != Status.Active) revert SleeveNotActive();
         s.status = Status.Retiring;
@@ -254,6 +263,7 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
 
     /// @notice After exit or demotion and the unlock delay: return the stake and any fee shares, free the slot.
     function withdrawStake(uint8 id) external nonReentrant {
+        _oracle.touch(_cfg.twapWindow);
         Sleeve storage s = _curatorSleeve(id);
         if ((s.status != Status.Exited && s.status != Status.Demoted) || epoch < s.unlockEpoch) revert StakeLocked();
         uint256 amount = s.stake + s.unvested + s.claimable;
@@ -267,6 +277,7 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
 
     /// @notice Transfer vested performance-fee shares to the curator.
     function claimFees(uint8 id) external nonReentrant {
+        _oracle.touch(_cfg.twapWindow);
         Sleeve storage s = _curatorSleeve(id);
         uint256 amount = s.claimable;
         s.claimable = 0;
@@ -296,6 +307,7 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
     /// @notice Close the epoch: collect fees, value every sleeve, score against passive, update weights, move
     /// capital in kind, compound, set new baselines. Permissionless.
     function settle() external nonReentrant {
+        if (!initialized) revert InvalidPool();
         _oracle.touch(_cfg.twapWindow);
         if (block.timestamp < uint256(epochStart) + _cfg.epochLength) revert EpochNotOver();
         int24 tw = twapTick();
@@ -533,10 +545,13 @@ contract PodiumHook is BaseHook, ERC20, ReentrancyGuard, IUnlockCallback, IPodiu
     }
 
     /// @dev Same-block rule: shares received from a deposit cannot leave their address in that block.
-    /// Only the newly received shares are locked; transfers to the hook (staking) are exempt.
+    /// Only the newly received shares are locked; transfers to the hook (staking) are exempt and count
+    /// against the fresh shares first, so staking them never freezes the address's earlier balance.
     function _update(address from, address to, uint256 value) internal override {
-        if (from != address(0) && to != address(this) && lockBlock[from] == block.number) {
-            if (balanceOf(from) < value + lockedShares[from]) revert SameBlockExit();
+        if (from != address(0) && lockBlock[from] == block.number) {
+            uint256 locked = lockedShares[from];
+            if (to == address(this)) lockedShares[from] = value < locked ? locked - value : 0;
+            else if (balanceOf(from) < value + locked) revert SameBlockExit();
         }
         super._update(from, to, value);
     }

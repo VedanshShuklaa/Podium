@@ -245,4 +245,49 @@ contract VaultTest is PodiumTestBase {
         weth.mint(address(hook), 1e20);
         assertEq(lens.navAtSpot(), navBefore);
     }
+
+    // ------------------------------------------------------------- deployment and initialisation guards
+
+    function deployExt(IPodium.Config memory cfg) external returns (PodiumHook) {
+        return deployHook(Currency.wrap(WETH_ADDR), Currency.wrap(USDC_ADDR), address(this), cfg);
+    }
+
+    function test_constructorRejectsConfigsThatWouldBrickTheHook() public {
+        IPodium.Config memory cfg = defaultConfig();
+        cfg.passiveLower = 0;
+        cfg.passiveUpper = 0; // empty passive range: the seed could never be added
+        vm.expectRevert(IPodium.InvalidPool.selector);
+        this.deployExt(cfg);
+
+        cfg = defaultConfig();
+        cfg.passiveLower = -887_280; // aligned, but below the lowest usable tick
+        vm.expectRevert(IPodium.InvalidPool.selector);
+        this.deployExt(cfg);
+
+        cfg = defaultConfig();
+        cfg.passiveFloorWad = 1e18 + 1; // `WAD - floor` would underflow in every settle
+        vm.expectRevert(IPodium.InvalidPool.selector);
+        this.deployExt(cfg);
+
+        cfg = defaultConfig();
+        cfg.curatorCapWad = 1e18 + 1;
+        vm.expectRevert(IPodium.InvalidPool.selector);
+        this.deployExt(cfg);
+
+        cfg = defaultConfig();
+        cfg.twapWindow = 1; // half the window rounds to zero: no averaging at all
+        vm.expectRevert(IPodium.InvalidPool.selector);
+        this.deployExt(cfg);
+
+        this.deployExt(defaultConfig()); // the default still deploys
+    }
+
+    function test_settleAndRegisterNeedAnInitialisedPool() public {
+        PodiumHook fresh = this.deployExt(defaultConfig()); // never initialised
+        nextBlock(14_400);
+        vm.expectRevert(IPodium.InvalidPool.selector);
+        fresh.settle();
+        vm.expectRevert(IPodium.InvalidPool.selector);
+        fresh.register(-600, 600, 0);
+    }
 }

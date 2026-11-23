@@ -135,10 +135,12 @@ library SettleLogic {
     }
 
     /// @dev Step 6. Demote on record <= -threshold (or total loss): slash part of the stake, burn unvested.
+    ///      A Retiring sleeve is tested too, so retiring before a losing settlement cannot dodge the slash.
     function _demote(Row[6] memory rows, Params memory p, Out memory o, bool[6] memory forced) private pure {
         for (uint256 i = 1; i < N; ++i) {
             Row memory r = rows[i];
-            if (r.status == IPodium.Status.Active && (forced[i] || r.record <= -int256(p.demoteThresholdWad))) {
+            bool scored = r.status == IPodium.Status.Active || r.status == IPodium.Status.Retiring;
+            if (scored && (forced[i] || r.record <= -int256(p.demoteThresholdWad))) {
                 uint256 slash = r.stake * p.slashBps / 10_000;
                 o.slashed[i] = slash;
                 o.burnedUnvested[i] = r.unvested;

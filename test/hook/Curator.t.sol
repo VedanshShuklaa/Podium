@@ -158,4 +158,18 @@ contract CuratorTest is PodiumTestBase {
         assertEq(usdc.balanceOf(address(manager)), pmUsdc);
         assertEq(hook.totalSupply(), supply);
     }
+
+    /// Staking freshly deposited shares in the same block releases them from the lock, so the
+    /// address's earlier balance stays free (spec §6.7).
+    function test_stakingFreshSharesKeepsTheEarlierBalanceFree() public {
+        uint256 old = hook.balanceOf(alice);
+        depositAs(alice, 2 * (seedShares / 100)); // fresh, locked for this block
+        vm.prank(alice);
+        hook.register(c - 600, c + 600, seedShares / 100); // stakes half of the fresh shares
+        vm.prank(alice);
+        vm.expectRevert(IPodium.SameBlockExit.selector);
+        hook.withdraw(old + 1, 0, 0, alice, block.timestamp); // the other fresh half is still locked
+        withdrawAs(alice, old); // the earlier balance leaves
+        assertEq(hook.balanceOf(alice), seedShares / 100);
+    }
 }

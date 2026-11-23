@@ -109,6 +109,35 @@ contract EconomicsTest is PodiumTestBase {
         assertEq(hook.balanceOf(carol), 0);
     }
 
+    /// Retiring just before a losing settlement does not dodge the slash: the last scoring still demotes.
+    function test_retiringBeforeABigLossStillDemotes() public {
+        uint8 b = register(bob, c - 30, c + 30);
+        settleAfterEpoch(); // funded
+        uint256 supplyBefore = hook.totalSupply();
+        uint256 stake = hook.getSleeve(b).stake;
+        vm.prank(bob);
+        hook.retire(b);
+        settleAt(c - 5000);
+        IPodium.Sleeve memory s = hook.getSleeve(b);
+        assertEq(uint8(s.status), uint8(IPodium.Status.Demoted), "demoted, not exited");
+        assertEq(s.stake, stake - stake / 2, "half the stake slashed");
+        assertEq(hook.totalSupply(), supplyBefore - stake / 2, "slashed shares are burned");
+        assertEq(s.liquidity, 0, "emptied");
+    }
+
+    /// A retiring sleeve that did not lose past the threshold exits normally, keeping its stake.
+    function test_retiringWithoutABigLossExits() public {
+        uint8 b = register(bob, c - 30, c + 30);
+        settleAfterEpoch();
+        uint256 stake = hook.getSleeve(b).stake;
+        vm.prank(bob);
+        hook.retire(b);
+        settleAfterEpoch();
+        IPodium.Sleeve memory s = hook.getSleeve(b);
+        assertEq(uint8(s.status), uint8(IPodium.Status.Exited));
+        assertEq(s.stake, stake, "no slash");
+    }
+
     function test_demotionBurnsUnvestedFees() public {
         uint8 a = register(alice, c - 30, c + 30);
         settleAfterEpoch();
@@ -178,5 +207,32 @@ contract EconomicsTest is PodiumTestBase {
         uint256 got0Value = SleeveMath.value1(got0, TickMath.getSqrtPriceAtTick(tw));
         uint256 cost = spent1 > got0Value ? spent1 - got0Value : 0;
         assertGt(cost, feeValue, "pushing the mark costs more than the fee it mints");
+    }
+
+    // ------------------------------------------------------------- every entrypoint touches the oracle (§6.4)
+
+    /// `TwapOracle.State.lastTs`: storage slot 106 of PodiumHook (`forge inspect PodiumHook storageLayout`),
+    /// after int56 tickCumulative and int24 lastTick.
+    function oracleLastTs() internal view returns (uint32) {
+        return uint32(uint256(vm.load(address(hook), bytes32(uint256(106)))) >> 80);
+    }
+
+    function test_retireClaimAndWithdrawStakeTouchTheOracle() public {
+        uint8 b = register(bob, c - 600, c + 600);
+        nextBlock(100);
+        vm.prank(bob);
+        hook.claimFees(b);
+        assertEq(oracleLastTs(), block.timestamp, "claimFees");
+        nextBlock(100);
+        vm.prank(bob);
+        hook.retire(b);
+        assertEq(oracleLastTs(), block.timestamp, "retire");
+        settleAfterEpoch();
+        settleAfterEpoch();
+        settleAfterEpoch();
+        nextBlock(100);
+        vm.prank(bob);
+        hook.withdrawStake(b);
+        assertEq(oracleLastTs(), block.timestamp, "withdrawStake");
     }
 }
