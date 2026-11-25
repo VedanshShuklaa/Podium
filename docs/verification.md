@@ -44,6 +44,24 @@ Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 23.08s (72.67s CPU 
 Ran 18 test suites in 23.08s (49.87s CPU time): 111 tests passed, 0 failed, 1 skipped (112 total tests)
 ```
 
+## Deep invariant run (pre-submission)
+
+`FOUNDRY_PROFILE=deep forge test --match-path 'test/invariant/*'` (512 runs at depth 300), run on 2026-11-25 at
+commit `050ed9d` with forge 1.5.0-stable. Contracts are unchanged since `a5f3076`; `050ed9d` touched this file only.
+
+```
+Ran 8 tests for test/invariant/PodiumInvariants.t.sol:PodiumInvariants
+[PASS] invariant_I12_oracle() (runs: 512, calls: 153600, reverts: 0)
+[PASS] invariant_I1_backing() (runs: 512, calls: 153600, reverts: 0)
+[PASS] invariant_I2_mirror() (runs: 512, calls: 153600, reverts: 0)
+[PASS] invariant_I3_shares() (runs: 512, calls: 153600, reverts: 0)
+[PASS] invariant_I4_exit() (runs: 512, calls: 153600, reverts: 0)
+[PASS] invariant_I7_weights() (runs: 512, calls: 153600, reverts: 0)
+[PASS] invariant_I8_passive() (runs: 512, calls: 153600, reverts: 0)
+[PASS] invariant_noRecordedViolation() (runs: 512, calls: 153600, reverts: 0)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 551.29s (1673.23s CPU time)
+```
+
 ## Hook size
 
 ```
