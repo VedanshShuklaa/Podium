@@ -5,9 +5,9 @@ enforces. Every epoch the hook measures what each slice actually earned against 
 competes, and moves capital toward the better ones. Depositors hold one share token, never pick a manager, and can
 always leave in kind.
 
-- App: the live vault on Unichain Sepolia (deposit, withdraw, register and run a curator sleeve) plus the replay of
-  real mainnet flow. Built by `.github/workflows/pages.yml` (GitHub Pages, once enabled), or run it locally:
-  `cd frontend && pnpm install && pnpm dev`. Demo runbook: [`docs/demo.md`](docs/demo.md).
+- App: <https://vedanshshuklaa.github.io/Podium/>, the live vault on Unichain Sepolia (deposit, withdraw, register
+  and run a curator sleeve) plus the replay of real mainnet flow. Built by `.github/workflows/pages.yml` on every
+  push to `main`, or run it locally: `cd frontend && pnpm install && pnpm dev`. Demo runbook: [`docs/demo.md`](docs/demo.md).
 - Video: _to be added by the owner._
 - Deployments: [`DEPLOYMENTS.md`](DEPLOYMENTS.md).
 
@@ -176,7 +176,7 @@ Measured by `forge test --match-test test_gasReport` (written to `data/results/g
 ## Reproduce it
 
 ```bash
-git clone --recurse-submodules <this repository> && cd podium-hook
+git clone --recurse-submodules https://github.com/VedanshShuklaa/Podium && cd Podium
 forge test                                   # unit, hook, invariant, 2,000-row replay, fee-growth check
 make replay RUN=full                         # the whole tape through the hook (about 30 s)
 make reference RUN=full && make report RUN=full
