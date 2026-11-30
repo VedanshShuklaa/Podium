@@ -126,7 +126,12 @@ const short = (a: string) => a.slice(0, 6) + "…" + a.slice(-4);
 
 function rank(rows: SleeveView[]): SleeveView[] {
   const out = (s: SleeveView) => (s.status === Status.Demoted || s.status === Status.Exited ? 1 : 0);
-  return rows.slice().sort((a, b) => out(a) - out(b) || b.record - a.record || b.growth - a.growth || a.id - b.id);
+  // Passive wins a tie on record: a curator leads only by beating it (as the headline says), and a sleeve that has
+  // just joined, with a record of zero and no growth yet, must not rank above the benchmark.
+  const passive = (s: SleeveView) => (s.kind === "passive" ? 1 : 0);
+  return rows
+    .slice()
+    .sort((a, b) => out(a) - out(b) || b.record - a.record || passive(b) - passive(a) || b.growth - a.growth || a.id - b.id);
 }
 
 let configCache: Config | null = null;

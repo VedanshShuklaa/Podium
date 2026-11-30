@@ -103,14 +103,16 @@ const STEP_H = [120, 168, 88, 28];
 function finding(s: Snapshot): string {
   const top = s.sleeves[0];
   const active = s.sleeves.filter((x) => x.kind === "curator" && x.status === Status.Active);
+  // The connected wallet's own sleeve is named "You", which takes the plural verb.
+  const verb = (name: string, one: string, you: string) => (name === "You" ? you : one);
   const lead =
     top && top.kind === "curator" && top.record > 0
-      ? `${top.name} leads passive by ${pc(top.record)}.`
+      ? `${top.name} ${verb(top.name, "leads", "lead")} passive by ${pc(top.record)}.`
       : "Passive leads: no curator is beating it right now.";
   const watch = active.slice().sort((a, b) => a.record - b.record)[0];
   if (watch && watch.record < 0) {
     const gap = (watch.record + s.config.demoteThreshold) * 100;
-    return `${lead} ${watch.name} is ${gap.toFixed(1)} pts from demotion.`;
+    return `${lead} ${watch.name} ${verb(watch.name, "is", "are")} ${gap.toFixed(1)} pts from demotion.`;
   }
   if (active.length === 0) return `${lead} No curator is active.`;
   return lead;
