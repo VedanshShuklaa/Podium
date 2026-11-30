@@ -5,8 +5,9 @@ enforces. Every epoch the hook measures what each slice actually earned against 
 competes, and moves capital toward the better ones. Depositors hold one share token, never pick a manager, and can
 always leave in kind.
 
-- Replay site: built from this repository by `.github/workflows/pages.yml` (GitHub Pages, once enabled) — or run it
-  locally: `cd frontend && pnpm install && pnpm dev`.
+- App: the live vault on Unichain Sepolia (deposit, withdraw, register and run a curator sleeve) plus the replay of
+  real mainnet flow. Built by `.github/workflows/pages.yml` (GitHub Pages, once enabled), or run it locally:
+  `cd frontend && pnpm install && pnpm dev`. Demo runbook: [`docs/demo.md`](docs/demo.md).
 - Video: _to be added by the owner._
 - Deployments: [`DEPLOYMENTS.md`](DEPLOYMENTS.md).
 
@@ -220,7 +221,7 @@ script/                       DeployDemoTokens, DeployPodium (CREATE2 hook addre
 test/                         unit, hook scenarios, invariants I1–I12, replay harness and runs
 pipeline/  sim/               data pipeline (Python stdlib) and the independent reference model
 data/                         pinned tape, derived files, committed results
-frontend/                     the static replay site
+frontend/                     the app: live Unichain Sepolia vault (viem) and the replay site
 ```
 
 The hook has four permissions: `afterInitialize` (only the configured initializer, only this pool key),

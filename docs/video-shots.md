@@ -1,13 +1,22 @@
 # Video shot list (owner records, own voice, at most 5 minutes)
 
-Each shot can be produced with one command. Build and serve the site first:
-`cd frontend && pnpm install && pnpm build && pnpm preview`.
+Set up first with [`demo.md`](demo.md): a funded wallet that is not the deployer, `pnpm dev` in `frontend/`, and
+`python3 scripts/keeper-live.py --loop` running for five minutes before the take so the vault is moving. Rehearse
+the curator part on a fork; the live chain has two curator slots left and never frees one.
 
-| Time | Shot | How to produce it |
+| Time | Shot | What to show and say |
 |---|---|---|
-| 0:00–0:30 | "Today you choose a liquidity manager by reputation. Podium chooses by results." Then the real figure from the README's problem section: 302 positions touched, 7 same-transaction rebalances in a month. | README, "The problem" (generated from `lp_behaviour.json`). |
-| 0:30–1:15 | How it works, on the diagram: one share, sleeves, the five mandate rules, settle every four hours, stake and demotion. | README "How it works" (the Mermaid diagram renders on GitHub), or the site's four-step strip at the bottom. |
-| 1:15–2:45 | The race on real prices. Run "Full tape (headline)", press **Replay from the start** at 16×. Point at the passive range never moving, the reckless band chasing the price, the 29 October drop, and the capital chart under it. | The site. Scrub with the slider to 29 Oct and 5 Nov. |
-| 2:45–3:30 | A refused move and its reason (the event feed on the left at any day mark); the demotion of the reckless curator on 5 Nov (red entry, tower shows "Demoted: half its stake was burned"); then a depositor leaving mid-replay: run `python3 scripts/check-local.py` and show its "a second depositor deposited / and withdrew in full" lines. | The site's event feed; terminal. |
-| 3:30–4:30 | The numbers, honestly: vault against passive against each curator; measured regret beside the bound; the holdout row and the learning-rate sweep; gas. Say plainly that in this falling month every scripted curator lost to passive and the vault trailed passive, and that the parameters were frozen before the holdout. Then what is real and what is modelled. | The site's results panel; README "Results on real flow" and the runs table. |
-| 4:30–5:00 | "Curators race; capital follows proof." Repository and site. | Repository page. |
+| 0:00–0:25 | The problem | README, "The problem". "Today you choose a liquidity manager by reputation. Podium chooses by results." In the month on the tape, 302 positions were touched and only 7 transactions rebalanced in place: managers work from outside Uniswap and nobody can check their record first. |
+| 0:25–1:10 | The vault, live | Vault page. One vault, one share token (POD). Each sleeve is a slice of the vault's liquidity: passive is full range and nobody controls it; curators each run one range. The podium ranks them by record against passive; the capital bar shows who holds the money. Point at the countdown: "every two minutes here (every four hours in production) the hook scores everyone and moves capital." Let a settlement happen on camera: the epoch number ticks, the activity feed gets "Epoch N settled", the bar shifts. Mention that the keeper is replaying real ETH/USDC prices at 120× speed. |
+| 1:10–1:50 | A depositor | Connect the wallet. Mint test tokens. Type 0.5 mWETH; the mUSDC side fills in at the vault's mix; "You receive x% of the vault". Approve and deposit (wallet prompts for the approvals and the deposit). Activity shows "Deposit". Open the Withdraw tab: the position in dollars and what you get back, in kind, from every sleeve. "No lockup, no admin key." |
+| 1:50–3:00 | A curator | Curate tab. Read the mandate panel: width, centre, how far and how often a range can move, demotion at −10% with half the stake burned, passive keeps at least 20%. Type a range far from the market (for example 2,200–2,300 when the market is near 1,850): the checklist goes red. Press **Ask the hook anyway**: the contract itself answers "Range refused: centred too far from the market price." Then press ±5% and **Register** with the minimum stake. "Your sleeve" appears; the leaderboard shows **You**. If time allows, wait for the next settlement and show your record and weight. |
+| 3:00–3:35 | Accountability | Back on the vault page, leaderboard: Steady and Reckless both show **Demoted**. Say it plainly: when a record falls 10% behind passive the hook demotes the curator and burns half its stake, with no admin involved. Click "Hook contract" in the footer to show it is a real contract on Unichain Sepolia. |
+| 3:35–4:35 | The evidence, honestly | Replay tab, "Full tape (headline)", **Replay from the start** at 16×. 47,256 real mainnet swaps through the same hook bytecode. Point at the passive range never moving, the reckless band chasing the price, the 29 October drop, the demotion. Then the results: in this falling month every scripted curator lost to passive and the vault trailed passive (−13.30% against −10.74%); every deliberate out-of-mandate move was refused, the reckless curator was demoted, and the parameters were frozen before the holdout. Real: prices, timing, fees, the hook. Modelled: the scripted curators and the vault size. |
+| 4:35–5:00 | Close | "Curators race; capital follows proof." Repository and live site. |
+
+## Checks before the take
+
+- The keeper terminal shows a "settled epoch" line every two minutes and no "error" lines.
+- The vault page shows "next settlement in m:ss" counting down, not "settlement due".
+- The wallet is on Unichain Sepolia, holds some ETH, and is not the deployer account.
+- A browser zoom of 110–125% makes the numbers readable at 1080p.
