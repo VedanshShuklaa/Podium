@@ -185,13 +185,13 @@
     }
   }
 
-  // A count drawn as dots: data-n in all, the first data-on of them in pink.
+  // A count drawn as dots: data-n in all, the first data-on of them in ink.
   for (const box of document.querySelectorAll(".dots")) {
     const n = Number(box.dataset.n), on = Number(box.dataset.on);
     for (let i = 0; i < n; i++) html("i", i < on ? "on" : "", undefined, box);
   }
 
-  // Every move of the month, in order: ink for Reckless, pink for Steady, a red ring for a refusal.
+  // Every move of the month, in order: grey for Reckless, ink for Steady, a red ring for a refusal.
   for (const box of document.querySelectorAll(".moves")) {
     for (const [, sleeve, ok] of T.moves) {
       html("i", ok ? (sleeve === 1 ? "steady" : "reckless") : "refused", undefined, box);
