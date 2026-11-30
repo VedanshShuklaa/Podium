@@ -1,0 +1,218 @@
+// Draws the deck's figures from window.TAPE (data.js): the price tape on every slide, the opening chart,
+// curator records, the move grid and the capital podiums. Static output, so the PDF export sees finished SVG.
+(() => {
+  const T = window.TAPE;
+  const NS = "http://www.w3.org/2000/svg";
+  const t0 = T.t0;
+  const t1 = T.t0 + (T.price.length - 1) * T.step;
+  const SLEEVES = ["Passive", "Steady", "Set and forget", "Reckless"];
+
+  const el = (tag, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const html = (tag, cls, text, parent) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const priceAt = (ts) => {
+    const f = Math.min(Math.max((ts - t0) / T.step, 0), T.price.length - 1);
+    const i = Math.floor(f);
+    const j = Math.min(i + 1, T.price.length - 1);
+    return T.price[i] + (T.price[j] - T.price[i]) * (f - i);
+  };
+  const pct = (v, digits = 2) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(digits) + "%";
+
+  // A price path split at `at`: inked before it, pale after it.
+  function pricePath(svg, w, h, lo, hi, at, strokes) {
+    const X = (ts) => ((ts - t0) / (t1 - t0)) * w;
+    const Y = (p) => h - ((p - lo) / (hi - lo)) * h;
+    const pts = T.price.map((p, i) => [X(t0 + i * T.step), Y(p)]);
+    const cut = [X(at), Y(priceAt(at))];
+    const past = pts.filter((p) => p[0] < cut[0]).concat([cut]);
+    const future = [cut].concat(pts.filter((p) => p[0] > cut[0]));
+    const line = (list, stroke, width) =>
+      el("polyline", {
+        points: list.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" "),
+        fill: "none", stroke, "stroke-width": width, "stroke-linejoin": "round", "stroke-linecap": "round",
+      }, svg);
+    if (future.length > 1) line(future, strokes.future, strokes.width);
+    if (past.length > 1) line(past, strokes.past, strokes.width);
+    return { X, Y, cut };
+  }
+
+  // The tape along the foot of a slide: the month so far, a pin at this slide's moment, its date and price.
+  for (const box of document.querySelectorAll(".tape")) {
+    const at = Number(box.dataset.at);
+    const w = box.clientWidth, h = box.clientHeight;
+    const svg = el("svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}`, overflow: "visible" }, box);
+    const lineTop = 40, lineH = h - lineTop - 6;
+    const g = el("g", { transform: `translate(0 ${lineTop})` }, svg);
+    const { cut } = pricePath(g, w, lineH, 1800, 2560, at, { past: "#131318", future: "#dcdce3", width: 3 });
+    // The live pin is pink; a refusal or the demotion pins in red.
+    const tone = box.dataset.tone === "neg" ? "#b3261e" : "#e0157a";
+    el("circle", { cx: cut[0], cy: cut[1] + lineTop, r: 8, fill: tone, stroke: "#fff", "stroke-width": 4 }, svg);
+    const label = html("div", "tape-label", undefined, box);
+    label.style.color = tone;
+    html("b", "", box.dataset.label, label);
+    const lw = label.offsetWidth;
+    label.style.left = `${Math.min(Math.max(cut[0] - lw / 2, 0), w - lw)}px`;
+  }
+
+  // The opening chart: the whole month at full width.
+  for (const box of document.querySelectorAll(".bigtape")) {
+    const w = box.clientWidth, h = box.clientHeight;
+    const svg = el("svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}`, overflow: "visible" }, box);
+    const { X, Y } = pricePath(svg, w, h, 1800, 2550, t1, { past: "#131318", future: "#131318", width: 5 });
+    for (const pin of box.parentElement.querySelectorAll("[data-pin]")) {
+      const ts = Number(pin.dataset.pin);
+      const x = X(ts), y = Y(priceAt(ts));
+      const color = pin.dataset.tone === "neg" ? "#b3261e" : "#e0157a";
+      const top = pin.offsetTop + pin.offsetHeight - box.offsetTop + 12;
+      el("line", { x1: x, y1: y, x2: x, y2: top, stroke: color, "stroke-width": 4 }, svg);
+      el("circle", { cx: x, cy: y, r: 11, fill: color, stroke: "#fff", "stroke-width": 4 }, svg);
+    }
+    el("circle", { cx: 0, cy: Y(T.price[0]), r: 11, fill: "#131318", stroke: "#fff", "stroke-width": 4 }, svg);
+    el("circle", { cx: w, cy: Y(T.price[T.price.length - 1]), r: 13, fill: "#131318", stroke: "#fff", "stroke-width": 4 }, svg);
+  }
+
+  // Curator records against passive, drawn to the same time axis as the tape. Each curator keeps one colour on
+  // every slide; Reckless turns red only from the settlement that demoted it.
+  for (const box of document.querySelectorAll(".records")) {
+    const until = Number(box.dataset.until);
+    const w = box.clientWidth, h = box.clientHeight;
+    const hi = 0.03, lo = -0.125;
+    const X = (ts) => ((ts - t0) / (t1 - t0)) * w;
+    const Y = (v) => ((hi - v) / (hi - lo)) * h;
+    const svg = el("svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}`, overflow: "visible" }, box);
+    el("rect", { x: 0, y: Y(-0.1) - 2, width: w, height: 4, fill: "#f6d6d3" }, svg);
+    el("rect", { x: 0, y: Y(0) - 3, width: w, height: 6, fill: "#e4e4ea" }, svg);
+    const ax = (v, text, cls) => {
+      const n = html("div", `axis ${cls || ""}`, text, box);
+      n.style.top = `${Y(v)}px`;
+    };
+    ax(0, "Passive", "zero");
+    ax(-0.1, "Demotion at −10%", "cut");
+    const RED = "#b3261e";
+    const series = [
+      { i: 1, name: "Steady", color: "#131318" },
+      { i: 2, name: "Set and forget", color: "#a80f5b" },
+      { i: 3, name: "Reckless", color: "#5d5d6b" },
+    ];
+    const line = (list, stroke) =>
+      el("polyline", {
+        points: list.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "),
+        fill: "none", stroke, "stroke-width": 4, "stroke-linejoin": "round",
+      }, svg);
+    const ends = [];
+    for (const s of series) {
+      const pts = [];
+      let cut = -1; // index of the point where the curator was demoted (its weight went to zero)
+      for (const e of T.epochs) {
+        if (e[0] > until) break;
+        const out = s.i === 3 && e[7] === 0;
+        if (out && cut >= 0) continue; // a demoted record stays frozen; stop the line there
+        if (out) cut = pts.length;
+        pts.push([X(e[0]), Y(e[s.i]), e[s.i]]);
+      }
+      if (cut > 0) {
+        line(pts.slice(0, cut), s.color);
+        line(pts.slice(cut - 1), RED);
+      } else {
+        line(pts, s.color);
+      }
+      const last = pts[pts.length - 1];
+      ends.push({ name: s.name, color: cut > 0 ? RED : s.color, x: last[0], y: last[1], v: last[2], out: cut > 0 });
+    }
+    // End dots: a point that lands on one already drawn becomes a ring around it, so both stay visible.
+    const drawn = [];
+    for (const e of ends) {
+      if (drawn.some((d) => Math.hypot(d.x - e.x, d.y - e.y) < 12)) {
+        el("circle", { cx: e.x, cy: e.y, r: 14, fill: "none", stroke: e.color, "stroke-width": 4 }, svg);
+      } else {
+        el("circle", { cx: e.x, cy: e.y, r: 8, fill: e.color, stroke: "#fff", "stroke-width": 3 }, svg);
+      }
+      drawn.push(e);
+    }
+    // End labels: kept off the passive band and at least 34px apart.
+    const y0 = Y(0);
+    let floor = -Infinity;
+    for (const e of [...ends].sort((a, b) => a.y - b.y)) {
+      let y = e.y;
+      if (Math.abs(y - y0) < 22) y = y <= y0 ? y0 - 24 : y0 + 24;
+      y = Math.max(y, floor + 34);
+      floor = y;
+      const n = html("div", "end", undefined, box);
+      n.style.color = e.color;
+      n.style.top = `${y}px`;
+      n.style.left = `${e.x + 24}px`;
+      html("b", "", e.name, n);
+      html("span", "", ` ${pct(e.v)}${e.out ? ", demoted" : ""}`, n);
+    }
+  }
+
+  // The test strip: the same month at six learning rates, each drawn small on one shared scale.
+  const runs = T.sweep;
+  const every = runs.flatMap((r) => r.vault.concat(r.passive));
+  const top = Math.max(...every), bottom = Math.min(...every);
+  for (const box of document.querySelectorAll(".mini")) {
+    const run = runs.find((r) => r.eta === box.dataset.eta);
+    const w = box.clientWidth, h = box.clientHeight;
+    const X = (i) => (i / (run.vault.length - 1)) * w;
+    const Y = (v) => ((top - v) / (top - bottom)) * h;
+    const svg = el("svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}`, overflow: "visible" }, box);
+    const dark = box.dataset.dark === "1";
+    const draw = (vals, stroke, width) =>
+      el("polyline", {
+        points: vals.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" "),
+        fill: "none", stroke, "stroke-width": width, "stroke-linejoin": "round",
+      }, svg);
+    draw(run.passive, dark ? "rgba(255,255,255,0.6)" : "#5d5d6b", 2.5);
+    draw(run.vault, dark ? "#ffffff" : "#131318", 4.5);
+  }
+
+  // The podium as it stood after a settlement, in miniature: block height is the share of the vault.
+  for (const g of document.querySelectorAll(".glyph[data-epoch]")) {
+    const e = T.epochs[Number(g.dataset.epoch)];
+    for (const k of [1, 0, 2, 3]) {
+      const i = html("i", e[4 + k] === 0 ? "out" : k === 0 ? "lead" : "", undefined, g);
+      i.style.height = `${Math.max(e[4 + k] * 74, 4)}px`;
+    }
+  }
+
+  // A count drawn as dots: data-n in all, the first data-on of them in pink.
+  for (const box of document.querySelectorAll(".dots")) {
+    const n = Number(box.dataset.n), on = Number(box.dataset.on);
+    for (let i = 0; i < n; i++) html("i", i < on ? "on" : "", undefined, box);
+  }
+
+  // Every move of the month, in order: ink for Reckless, pink for Steady, a red ring for a refusal.
+  for (const box of document.querySelectorAll(".moves")) {
+    for (const [, sleeve, ok] of T.moves) {
+      html("i", ok ? (sleeve === 1 ? "steady" : "reckless") : "refused", undefined, box);
+    }
+  }
+
+  // Capital weights after a settlement, as the podium: block height is the share of the vault.
+  for (const box of document.querySelectorAll(".podium")) {
+    const e = T.epochs[Number(box.dataset.epoch)];
+    const scale = Number(box.dataset.scale);
+    const order = [1, 0, 2, 3];
+    for (const k of order) {
+      const wgt = e[4 + k];
+      const col = html("div", `col s${k}${wgt === 0 ? " out" : ""}`, undefined, box);
+      const label = html("div", "who", undefined, col);
+      html("b", "", SLEEVES[k], label);
+      html("span", "", wgt === 0 ? "Demoted" : (wgt * 100).toFixed(1) + "%", label);
+      const block = html("div", "block", undefined, col);
+      block.style.height = `${Math.max(wgt * scale, 10)}px`;
+    }
+  }
+
+  document.documentElement.dataset.drawn = "true";
+})();
