@@ -1,5 +1,5 @@
-# Publishes the static replay site (frontend/) to GitHub Pages. The site reads only committed data under
-# frontend/public/data/, produced by `make report`. Requires Settings -> Pages -> Source: GitHub Actions.
+# Publishes the app (frontend/: the live Unichain Sepolia vault and the replay site) to GitHub Pages. The replay
+# reads only committed data under frontend/public/data/, produced by `make report`. Requires Settings -> Pages -> Source: GitHub Actions.
 name: Pages
 
 on:

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Bundle } from "./types";
-import { lastAtOrBefore, tickToPrice, usd, when, day, weightPct } from "./format";
+import type { Bundle } from "../types";
+import { lastAtOrBefore, tickToPrice, usd, when, day, weightPct } from "../format";
 
 /** Width of a container element, kept current. */
 export function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
