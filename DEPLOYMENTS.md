@@ -52,7 +52,11 @@ once per tape day, and calls `settle()` when an epoch is over. It was first run 
 ```bash
 set -a; source .env; set +a
 python3 scripts/keeper-live.py        # resumes from cache/keeper-live-state.json if stopped
+python3 scripts/keeper-live.py --loop # after the tape: backwards, then forwards again, until stopped
 ```
+
+The first pass finished on 2026-11-28 (170 settlements, 4,945 transactions, no reverts). `--loop` keeps the live
+site moving for a demo; see [`docs/demo.md`](docs/demo.md).
 
 Each transaction gets a fixed gas limit, because `eth_estimateGas` is too low for `settle()` and `poke()` and they
 then run out of gas. Transactions are signed offline with `cast mktx` and sent in JSON-RPC batches, because public RPC

@@ -4,6 +4,7 @@
     set -a; source .env; set +a
     python3 scripts/keeper-live.py                 # start, or resume from cache/keeper-live-state.json
     python3 scripts/keeper-live.py --max-seconds 600
+    python3 scripts/keeper-live.py --loop          # after the tape, keep going: run it backwards, then forwards, ...
 
 A live chain cannot follow tape timestamps, so tape time runs COMPRESSION (120) times faster than wall time: one
 compressed 120 s epoch carries one replay epoch (4 tape hours). Each tick (6 s) the keeper sends one transaction that
@@ -14,7 +15,9 @@ pokes them on the 30 s cooldown (one tape hour), makes the reckless bot try an o
 Public RPC round trips take one to three seconds, so transactions are signed offline with `cast mktx` (explicit
 nonce, chain, fees and gas), each tick's transactions go out in one JSON-RPC batch, and their receipts are read in one
 batch on the next tick. Transactions from one sender run in nonce order, so a poke sent after a swap sees the swapped
-price. Addresses come from DEPLOYMENTS.md. DEPLOYER_PRIVATE_KEY comes from the environment and is never printed.
+price. With --loop the keeper does not stop at the end of the tape: it plays the tape backwards and then forwards
+again, so the price path stays continuous (each lap starts where the last one ended) and the vault keeps settling,
+which keeps the live site moving for a demo. Addresses come from DEPLOYMENTS.md. DEPLOYER_PRIVATE_KEY comes from the environment and is never printed.
 """
 from __future__ import annotations
 
@@ -204,6 +207,7 @@ def main(argv=None) -> int:
     ap.add_argument("--tick", type=float, default=6.0, help="wall seconds between ticks")
     ap.add_argument("--rpc", default=RPC, help="JSON-RPC endpoint (a local fork of Unichain Sepolia for a dry run)")
     ap.add_argument("--state", type=Path, default=STATE, help="progress file")
+    ap.add_argument("--loop", action="store_true", help="at the end of the tape, play it backwards, then forwards, ...")
     args = ap.parse_args(argv)
     key = os.environ.get("DEPLOYER_PRIVATE_KEY", "")
     if not re.fullmatch(r"0x[0-9a-fA-F]{64}", key):
@@ -212,6 +216,14 @@ def main(argv=None) -> int:
     k = Live(key, args.rpc)
     a = k.a
     tape = read_tape(None)
+    tape_t0 = tape[0][1]
+    lap_len = tape[-1][1] - tape_t0  # tape seconds in one lap
+    forward = [(ts - tape_t0, price) for _, ts, price in tape]
+    backward = [(lap_len - t, price) for t, price in reversed(forward)]
+
+    def lap_rows(lap: int) -> list[tuple[int, int]]:
+        """(tape seconds into the lap, sqrtPriceX96). Odd laps run the tape backwards, from where the last lap ended."""
+        return forward if lap % 2 == 0 else backward
     cfg = k.call(a["HOOK"], "getConfig()")
     epoch_len, twap_window, cooldown, stake = cfg[0], cfg[1], cfg[8], cfg[14]
     if epoch_len != 120:
@@ -221,18 +233,22 @@ def main(argv=None) -> int:
     key_tuple = f"(0x{pk[0]:040x},0x{pk[1]:040x},{pk[2]},{spacing},0x{pk[4]:040x})"
 
     st = load_state(args.state)
-    if not st:
-        st = {"wall0": time.time(), "next_row": 1, "registered": False, "sleeves": {}, "last_poke": 0,
+    st.setdefault("lap", 0)
+    if args.loop and st.get("next_row", 0) >= len(tape):  # the last lap is finished: start the next one now
+        st["lap"] += 1
+        st["next_row"] = 1
+        log(f"starting lap {st['lap']} ({'backwards' if st['lap'] % 2 else 'forwards'})")
+    if "wall0" not in st:
+        st = {"wall0": time.time(), "lap": 0, "next_row": 1, "registered": False, "sleeves": {}, "last_poke": 0,
               "last_oom": 0, "kind": 0, "settlements": 0, "refusals": 0, "rows": 0, "gas": 0, "txs": 0,
               "reverts": 0}
         log(f"starting the compressed replay: {len(tape) - 1} tape rows, about "
             f"{(tape[-1][1] - tape[0][1]) / COMPRESSION / 3600:.1f} h of wall time")
-    else:  # resume: shift the clock so that the next row is due now
-        st["wall0"] = time.time() - (tape[st["next_row"]][1] - tape[0][1]) / COMPRESSION
+    elif st["next_row"] < len(tape):  # resume: shift the clock so that the next row is due now
+        st["wall0"] = time.time() - lap_rows(st["lap"])[st["next_row"]][0] / COMPRESSION
         st.setdefault("reverts", 0)
         log(f"resuming at tape row {st['next_row']}")
     t_start = time.time()
-    tape_t0 = tape[0][1]
     epoch_start = k.call(a["HOOK"], "epochStart()")[0]
     active: dict[str, bool] = {}
 
@@ -248,16 +264,22 @@ def main(argv=None) -> int:
         save_state(args.state, st)
 
     refresh_active()
-    while st["next_row"] < len(tape):
+    while st["next_row"] < len(tape) or args.loop:
         loop_t = time.time()
         if args.max_seconds and loop_t - t_start > args.max_seconds:
             log("stopping: --max-seconds reached")
             break
-        due_ts = tape_t0 + (loop_t - st["wall0"]) * COMPRESSION
+        if st["next_row"] >= len(tape):  # --loop: the lap is over, the next one starts at its last price
+            st["lap"] += 1
+            st["next_row"] = 1
+            st["wall0"] += lap_len / COMPRESSION
+            log(f"starting lap {st['lap']} ({'backwards' if st['lap'] % 2 else 'forwards'})")
+        rows = lap_rows(st["lap"])
+        due = (loop_t - st["wall0"]) * COMPRESSION
         i = st["next_row"]
         prices = []
-        while i < len(tape) and tape[i][1] <= due_ts and len(prices) < MAX_PRICES_PER_TX:
-            prices.append(tape[i][2])
+        while i < len(rows) and rows[i][0] <= due and len(prices) < MAX_PRICES_PER_TX:
+            prices.append(rows[i][1])
             i += 1
         try:
             now = k.block_ts()
@@ -316,7 +338,7 @@ def main(argv=None) -> int:
                     refresh_active()
                     k.refresh_fee()
                     log(f"settled epoch {st['settlements'] - 1}: weights "
-                        + ", ".join(f"{x / 1e18:.3f}" for x in w[:4]) + f"; tape row {st['next_row']}/{len(tape)}"
+                        + ", ".join(f"{x / 1e18:.3f}" for x in w[:6]) + f"; lap {st['lap']}, tape row {st['next_row']}/{len(tape)}"
                         + f"; {st['txs'] + k.txs} txs, {st['gas'] + k.gas} gas")
             k.flush()
         except (RpcError, subprocess.SubprocessError, OSError, ValueError, KeyError) as e:  # log it, carry on
@@ -331,7 +353,7 @@ def main(argv=None) -> int:
 
     k.wait_all()
     commit()
-    log("summary " + json.dumps({x: st[x] for x in ("next_row", "rows", "settlements", "refusals", "txs", "gas",
+    log("summary " + json.dumps({x: st[x] for x in ("lap", "next_row", "rows", "settlements", "refusals", "txs", "gas",
                                                      "reverts")}))
     return 0
 
