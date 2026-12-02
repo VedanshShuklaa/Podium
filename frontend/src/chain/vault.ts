@@ -476,14 +476,21 @@ export async function dryRun(account: Address, w: Write): Promise<string | null>
   }
 }
 
-/** Simulate, then ask the wallet, then wait for the receipt. Throws a plain sentence on failure. */
+/** The gas limit to send for an estimate: half as much again. On a custom network MetaMask sends the bare estimate, and a
+ *  swap that lands while the user signs can make the hook's oracle write a new checkpoint, so the call then needs more
+ *  than was estimated and runs out. Unused gas is refunded. */
+export const gasLimit = (estimate: bigint): bigint => (estimate * 3n) / 2n;
+
+/** Simulate, set a gas limit with room to spare, then ask the wallet, then wait for the receipt. Throws a plain sentence
+ *  on failure. */
 export async function send(account: Address, w: Write): Promise<Hash> {
   const eth = window.ethereum;
   if (!eth) throw new Error("No wallet found.");
   const wallet = createWalletClient({ account, chain, transport: custom(eth) });
   try {
     const { request } = await simulate(account, w);
-    const hash = await wallet.writeContract(request as never);
+    const gas = gasLimit(await client.estimateContractGas(request as never));
+    const hash = await wallet.writeContract({ ...(request as object), gas } as never);
     const receipt = await client.waitForTransactionReceipt({ hash });
     if (receipt.status !== "success") throw new Error("The transaction reverted.");
     return hash;
