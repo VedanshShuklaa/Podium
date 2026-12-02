@@ -9,9 +9,10 @@ deposit and register a curator, and a rehearsal setup that spends nothing on the
 The deployment in [`DEPLOYMENTS.md`](../DEPLOYMENTS.md) (compressed config: 120 s epochs, 20 s TWAP window, 30 s move
 cooldown). The keeper has already played the whole tape through it once (2026-11-27/28), so the leaderboard carries
 real history: Steady and Reckless were demoted and half their stakes burned, and Set and forget is still racing
-passive. Slots 1–3 are taken by the scripted curators. **Two curator slots are open (sleeves 4 and 5), and a slot
-is never freed**, even after a curator retires or is demoted. Register at most once per recording take on the live
-chain, and rehearse the curator flow on a fork (below).
+passive. Slots 1–3 are taken by the scripted curators, whose contracts have no way to leave. **Two curator slots are
+open (sleeves 4 and 5).** A curator you register yourself can free its slot: **Retire**, wait three settlements (about
+six minutes with the keeper running), then **Withdraw stake**. Free the slot after each take, or rehearse the curator
+flow on a fork (below).
 
 ## 1. A wallet for the recording (once)
 

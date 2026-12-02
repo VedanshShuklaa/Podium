@@ -2,7 +2,8 @@
 
 Set up first with [`demo.md`](demo.md): a funded wallet that is not the deployer, `pnpm dev` in `frontend/`, and
 `python3 scripts/keeper-live.py --loop` running for five minutes before the take so the vault is moving. Rehearse
-the curator part on a fork; the live chain has two curator slots left and never frees one.
+the curator part on a fork, or on the live chain: it has two curator slots left, and you free yours with **Retire**,
+three settlements, then **Withdraw stake**.
 
 | Time | Shot | What to show and say |
 |---|---|---|
