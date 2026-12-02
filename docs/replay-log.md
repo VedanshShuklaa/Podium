@@ -83,3 +83,142 @@ Parameters and curator rules are frozen at the values above (spec §6.13 "Replay
   byte-identical, and `epochs.csv` differs only in `gas_used`. `settle()` costs about 345 gas more per call, from
   the initialisation check and the extra oracle bookkeeping. The new gas figures and commit ids are committed with
   this entry.
+
+
+## 2026-12-03 — study registration: every 30-day window since 2025 (written before any of these runs)
+
+Written at 2026-12-02T19:07Z on top of commit 8ed070e, before any of the new tapes was replayed. It answers the limit
+"one pool, one month" in the README: 35 days of data, both windows falling, three curators with two widths. The hook,
+its parameters and the three curators stay frozen. The entry is dated by its author only; nothing outside this
+repository timestamps it.
+
+**Windows.** Dataset A starts at block 26,198,000. Counting back from there in steps of 216,000 blocks (about 30 days)
+gives 20 complete windows, the oldest from block 21,878,000. The pool was initialised at block 21,688,545; the
+incomplete first stretch is left out. All 20 windows are used and none may be dropped for its result. Dataset A,
+dataset B and one new short window, blocks 26,452,001 to 26,544,000 (the latest finalized when this was written), are
+shown beside the 20 and not counted with them. Same pool, same pipeline: fetched from one operator, every swap compared
+with a second, checksums pinned in `data/datasets.toml`.
+
+**Curators.** `three` is the frozen set. `five` adds two curators, whose rules are fixed here and were not tuned on
+any window; their widths come from dataset A's `lp_behaviour.json`.
+
+- *Cautious: very wide.* Steady's rule (hold while spot is inside the middle 60% of the range and idle value is under
+  20% of the sleeve, otherwise re-place by inventory matching) with a width of 5,110 ticks, the 90th percentile of what
+  real LPs added.
+- *Adaptive: widens when prices jump.* At each poke it updates an exponential average of squared hourly tick moves
+  (weight 1/24 on the new observation). Its width is six daily standard deviations, three on each side, kept between
+  120 and 5,110 ticks, and it starts from the median real width (1,220). It re-places by inventory matching when Steady
+  would, or when the target width differs from the current one by more than 30%.
+
+**Runs per window.** One fresh vault per window and run, seed 2,000 USDC, as in every run above.
+
+| Run | Curators | Learning rate | Demotion | What it is for |
+|---|---|---|---|---|
+| `three` | 3 | frozen | on | the frozen design |
+| `three-flat` | 3 | 0 | on | what learning adds |
+| `five` | 5 | frozen | on | more variety to choose from |
+| `five-flat` | 5 | 0 | on | what learning adds there |
+| `five-solo` | 5 | 0 | off | each curator's return over the whole window, demoted or not: what a depositor who picked it and stayed would have got |
+
+**Questions, in this order.** Each answer is a count over the 20 windows with the mean and median difference.
+
+1. Does the vault beat the average curator (a depositor who picks blind)? The average is over the curators' returns in
+   `five-solo`: the first three for `three`, all five for `five`.
+2. Does the vault beat the standalone full-range LP of §10.5?
+3. Does learning add anything over fixed weights (`three` against `three-flat`, `five` against `five-flat`)?
+4. How much did the worst curator lose in each window, and how much did the vault lose?
+
+**Long run, secondary.** One vault over the joined tape, blocks 21,878,000 to 26,544,000, runs `three`, `three-flat`,
+`five` and `five-flat`. Nothing is reset between windows.
+
+**What may change a run after this entry.** (a) If the vault's liquidity exceeds 10% of the real pool's at any row, the
+harness refuses the run; the seed is then halved for every run of that window until it passes, and the table says so.
+(b) A bug in the harness or in a new curator that makes a run fail is fixed and logged here, and every window is made
+again. (c) A window that fails validation or the cross-check is named and left out. Nothing else.
+
+**Publishing.** Every window and both curator sets are published, whatever they show (spec §10.6 rule 3).
+
+**Two pipeline changes made while fetching, before any of these tapes was replayed.** Neither touches datasets A and B.
+
+- The fee in a Swap event includes the protocol fee, which was switched on during 2026, so a window can hold both 500
+  and 625. The new datasets list both values in the registry and any other value fails.
+- The `amount_signs` check demanded two non-zero amounts. One swap in the third window (block 22,391,210) moved 115 wei
+  of ETH for 0 USDC because the output rounds to zero. The check now allows one zero side; equal signs or two zeros
+  still fail. Without this, rule (c) would have dropped a whole window over one dust trade.
+
+**One harness fix while running (rule (b)).** The windows ran first. The long run then failed: Solidity never frees
+memory, and the few kB a step allocates add up to more than the profile's 512 MB over 1.5 million rows.
+`ReplayHarness.runReplay` now resets the free-memory pointer after each row, since nothing a step allocates outlives it.
+As the registration requires, every window was made again with the fixed harness: all 345 result files (23 windows, five
+runs, three CSVs each) are byte-identical to the first pass, and so are `full` and `fresh`.
+
+## 2026-12-03 — study results, published as they came out
+
+Full tables: `docs/study.md`, `data/results/study.json`, README "Every 30-day window since February 2025". No window was
+left out, no seed had to be lowered, and every run passed the checks of §10.5 (the long runs: weights, conservation and
+the passive model, run by hand on their own results). Every swap of the 21 new tapes was compared with a second operator:
+0 missing, 0 extra, 0 different in each. The `three` run on dataset A equals the published `full` run byte for byte,
+`three-flat` equals `sweep-eta-0`, and `three` on dataset B equals `fresh`.
+
+- Question 1, against the average curator: the vault won 19 of 20 windows with three curators (mean +7.70 points) and
+  17 of 20 with five (+5.11). Leaving the deliberately reckless bot out, which was not a registered question, it won 11
+  of 20 in both sets (+2.40 and +1.85).
+- Question 2, against the standalone passive LP: 2 of 20 with three (mean −1.92 points) and 4 of 20 with five (−2.04).
+- Question 3, learning against fixed weights: 12 and 13 of 20, by +0.05 and +0.04 points. At the frozen rate it barely
+  matters. Firing against never firing (not a registered question, five curators): 15 of 20, mean +2.28.
+- Question 4: the worst curator lost 19.70% per window on average and 56.70% at worst; the vault 1.23% and 27.74%.
+- Long run, 2025-02-19 to 2026-12-02: vault −20.65% with three curators and −23.79% with five, standalone passive LP
+  −16.42%, ETH −38.77%. Every curator was fired by 3 April 2025.
+- Reading: the rules protect a depositor from bad managers, but the scripted managers had no skill to find, the vault
+  pays to find that out (a new curator can cost it about 1.4% before it is fired, and the burned half-stake returns about
+  0.5%), and learning is too slow to change that. No parameter was changed after these results.
+
+## 2026-12-03 — follow-up registration: a stake that covers the damage (written before any of these runs)
+
+Written at 2026-12-02T20:59Z. The study above suggested the change, on the same windows this follow-up uses, so it is a
+test of an arithmetic argument and not out-of-sample evidence. Nothing is tuned: both settings follow from the numbers
+below, and each is run once.
+
+**The argument.** A curator is fired at a record of −10%. At its entry weight that costs the vault entry weight × 10%.
+What the vault gets back is the burned half of the stake. In the frozen design the two do not match: with three curators
+the entry weight is 0.25 / 1.75 = 14.29%, so the damage is 1.43% of the vault against a burn of 0.5%. Two constructor
+settings can close the gap, and the hook's code does not change:
+
+- `stake3`: `minStakeShares` is 3% of the seed shares instead of 1%, so half of it is 1.5%.
+- `entry5`: `entryPriorWad` is 0.06 instead of 0.25, so the entry weight is 0.06 / 1.18 = 5.1% (4.6% with five curators)
+  and the damage is about 0.5%, which the present 1% stake already covers.
+
+**Prediction.** `stake3` returns about one point more per firing than the frozen design, so about +1.5 points per window
+with three curators and +2 with five. `entry5` costs about as much as it gets back, so the vault should sit close to the
+passive LP. If the vault still trails by much, the stake is not the main cause.
+
+**Runs.** `three-stake3`, `three-entry5`, `five-stake3` and `five-entry5`: otherwise identical to `three` and `five`
+(learning and demotion on), over the 20 windows, beside them datasets A and B and the late window, and the joined tape.
+
+**Reported.** Against the standalone passive LP and against the frozen design: windows won, mean and median difference,
+the long-run return, and for each setting what a curator risks. Both settings are published, whatever they show.
+
+## 2026-12-03 — follow-up results, published as they came out
+
+All 92 window runs and the 4 long runs passed the same checks, with the seeds of the frozen runs. The hook's code and the
+frozen runs did not change; the harness edit that adds `STAKE_BPS` and `ENTRY_PRIOR_BPS` leaves `full` (dataset A) and
+`five-solo` (dataset B) byte-identical at the default values.
+
+| Run | Against the passive LP | Against the frozen design | Long run (passive LP −16.42%) |
+|---|---|---|---|
+| `three`, frozen | 2 of 20, mean −1.92 | | −20.65% |
+| `three-stake3` | 6 of 20, mean −0.56 | 16 of 20, mean +1.35 | −18.44% |
+| `three-entry5` | 7 of 20, mean −0.20 | 19 of 20, mean +1.72 | −16.95% |
+| `five`, frozen | 4 of 20, mean −2.04 | | −23.79% |
+| `five-stake3` | 10 of 20, mean −0.39 | 16 of 20, mean +1.64 | −20.42% |
+| `five-entry5` | 10 of 20, mean −0.24, median −0.01 | 16 of 20, mean +1.80 | −17.98% |
+
+- Against the prediction: +1.5 points per window was predicted for `three-stake3` and +1.35 came out; +2 for `five-stake3`
+  and +1.64 came out. `entry5` sits within 0.25 points of the passive LP on average in both sets, as predicted.
+- What a curator risks: in a 2,000 USDC vault with three curators, beating passive by 5% earns 1.39 USDC in the frozen
+  design against 10 lost if fired (1 to 7), 1.39 against 30 with `stake3` (1 to 22), and 0.50 against 10 with `entry5`
+  (1 to 20). The settings move the cost of bad managers from depositors to curators, and the 10% performance fee would
+  have to rise to pay for it.
+- Reading: the main cause of the frozen design's gap was the stake, as the arithmetic said. A smaller entry weight also
+  brings the vault closer to passive simply because it holds more passive, and it would be slower to reward a good
+  curator. Neither setting is in the live deployment, whose config is immutable.

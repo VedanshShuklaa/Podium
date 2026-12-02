@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" font-family="system-ui, sans-serif" font-size="12">
+<title>The vault, the average curator and the spread of curators against a passive LP, window by window</title>
+<rect width="960" height="430" fill="#ffffff"/>
+<line x1="58" x2="942" y1="368.0" y2="368.0" stroke="#e4e4ea" stroke-width="1"/>
+<text x="50" y="372.0" text-anchor="end" fill="#5c5c66">−50</text>
+<line x1="58" x2="942" y1="316.3" y2="316.3" stroke="#e4e4ea" stroke-width="1"/>
+<text x="50" y="320.3" text-anchor="end" fill="#5c5c66">−40</text>
+<line x1="58" x2="942" y1="264.7" y2="264.7" stroke="#e4e4ea" stroke-width="1"/>
+<text x="50" y="268.7" text-anchor="end" fill="#5c5c66">−30</text>
+<line x1="58" x2="942" y1="213.0" y2="213.0" stroke="#e4e4ea" stroke-width="1"/>
+<text x="50" y="217.0" text-anchor="end" fill="#5c5c66">−20</text>
+<line x1="58" x2="942" y1="161.3" y2="161.3" stroke="#e4e4ea" stroke-width="1"/>
+<text x="50" y="165.3" text-anchor="end" fill="#5c5c66">−10</text>
+<line x1="58" x2="942" y1="109.7" y2="109.7" stroke="#1b1b1f" stroke-width="1.5"/>
+<text x="50" y="113.7" text-anchor="end" fill="#1b1b1f">0</text>
+<line x1="58" x2="942" y1="58.0" y2="58.0" stroke="#e4e4ea" stroke-width="1"/>
+<text x="50" y="62.0" text-anchor="end" fill="#5c5c66">+10</text>
+<line x1="80.1" x2="80.1" y1="162.3" y2="329.5" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="80.1" cy="218.0" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="80.1" cy="122.4" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-02-19: vault -2.46, average curator -20.98 points against passive</title></circle>
+<text x="80.1" y="388" text-anchor="middle" fill="#5c5c66">Feb 25</text>
+<line x1="124.3" x2="124.3" y1="141.6" y2="267.6" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="124.3" cy="184.2" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="124.3" cy="115.0" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-03-21: vault -1.03, average curator -14.43 points against passive</title></circle>
+<line x1="168.5" x2="168.5" y1="199.8" y2="353.0" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="168.5" cy="255.6" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="168.5" cy="153.5" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-04-20: vault -8.49, average curator -28.25 points against passive</title></circle>
+<text x="168.5" y="388" text-anchor="middle" fill="#5c5c66">Apr 25</text>
+<line x1="212.7" x2="212.7" y1="90.6" y2="256.7" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="212.7" cy="150.6" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="212.7" cy="108.9" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-05-20: vault +0.15, average curator -7.93 points against passive</title></circle>
+<line x1="256.9" x2="256.9" y1="186.1" y2="236.7" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="256.9" cy="211.8" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="256.9" cy="129.0" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-06-20: vault -3.75, average curator -19.77 points against passive</title></circle>
+<text x="256.9" y="388" text-anchor="middle" fill="#5c5c66">Jun 25</text>
+<line x1="301.1" x2="301.1" y1="115.5" y2="195.3" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="301.1" cy="147.0" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="301.1" cy="124.1" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-07-20: vault -2.79, average curator -7.22 points against passive</title></circle>
+<line x1="345.3" x2="345.3" y1="90.4" y2="162.9" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="345.3" cy="116.4" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="345.3" cy="110.3" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-08-19: vault -0.13, average curator -1.30 points against passive</title></circle>
+<text x="345.3" y="388" text-anchor="middle" fill="#5c5c66">Aug 25</text>
+<line x1="389.5" x2="389.5" y1="131.8" y2="157.7" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="389.5" cy="147.9" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="389.5" cy="122.4" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-09-18: vault -2.47, average curator -7.40 points against passive</title></circle>
+<line x1="433.7" x2="433.7" y1="123.9" y2="255.3" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="433.7" cy="172.8" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="433.7" cy="115.2" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-10-18: vault -1.06, average curator -12.21 points against passive</title></circle>
+<text x="433.7" y="388" text-anchor="middle" fill="#5c5c66">Oct 25</text>
+<line x1="477.9" x2="477.9" y1="75.9" y2="172.0" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="477.9" cy="120.8" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="477.9" cy="114.9" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-11-18: vault -1.01, average curator -2.15 points against passive</title></circle>
+<line x1="522.1" x2="522.1" y1="113.1" y2="130.3" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="522.1" cy="122.1" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="522.1" cy="115.5" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2025-12-18: vault -1.12, average curator -2.40 points against passive</title></circle>
+<text x="522.1" y="388" text-anchor="middle" fill="#5c5c66">Dec 25</text>
+<line x1="566.3" x2="566.3" y1="175.2" y2="276.3" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="566.3" cy="214.4" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="566.3" cy="137.9" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2026-01-17: vault -5.46, average curator -20.27 points against passive</title></circle>
+<line x1="610.5" x2="610.5" y1="94.1" y2="305.0" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="610.5" cy="168.6" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="610.5" cy="114.5" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2026-02-16: vault -0.94, average curator -11.41 points against passive</title></circle>
+<text x="610.5" y="388" text-anchor="middle" fill="#5c5c66">Feb 26</text>
+<line x1="654.7" x2="654.7" y1="104.8" y2="203.9" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="654.7" cy="144.5" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="654.7" cy="112.0" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2026-03-18: vault -0.46, average curator -6.75 points against passive</title></circle>
+<line x1="698.9" x2="698.9" y1="86.9" y2="105.8" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="698.9" cy="98.3" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="698.9" cy="105.9" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2026-04-18: vault +0.74, average curator +2.19 points against passive</title></circle>
+<text x="698.9" y="388" text-anchor="middle" fill="#5c5c66">Apr 26</text>
+<line x1="743.1" x2="743.1" y1="118.6" y2="198.5" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="743.1" cy="156.6" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="743.1" cy="119.7" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2026-05-18: vault -1.93, average curator -9.09 points against passive</title></circle>
+<line x1="787.3" x2="787.3" y1="94.2" y2="163.8" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="787.3" cy="130.0" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="787.3" cy="115.2" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2026-06-17: vault -1.07, average curator -3.94 points against passive</title></circle>
+<text x="787.3" y="388" text-anchor="middle" fill="#5c5c66">Jun 26</text>
+<line x1="831.5" x2="831.5" y1="97.1" y2="138.9" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="831.5" cy="111.2" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="831.5" cy="110.7" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2026-07-17: vault -0.19, average curator -0.29 points against passive</title></circle>
+<line x1="875.7" x2="875.7" y1="156.2" y2="234.2" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="875.7" cy="189.5" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="875.7" cy="127.6" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2026-08-16: vault -3.47, average curator -15.45 points against passive</title></circle>
+<text x="875.7" y="388" text-anchor="middle" fill="#5c5c66">Aug 26</text>
+<line x1="919.9" x2="919.9" y1="102.7" y2="156.7" stroke="#c9c9d3" stroke-width="2"/>
+<circle cx="919.9" cy="126.4" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/>
+<circle cx="919.9" cy="116.7" r="5.5" fill="#e0157a" stroke="#ffffff" stroke-width="2"><title>2026-09-15: vault -1.36, average curator -3.24 points against passive</title></circle>
+<text x="58" y="418" fill="#5c5c66">Start of each 30-day window. Percentage points against a standalone full-range LP (the black line).</text>
+<g transform="translate(58,30)"><circle cx="6" cy="-4" r="5.5" fill="#e0157a"/><text x="20" fill="#1b1b1f">Vault (three curators)</text></g>
+<g transform="translate(248,30)"><circle cx="6" cy="-4" r="4.5" fill="#ffffff" stroke="#5c5c66" stroke-width="2"/><text x="20" fill="#1b1b1f">Average curator</text></g>
+<g transform="translate(438,30)"><line x1="6" x2="6" y1="-12" y2="4" stroke="#c9c9d3" stroke-width="2"/><text x="20" fill="#1b1b1f">Best to worst curator</text></g>
+</svg>
