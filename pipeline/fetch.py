@@ -102,7 +102,7 @@ def main(argv=None) -> int:
     checks = {"no_removed_logs": validate.check_logs(swap_logs + mod_logs, ds)}
     swaps = [common.decode_swap(l) for l in swap_logs]
     mods = [common.decode_modify(l) for l in mod_logs]
-    row_checks, fees = validate.check_rows(swaps, mods, blocks)
+    row_checks, fees = validate.check_rows(swaps, mods, blocks, ds.get("fee_values"))
     checks.update(row_checks)
     checks.update(validate.online_checks(primary, ds))
     bad = [k for k, v in checks.items() if not v]

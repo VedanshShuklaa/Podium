@@ -15,7 +15,11 @@ contract ReplaySampleTest is ReplayHarness {
                 1999,
                 10_000,
                 2_000e6,
-                "mainnet-ethusdc500-26198000-26414000"
+                "mainnet-ethusdc500-26198000-26414000",
+                3,
+                false,
+                100,
+                2_500
             )
         );
         assertGt(settlements, 3, "settled several epochs");

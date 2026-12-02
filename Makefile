@@ -3,7 +3,7 @@ DATASET ?= mainnet-ethusdc500-26198000-26414000
 RUN ?= full
 PY ?= python3
 
-.PHONY: fetch crosscheck validate derive test test-pipeline replay report reference evidence check-local demo-local sizes
+.PHONY: fetch crosscheck validate derive test test-pipeline replay report reference evidence study study-fetch check-local demo-local sizes
 
 fetch:            ## network: pull logs and headers, validate, pin
 	$(PY) -m pipeline.fetch --dataset $(DATASET)
@@ -42,6 +42,12 @@ report:
 evidence: derive test
 	$(MAKE) replay RUN=dev && $(MAKE) replay RUN=holdout && $(MAKE) replay RUN=full
 	$(MAKE) reference RUN=full && $(MAKE) report RUN=full
+
+study-fetch:      ## network: pull every 30-day window since 2025 and compare it with a second operator (about an hour)
+	$(PY) -m pipeline.study fetch && $(PY) -m pipeline.study crosscheck
+
+study:            ## replay every window, the long run and the tables (docs/study.md)
+	$(PY) -m pipeline.study run && $(PY) -m pipeline.study long && $(PY) -m pipeline.study follow && $(PY) -m pipeline.study table
 
 check-local:
 	$(PY) scripts/check-local.py

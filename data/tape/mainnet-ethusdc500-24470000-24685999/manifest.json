@@ -1,0 +1,63 @@
+{
+  "checks": {
+    "amount_signs": true,
+    "chain_id": true,
+    "fee_values_listed": true,
+    "key_matches_position_manager": true,
+    "no_removed_logs": true,
+    "pool_id_matches_key": true,
+    "sorted_unique": true,
+    "tick_consistent": true,
+    "timestamps_monotone": true,
+    "to_block_finalized": true
+  },
+  "dataset": "mainnet-ethusdc500-24470000-24685999",
+  "fee_values_in_swap_events": [
+    500
+  ],
+  "files": {
+    "blocks.csv": {
+      "rows": 30,
+      "sha256": "d0e323230c62f07f51015324160ae24e97d54fba3cd564bb733beab2796742d7"
+    },
+    "liquidity_events.csv": {
+      "rows": 916,
+      "sha256": "3e2975dc1294a6f2b2aad48765c0fea8b67e16f204cda299ff16cbfbb6e0852b"
+    },
+    "swaps.csv": {
+      "rows": 61245,
+      "sha256": "6db88ffce7e68ad9ece957b37bebe337d317d8181af07005ad57257d9932875b"
+    }
+  },
+  "pinned_at": "2026-12-02T19:37:13Z",
+  "schema": 1,
+  "sources": [
+    {
+      "host": "gateway.tenderly.co",
+      "method": "eth_getLogs",
+      "requests": 12,
+      "role": "primary"
+    },
+    {
+      "host": "gateway.tenderly.co",
+      "method": "eth_getBlockByNumber",
+      "requests": 30,
+      "role": "headers"
+    },
+    {
+      "compared": "swaps",
+      "extra": 0,
+      "host": "rpc.mevblocker.io",
+      "method": "eth_getLogs",
+      "mismatched": 0,
+      "missing": 0,
+      "requests": 24,
+      "role": "cross-check"
+    }
+  ],
+  "tool": {
+    "git_commit": "8ed070e4a02587bd1b641e8b2fe0c6d475fd5d42",
+    "python": "3.12.3",
+    "script": "pipeline/fetch.py"
+  }
+}

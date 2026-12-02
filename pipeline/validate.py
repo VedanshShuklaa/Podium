@@ -36,8 +36,11 @@ def check_logs(logs: list[dict], ds: dict) -> bool:
     return all(l["address"].lower() == pm and l["topics"][1].lower() == pid and not l.get("removed") for l in logs)
 
 
-def check_rows(swaps: list[tuple], mods: list[tuple], blocks: list[tuple]) -> dict:
-    """Offline row checks. Rows are tuples in canonical column order with Python ints."""
+def check_rows(swaps: list[tuple], mods: list[tuple], blocks: list[tuple], allowed_fees: list[int] | None = None):
+    """Offline row checks. Rows are tuples in canonical column order with Python ints.
+
+    The fee in a Swap event includes the protocol fee, so a window in which that was switched on holds two values:
+    such a dataset lists them in the registry (`fee_values`) and any other value fails."""
     keys = [(s[0], s[1]) for s in swaps]
     mkeys = [(m[0], m[1]) for m in mods]
     checks = {
@@ -45,11 +48,15 @@ def check_rows(swaps: list[tuple], mods: list[tuple], blocks: list[tuple]) -> di
         "timestamps_monotone": all(a[3] <= b[3] for a, b in zip(swaps, swaps[1:]))
         and all(a[3] <= b[3] for a, b in zip(mods, mods[1:]))
         and all(a[1] <= b[1] for a, b in zip(blocks, blocks[1:])),
-        "amount_signs": all(s[5] * s[6] < 0 for s in swaps),
+        # A dust swap can round one side to zero; equal signs or two zeros never happen.
+        "amount_signs": all(s[5] * s[6] <= 0 and (s[5] or s[6]) for s in swaps),
         "tick_consistent": all(abs(tick_at_sqrt_price(s[7]) - s[9]) <= 1.0 for s in swaps),
     }
     fees = sorted({s[10] for s in swaps})
-    checks["single_fee_value"] = len(fees) == 1
+    if allowed_fees:
+        checks["fee_values_listed"] = set(fees) <= set(allowed_fees)
+    else:
+        checks["single_fee_value"] = len(fees) == 1
     return checks, fees
 
 
@@ -93,7 +100,7 @@ def main(argv=None) -> int:
         ok &= good
         print(f"{name}.csv sha256 {got} {'OK' if good else 'MISMATCH (registry ' + str(want) + ')'}")
     swaps, mods, blocks = rows_from_tape(a.dataset)
-    checks, fees = check_rows(swaps, mods, blocks)
+    checks, fees = check_rows(swaps, mods, blocks, ds.get("fee_values"))
     print(f"rows: swaps {len(swaps)}, liquidity events {len(mods)}, blocks {len(blocks)}; fee values {fees}")
     if a.online:
         checks.update(online_checks(common.Rpc(common.rpc_urls()[0]), ds))

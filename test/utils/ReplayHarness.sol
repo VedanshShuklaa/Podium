@@ -14,6 +14,8 @@ import {CuratorBot} from "../../src/demo/bots/CuratorBot.sol";
 import {SteadyBot} from "../../src/demo/bots/SteadyBot.sol";
 import {DrifterBot} from "../../src/demo/bots/DrifterBot.sol";
 import {RecklessBot} from "../../src/demo/bots/RecklessBot.sol";
+import {CautiousBot} from "../../src/demo/bots/CautiousBot.sol";
+import {AdaptiveBot} from "../../src/demo/bots/AdaptiveBot.sol";
 import {PodiumTestBase} from "./PodiumTestBase.sol";
 import {TapeReader} from "./TapeReader.sol";
 
@@ -36,6 +38,10 @@ abstract contract ReplayHarness is PodiumTestBase {
         uint256 etaMultBps; // 10_000 = the configured learning rate
         uint256 seedToken1; // seed value in raw token1 units (2,000 USDC = 2_000e6)
         string widthsDataset; // the curators' widths come from here: the frozen calibration (dataset A)
+        uint8 curators; // 3 = the frozen set; 5 adds Cautious and Adaptive (replay log, 2026-12-03)
+        bool noFiring; // never demote: what a depositor who stayed with one curator would have got
+        uint256 stakeBps; // a curator's minimum stake, in bps of the seed shares (100 = frozen)
+        uint256 entryPriorBps; // a new curator's prior weight, in bps of passive's (2,500 = frozen)
     }
 
     struct Mv {
@@ -65,7 +71,7 @@ abstract contract ReplayHarness is PodiumTestBase {
     RunCfg internal rc;
     bytes32 internal tapeSha; // the tape itself stays in memory: 3 MB in storage would cost ~2B gas
     string internal outDir;
-    CuratorBot[4] internal bots; // index = curator id (1 steady, 2 drifter, 3 reckless)
+    CuratorBot[6] internal bots; // index = curator id (1 steady, 2 drifter, 3 reckless, 4 cautious, 5 adaptive)
     uint8[6] internal curatorOf; // sleeve -> curator id
     bool internal botsRegistered;
     uint256 internal seedBlock;
@@ -117,7 +123,16 @@ abstract contract ReplayHarness is PodiumTestBase {
         _prepareOutput();
         _setUp(lp, TapeReader.row(tape, c.rowFrom));
         for (uint256 k = c.rowFrom + 1; k <= c.rowTo; ++k) {
+            // Solidity never frees memory, and a step allocates a few kB: reset the pointer, since nothing a step
+            // allocates outlives it. Without this, 1.5 million rows exceed the profile's 512 MB.
+            uint256 free;
+            assembly {
+                free := mload(0x40)
+            }
             _step(k, TapeReader.row(tape, k));
+            assembly {
+                mstore(0x40, free)
+            }
         }
         _writeRunJson(fx);
         assertLe(shareMax, WAD / 10, "vault liquidity exceeded 10% of the real pool: lower the seed (spec 10.1)");
@@ -140,6 +155,9 @@ abstract contract ReplayHarness is PodiumTestBase {
         seedShares = FullMath.mulDiv(rc.seedToken1, Q96, 2 * uint256(r.sqrtPriceX96));
         IPodium.Config memory cfg = defaultConfig(); // minStakeShares = 1% of seed shares
         cfg.etaWad = cfg.etaWad * rc.etaMultBps / 10_000;
+        if (rc.noFiring) cfg.demoteThresholdWad = 1_000e18; // a log loss no record can reach
+        cfg.minStakeShares = seedShares * rc.stakeBps / 10_000;
+        cfg.entryPriorWad = rc.entryPriorBps * 1e14;
         hook = deployHook(Currency.wrap(WETH_ADDR), Currency.wrap(USDC_ADDR), address(this), cfg);
         lens = new PodiumLens(hook);
         pkey = hook.poolKey();
@@ -148,17 +166,25 @@ abstract contract ReplayHarness is PodiumTestBase {
         fund(dave, 1e30, 1e24);
         hook.deposit(seedShares, type(uint256).max, type(uint256).max, address(this), block.timestamp);
         // Stakes come from a deposit made in an earlier block than the registrations (same-block rule).
-        hook.deposit(3 * cfg.minStakeShares, type(uint256).max, type(uint256).max, address(this), block.timestamp);
+        uint256 stakes = uint256(rc.curators) * cfg.minStakeShares;
+        hook.deposit(stakes, type(uint256).max, type(uint256).max, address(this), block.timestamp);
         prevSharePrice = FullMath.mulDiv(lens.navAtSpot(), WAD, hook.totalSupply());
 
         bots[1] = new SteadyBot(hook, lens, int24(int256(lp.readUint(".bot_widths.steady"))));
         bots[2] = new DrifterBot(hook, lens, int24(int256(lp.readUint(".bot_widths.drifter"))));
         bots[3] = new RecklessBot(hook, lens, int24(int256(lp.readUint(".bot_widths.reckless"))));
+        if (rc.curators == 5) {
+            int24 wide = int24(int256(lp.readUint(".added_width_ticks.p90")));
+            bots[4] = new CautiousBot(hook, lens, wide);
+            bots[5] = new AdaptiveBot(hook, lens, int24(int256(lp.readUint(".bot_widths.steady"))), wide);
+        } else {
+            require(rc.curators == 3, "curators: 3 or 5");
+        }
     }
 
     function _registerBots() internal {
         uint256 stake = hook.getConfig().minStakeShares;
-        for (uint8 b = 1; b <= 3; ++b) {
+        for (uint8 b = 1; b <= rc.curators; ++b) {
             hook.transfer(address(bots[b]), stake);
             uint8 s = bots[b].register(stake);
             curatorOf[s] = b;
@@ -191,7 +217,7 @@ abstract contract ReplayHarness is PodiumTestBase {
         } else {
             if (ts >= lastPokeTs + hook.getConfig().moveCooldown) {
                 lastPokeTs = ts;
-                for (uint8 b = 1; b <= 3; ++b) {
+                for (uint8 b = 1; b <= rc.curators; ++b) {
                     _poke(b, k);
                 }
             }
@@ -602,7 +628,7 @@ abstract contract ReplayHarness is PodiumTestBase {
 
     function _curatorsJson() internal returns (string memory out) {
         string memory o = "curators";
-        for (uint8 b = 1; b <= 3; ++b) {
+        for (uint8 b = 1; b <= rc.curators; ++b) {
             string memory k = string.concat("c", vm.toString(uint256(b)));
             vm.serializeUint(k, "curator_id", b);
             vm.serializeUint(k, "sleeve", bots[b].sleeve());

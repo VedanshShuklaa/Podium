@@ -7,6 +7,14 @@ broadcast/
 .superpowers/
 data/raw/
 data/results/*/scratch*/
+# The 30-day window study (docs/replay-log.md, 2026-12-03): its tapes are pinned by checksum in data/datasets.toml and
+# re-made by `python3 -m pipeline.study fetch`; its runs by `run` and `long`. data/results/study.json is committed.
+data/tape/mainnet-ethusdc500-2[1-5]*/*.csv.gz
+data/tape/mainnet-ethusdc500-26452001-26544000/*.csv.gz
+data/derived/mainnet-ethusdc500-2[1-5]*/
+data/derived/mainnet-ethusdc500-26452001-26544000/
+data/results/*/three*/
+data/results/*/five*/
 __pycache__/
 *.pyc
 node_modules/
