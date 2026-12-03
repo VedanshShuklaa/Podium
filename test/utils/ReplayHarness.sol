@@ -16,6 +16,7 @@ import {DrifterBot} from "../../src/demo/bots/DrifterBot.sol";
 import {RecklessBot} from "../../src/demo/bots/RecklessBot.sol";
 import {CautiousBot} from "../../src/demo/bots/CautiousBot.sol";
 import {AdaptiveBot} from "../../src/demo/bots/AdaptiveBot.sol";
+import {MyCurator} from "../../examples/MyCurator.sol";
 import {PodiumTestBase} from "./PodiumTestBase.sol";
 import {TapeReader} from "./TapeReader.sol";
 
@@ -38,7 +39,7 @@ abstract contract ReplayHarness is PodiumTestBase {
         uint256 etaMultBps; // 10_000 = the configured learning rate
         uint256 seedToken1; // seed value in raw token1 units (2,000 USDC = 2_000e6)
         string widthsDataset; // the curators' widths come from here: the frozen calibration (dataset A)
-        uint8 curators; // 3 = the frozen set; 5 adds Cautious and Adaptive (replay log, 2026-12-03)
+        uint8 curators; // 3 = the frozen set; 5 adds Cautious and Adaptive (replay log, 2026-12-03); 4 adds MyCurator
         bool noFiring; // never demote: what a depositor who stayed with one curator would have got
         uint256 stakeBps; // a curator's minimum stake, in bps of the seed shares (100 = frozen)
         uint256 entryPriorBps; // a new curator's prior weight, in bps of passive's (2,500 = frozen)
@@ -177,8 +178,10 @@ abstract contract ReplayHarness is PodiumTestBase {
             int24 wide = int24(int256(lp.readUint(".added_width_ticks.p90")));
             bots[4] = new CautiousBot(hook, lens, wide);
             bots[5] = new AdaptiveBot(hook, lens, int24(int256(lp.readUint(".bot_widths.steady"))), wide);
+        } else if (rc.curators == 4) {
+            bots[4] = new MyCurator(hook, lens, address(this)); // the starter kit's "try" (docs/curate.md), never published
         } else {
-            require(rc.curators == 3, "curators: 3 or 5");
+            require(rc.curators == 3, "curators: 3, 4 or 5");
         }
     }
 

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""The live vault from the command line: check it, or have one settlement explained. Standard library only.
+"""The live vault from the command line: check it, have one settlement explained, or try a curator of your own.
+Standard library only.
 
     python3 scripts/podium.py verify                  # live contracts = this repository, settlements = the rules
     python3 scripts/podium.py explain                 # the latest settlement on the live vault, in words
     python3 scripts/podium.py explain 125 --run full  # a settlement from a committed replay run
+    python3 scripts/podium.py try                     # examples/MyCurator.sol on a real month (docs/curate.md), offline
 
 `verify` compares the runtime code of every contract in DEPLOYMENTS.md with this repository's build (run `forge build`
 first), apart from constructor-set immutables and linked library addresses. Then it reads the hook's settlements and
@@ -17,7 +19,9 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
+import subprocess
 import sys
 import time
 import urllib.request
@@ -417,9 +421,50 @@ def verify(url: str, everything: bool) -> int:
     return 0 if ok else 1
 
 
+def try_curator(dataset: str) -> int:
+    """examples/MyCurator.sol as a fourth curator beside the three scripted ones, over one tape, through the real hook."""
+    tape = ROOT / "data" / "derived" / dataset / "replay" / "tape.bin"
+    if not tape.exists():
+        raise SystemExit(f"no tape for {dataset}: the repository has the two of data/derived, `make study-fetch` gets the rest")
+    rows = tape.stat().st_size // 64
+    print(f"Replaying {rows - 1:,} real swaps through the hook with your curator as the fourth (under a minute)", flush=True)
+    p = subprocess.run(["forge", "test", "--match-contract", "ReplayFull"], cwd=ROOT, capture_output=True, text=True, env=dict(
+        os.environ, FOUNDRY_PROFILE="replay", DATASET=dataset, RUN_ID="scratch-try", ROW_FROM="0", ROW_TO=str(rows - 1), CURATORS="4"))
+    if p.returncode:
+        print((p.stdout + p.stderr)[-2500:])
+        return 1
+    history, names, _ = replay_history(dataset, "scratch-try")
+    print(scoreboard(history, names, list(csv.DictReader(
+        (ROOT / "data" / "results" / dataset / "scratch-try" / "moves.csv").read_text().splitlines()))))
+    return 0
+
+
+def scoreboard(history: list[dict], names: dict[int, str], moves: list[dict]) -> str:
+    """How every sleeve did over a whole run: its own return while it held capital, its record, its moves, its end."""
+    a, z = history[0], history[-1]
+    out = [f"{(z['ts'] - a['ts']) / 86400:.0f} days, price {pct(price(z['twap_tick']) / price(a['twap_tick']) - 1)}", "",
+           f"{'':24}{'return':>9}{'vs passive':>12}{'moves':>7}{'refused':>9}   {'in the end'}"]
+    for i in sorted(z["sleeves"]):
+        g, fired = 1.0, None
+        for h in history:
+            r = h["sleeves"].get(i)
+            if r and r["growth"]:
+                g *= r["growth"] / W
+            if r and r["slashed"]:
+                fired = h["ts"]
+        mine = [m for m in moves if int(m["sleeve"]) == i]
+        end = f"fired on {time.strftime('%d %b', time.gmtime(fired))}" if fired else (
+            f"holds {z['sleeves'][i]['weight'] / W * 100:.1f}% of the vault")
+        out.append(f"{names.get(i, f'Sleeve {i}'):24}{pct(g - 1):>9}{pct(z['sleeves'][i]['record'] / W) if i else '·':>12}"
+                   f"{sum(m['accepted'] == '1' for m in mine) if i else '·':>7}"
+                   f"{sum(m['accepted'] == '0' for m in mine) if i else '·':>9}   {end}")
+    share = lambda h: h["total_nav"] / h["supply"]
+    return "\n".join(out + ["", f"The vault with all of them in it: {pct(share(z) / share(a) - 1)}. A curator's return stops when it is fired."])
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["verify", "explain"])
+    ap.add_argument("command", choices=["verify", "explain", "try"])
     ap.add_argument("epoch", nargs="?", type=int, help="explain: the epoch number (default: the latest)")
     ap.add_argument("--run", help="explain a committed replay run, such as full, instead of the live vault")
     ap.add_argument("--dataset", default="mainnet-ethusdc500-26198000-26414000")
@@ -428,6 +473,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.command == "verify":
         return verify(a.rpc, a.all)
+    if a.command == "try":
+        return try_curator(a.dataset)
     if a.run:
         history, names, _ = replay_history(a.dataset, a.run)
     else:

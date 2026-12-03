@@ -414,6 +414,12 @@ function Mandate({ snap }: { snap: Snapshot }) {
           </div>
         ))}
       </dl>
+      <p className="note" style={{ margin: "16px 0 0" }}>
+        Rather write a bot?{" "}
+        <a href="https://github.com/VedanshShuklaa/Podium/blob/main/docs/curate.md" target="_blank" rel="noopener">
+          Template, real-month test and launch script
+        </a>
+      </p>
     </aside>
   );
 }
