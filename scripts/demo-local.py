@@ -152,6 +152,9 @@ class Demo:
                 break
             except Exception:  # noqa: BLE001 - anvil still starting
                 time.sleep(0.1)
+        time.sleep(0.3)
+        if self.anvil.poll() is not None:  # something else answered: never deploy onto a chain this script did not start
+            raise SystemExit(f"anvil could not start on port {self.port}: is another one running there?")
         tok = forge_script("DeployDemoTokens", self.url, {})
         sp = tape[0][2]
         seed = 2_000 * 10**6 * (1 << 96) // (2 * sp)  # full-range liquidity worth 2,000 USDC at the first price

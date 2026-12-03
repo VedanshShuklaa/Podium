@@ -5,12 +5,14 @@
     python3 scripts/keeper-live.py                 # start, or resume from cache/keeper-live-state.json
     python3 scripts/keeper-live.py --max-seconds 600
     python3 scripts/keeper-live.py --loop          # after the tape, keep going: run it backwards, then forwards, ...
+    python3 scripts/keeper-live.py --loop --speed 12 --tick 20   # slower and several times cheaper: to leave running
 
 A live chain cannot follow tape timestamps, so tape time runs COMPRESSION (120) times faster than wall time: one
-compressed 120 s epoch carries one replay epoch (4 tape hours). Each tick (6 s) the keeper sends one transaction that
-swaps the pool through every tape price now due. It registers the three curators once the oracle window has passed,
-pokes them on the 30 s cooldown (one tape hour), makes the reckless bot try an out-of-mandate move once per tape day
-(720 s) and calls settle() when an epoch is over.
+compressed 120 s epoch carries one replay epoch (4 tape hours). --speed changes that: most of the cost is the swaps, so
+a slower tape costs less per hour while epochs still settle every two minutes. Each tick (6 s) the keeper sends one
+transaction that swaps the pool through every tape price now due. It registers the three curators once the oracle
+window has passed, pokes them on the 30 s cooldown (one tape hour), makes the reckless bot try an out-of-mandate move
+once per tape day (720 s) and calls settle() when an epoch is over.
 
 Public RPC round trips take one to three seconds, so transactions are signed offline with `cast mktx` (explicit
 nonce, chain, fees and gas), each tick's transactions go out in one JSON-RPC batch, and their receipts are read in one
@@ -205,10 +207,15 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--max-seconds", type=float, default=None, help="stop after this many wall seconds")
     ap.add_argument("--tick", type=float, default=6.0, help="wall seconds between ticks")
+    ap.add_argument("--speed", type=float, default=COMPRESSION,
+                    help="tape seconds per wall second (default 120: one replay epoch per compressed epoch)")
     ap.add_argument("--rpc", default=RPC, help="JSON-RPC endpoint (a local fork of Unichain Sepolia for a dry run)")
     ap.add_argument("--state", type=Path, default=STATE, help="progress file")
     ap.add_argument("--loop", action="store_true", help="at the end of the tape, play it backwards, then forwards, ...")
     args = ap.parse_args(argv)
+    speed = args.speed
+    if not 1 <= speed <= COMPRESSION:
+        raise SystemExit("--speed must be between 1 and 120")
     key = os.environ.get("DEPLOYER_PRIVATE_KEY", "")
     if not re.fullmatch(r"0x[0-9a-fA-F]{64}", key):
         raise SystemExit("DEPLOYER_PRIVATE_KEY is not set: run `set -a; source .env; set +a` first")
@@ -243,9 +250,9 @@ def main(argv=None) -> int:
               "last_oom": 0, "kind": 0, "settlements": 0, "refusals": 0, "rows": 0, "gas": 0, "txs": 0,
               "reverts": 0}
         log(f"starting the compressed replay: {len(tape) - 1} tape rows, about "
-            f"{(tape[-1][1] - tape[0][1]) / COMPRESSION / 3600:.1f} h of wall time")
+            f"{(tape[-1][1] - tape[0][1]) / speed / 3600:.1f} h of wall time")
     elif st["next_row"] < len(tape):  # resume: shift the clock so that the next row is due now
-        st["wall0"] = time.time() - lap_rows(st["lap"])[st["next_row"]][0] / COMPRESSION
+        st["wall0"] = time.time() - lap_rows(st["lap"])[st["next_row"]][0] / speed
         st.setdefault("reverts", 0)
         log(f"resuming at tape row {st['next_row']}")
     t_start = time.time()
@@ -272,10 +279,10 @@ def main(argv=None) -> int:
         if st["next_row"] >= len(tape):  # --loop: the lap is over, the next one starts at its last price
             st["lap"] += 1
             st["next_row"] = 1
-            st["wall0"] += lap_len / COMPRESSION
+            st["wall0"] += lap_len / speed
             log(f"starting lap {st['lap']} ({'backwards' if st['lap'] % 2 else 'forwards'})")
         rows = lap_rows(st["lap"])
-        due = (loop_t - st["wall0"]) * COMPRESSION
+        due = (loop_t - st["wall0"]) * speed
         i = st["next_row"]
         prices = []
         while i < len(rows) and rows[i][0] <= due and len(prices) < MAX_PRICES_PER_TX:
@@ -312,7 +319,7 @@ def main(argv=None) -> int:
                     for name in BOTS:
                         if active.get(name):
                             k.queue(a[name], "poke()", label=f"poke {name}")
-                if now >= st["last_oom"] + 86_400 // COMPRESSION and active.get("RECKLESS"):
+                if now >= st["last_oom"] + 86_400 / speed and active.get("RECKLESS"):
                     st["last_oom"] = now
                     code = k.call(a["RECKLESS"], "pokeOutOfMandate(uint8)", w_uint(st["kind"]))[0]
                     k.queue(a["RECKLESS"], "pokeOutOfMandate(uint8)", str(st["kind"]))

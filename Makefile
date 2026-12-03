@@ -3,7 +3,8 @@ DATASET ?= mainnet-ethusdc500-26198000-26414000
 RUN ?= full
 PY ?= python3
 
-.PHONY: fetch crosscheck validate derive test test-pipeline replay report reference evidence study study-fetch check-local demo-local sizes
+.PHONY: fetch crosscheck validate derive test test-pipeline replay report reference evidence study study-fetch check-local demo-local sizes \
+        verify-live explain mutation keeper-start keeper-stop keeper-log
 
 fetch:            ## network: pull logs and headers, validate, pin
 	$(PY) -m pipeline.fetch --dataset $(DATASET)
@@ -48,6 +49,28 @@ study-fetch:      ## network: pull every 30-day window since 2025 and compare it
 
 study:            ## replay every window, the long run and the tables (docs/study.md)
 	$(PY) -m pipeline.study run && $(PY) -m pipeline.study long && $(PY) -m pipeline.study follow && $(PY) -m pipeline.study table
+
+verify-live:      ## live contracts = this repository's build, and the last 200 live settlements recomputed (ARGS=--all for every one)
+	forge build --skip test --skip script && $(PY) scripts/podium.py verify $(ARGS)
+
+explain:          ## one settlement in words: make explain, make explain E=171, make explain E=125 RUN_ID=full
+	$(PY) scripts/podium.py explain $(E) $(if $(RUN_ID),--run $(RUN_ID))
+
+mutation:         ## plants one small bug at a time in a copy of the repository and checks that a test notices (test/mutation/results.md)
+	$(PY) test/mutation/run.py
+
+# The live vault moves only while a keeper runs. This one runs in the background as a user service (Linux with systemd),
+# about 5 times cheaper than the default speed (0.00008 test ETH an hour, measured 2026-12-03). It reads the deployer key from .env, and a reboot stops it.
+keeper-start:
+	systemd-run --user --unit=podium-keeper --description="Podium live keeper" -p WorkingDirectory=$(CURDIR) \
+	  -p EnvironmentFile=$(CURDIR)/.env -p Restart=on-failure -p RestartSec=30 -E PATH=$(HOME)/.foundry/bin:/usr/bin:/bin \
+	  /usr/bin/env python3 -u scripts/keeper-live.py --loop --speed 12 --tick 20
+
+keeper-stop:
+	systemctl --user stop podium-keeper
+
+keeper-log:
+	journalctl --user -u podium-keeper -n 20 --no-pager
 
 check-local:
 	$(PY) scripts/check-local.py
