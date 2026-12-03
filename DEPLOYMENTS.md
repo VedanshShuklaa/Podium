@@ -20,6 +20,7 @@ Seed parameters: `SQRT_PRICE=3844473380358301063055715` (the first price on data
 | PodiumHook | `0x639d3D988c89c2854544cc9707897A7154201860` | `0x4dd4875dfbfa864e5939d13f4fabb8953aacac8016ee7935a717dd865bb85333` |
 | InitSeedHelper | `0x402bD8c5168bD06e1a40334f4F39A53b449Ae1f9` | `0xfbdea3df4ac640fb3c751cdb1cc30a3e098d28a0664ba0b51a2a61f8c7b7b737` |
 | PodiumLens | `0x142A1Ce557B9A13cdf6704e24A03956536f5eD19` | `0xc49a7691c526cb761a9abcc99876351cf60e8930ffc471127d4fc04251589f98` |
+| PodiumSkill (2026-12-03, read-only, `interval` 15 s) | `0x06456D80126F8b5bc38df461eD56540729a7c43F` | `0x80ac7c4d603036df36332e509868faabda4d8da14eeb28199387facb22d558f0` |
 | SteadyBot | `0xFb026c30efBACFfd61411164608767B1dE70Da7c` | `0x21d097a7e534ec8112f32fc5b116babb1f7d3b7831a3148b4eecd1ee949f9c9b` |
 | DrifterBot | `0x9aF11bb3c5445b4f20b9472CA35Cfcad7ece483D` | `0xa982bcfb83d9948ac7f26d4b4f22574a7e6dc67b2fc4fcd6719e8e09dd2484cb` |
 | RecklessBot | `0x75c26E6B8F8AD516E3dd0b3Ab3f2B8dC3443E42c` | `0x978c6e75daca57fb0235e2afd6f199d31b6e29ffb821df08d39f8911d6304980` |
@@ -43,7 +44,7 @@ Checked on-chain after deployment: `poolManager()` and `currency0()` return the 
 
 ### Verified source
 
-All 11 contracts Podium deployed (every row above except the PoolManager) are verified on [Sourcify](https://repo.sourcify.dev/1301/0x639d3D988c89c2854544cc9707897A7154201860)
+All 12 contracts Podium deployed (every row above except the PoolManager) are verified on [Sourcify](https://repo.sourcify.dev/1301/0x639d3D988c89c2854544cc9707897A7154201860)
 and on [Blockscout](https://unichain-sepolia.blockscout.com/address/0x639d3D988c89c2854544cc9707897A7154201860?tab=contract)
 (2026-12-03). `python3 scripts/podium.py verify` compares their runtime code with this repository's build.
 

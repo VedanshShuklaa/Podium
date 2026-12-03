@@ -47,13 +47,13 @@ STATE = ROOT / "cache" / "keeper-live-state.json"
 MAX_PRICES_PER_TX = 150
 BOTS = ("STEADY", "DRIFTER", "RECKLESS")
 NAMES = {"PodiumHook": "HOOK", "PodiumLens": "LENS", "SteadyBot": "STEADY", "DrifterBot": "DRIFTER",
-         "RecklessBot": "RECKLESS", "ReplayRouter": "ROUTER"}
+         "RecklessBot": "RECKLESS", "ReplayRouter": "ROUTER", "PodiumSkill": "SKILL"}
 SWAP = "swapToPrices((address,address,uint24,int24,address),uint160[])"
 # Fixed gas limits, about twice what each call used on a fork of the deployment (only gas used is charged). A swap
 # costs about 125k plus 24k per price. eth_estimateGas is not used: it is too low for settle() and poke(), which then
 # run out of gas at exactly the estimate.
 GAS = {"settle()": 3_000_000, "poke()": 5_000_000, "register(uint256)": 3_000_000,
-       "pokeOutOfMandate(uint8)": 5_000_000, "transfer(address,uint256)": 200_000}
+       "pokeOutOfMandate(uint8)": 5_000_000, "transfer(address,uint256)": 200_000, "mark()": 1_200_000}
 PRIORITY_FEE = 1_000_000  # wei
 
 
@@ -319,6 +319,10 @@ def main(argv=None) -> int:
                     for name in BOTS:
                         if active.get(name):
                             k.queue(a[name], "poke()", label=f"poke {name}")
+                # The skill scoreboard (docs/skill.md): once per half hour of tape, and often enough to fit between settlements.
+                if now >= st.get("last_mark", 0) + min(1_800 / speed, epoch_len / 3):
+                    st["last_mark"] = now
+                    k.queue(a["SKILL"], "mark()")
                 if now >= st["last_oom"] + 86_400 / speed and active.get("RECKLESS"):
                     st["last_oom"] = now
                     code = k.call(a["RECKLESS"], "pokeOutOfMandate(uint8)", w_uint(st["kind"]))[0]

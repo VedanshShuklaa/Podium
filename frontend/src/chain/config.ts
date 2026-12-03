@@ -7,6 +7,7 @@ export const chain = unichainSepolia;
 export const addresses = {
   hook: "0x639d3D988c89c2854544cc9707897A7154201860",
   lens: "0x142A1Ce557B9A13cdf6704e24A03956536f5eD19",
+  skill: "0x06456D80126F8b5bc38df461eD56540729a7c43F",
   token0: "0x784330C80C375BA36E526DCb1Ee879DeB4877c74", // mWETH, 18 decimals
   token1: "0xCf33518D0928D80f658FBFfd1e491f8eea69e294", // mUSDC, 6 decimals
 } as const satisfies Record<string, Address>;

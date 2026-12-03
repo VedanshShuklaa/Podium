@@ -638,11 +638,11 @@ main {
 }
 .tbl {
   --row: 68px;
-  min-width: 740px;
+  min-width: 780px;
 }
 .cols {
   display: grid;
-  grid-template-columns: 36px minmax(212px, 2.2fr) repeat(3, minmax(76px, 0.8fr)) minmax(148px, 1.3fr);
+  grid-template-columns: 36px minmax(200px, 2fr) repeat(4, minmax(66px, 0.7fr)) minmax(144px, 1.2fr);
   column-gap: 16px;
   align-items: center;
 }
@@ -751,7 +751,7 @@ main {
 }
 
 /* The board is as wide as its column, not as the window: between 1,088 and 1,240px it is as narrow as on a tablet. */
-@container board (max-width: 760px) {
+@container board (max-width: 780px) {
   .board > * {
     --inset: 12px;
   }
@@ -759,11 +759,18 @@ main {
     min-width: 592px;
   }
   .cols {
-    grid-template-columns: 20px minmax(150px, 1fr) repeat(3, 70px) 128px;
-    column-gap: 12px;
+    grid-template-columns: 18px minmax(120px, 1fr) 66px 65px 58px 50px 118px;
+    column-gap: 8px;
   }
   .cell-range {
-    padding-left: 12px;
+    padding-left: 6px;
+  }
+  .cur {
+    gap: 8px;
+  }
+  .cur .av {
+    width: 36px;
+    height: 36px;
   }
   .addr {
     display: none; /* the link still leads to it */
@@ -786,7 +793,7 @@ main {
     overflow: visible;
   }
   .tbl {
-    --row: 120px;
+    --row: 148px;
     min-width: 0;
   }
   .thead {
@@ -802,10 +809,11 @@ main {
     padding: 0 8px;
   }
   .cols {
-    grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) 36px 74px;
+    grid-template-columns: 20px repeat(3, minmax(0, 1fr));
     grid-template-areas:
-      "rank cur cur cur vs"
-      ". weight return range range";
+      "rank cur cur vs"
+      ". weight return skill"
+      ". range range range";
     gap: 6px 12px;
     align-content: center;
   }
@@ -821,13 +829,17 @@ main {
   .cell-return {
     grid-area: return;
   }
+  .cell-skill {
+    grid-area: skill;
+  }
   .cell-weight {
     grid-area: weight;
   }
   .cell-range {
     grid-area: range;
     padding-left: 0;
-    text-align: right;
+    display: flex;
+    gap: 10px;
   }
   .cell-return,
   .cell-weight {

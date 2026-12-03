@@ -10,6 +10,7 @@ import {
   createWalletClient,
   custom,
   http,
+  parseAbi,
   parseEventLogs,
   type Address,
   type EIP1193Provider,
@@ -26,6 +27,7 @@ export const client = createPublicClient({
 
 const hook = { address: addresses.hook, abi: hookAbi } as const;
 const lens = { address: addresses.lens, abi: lensAbi } as const;
+const skill = { address: addresses.skill, abi: parseAbi(["function skill(uint256) view returns (int256)"]) } as const;
 
 // ------------------------------------------------------------------ status, rules and maths
 
@@ -68,6 +70,7 @@ export interface SleeveView {
   liquidity: bigint;
   record: number;
   growth: number;
+  skill: number | null;
   stake: bigint;
   unvested: bigint;
   claimable: bigint;
@@ -163,7 +166,7 @@ async function readConfig(): Promise<Config> {
 
 export async function readSnapshot(user: Address | null): Promise<Snapshot> {
   const ids = [0, 1, 2, 3, 4, 5] as const;
-  const [config, block, epoch, epochStart, supply, spot, twap, sleeves, weights, totalNav, sharePrice, holdings, u] =
+  const [config, block, epoch, epochStart, supply, spot, twap, sleeves, weights, totalNav, sharePrice, holdings, skills, u] =
     await Promise.all([
       readConfig(),
       client.getBlock(),
@@ -177,6 +180,7 @@ export async function readSnapshot(user: Address | null): Promise<Snapshot> {
       client.readContract({ ...lens, functionName: "totalNav" }).catch(() => null),
       client.readContract({ ...lens, functionName: "sharePrice" }).catch(() => null),
       Promise.all(ids.map((i) => client.readContract({ ...lens, functionName: "holdings", args: [i] }))),
+      Promise.all(ids.map((i) => client.readContract({ ...skill, functionName: "skill", args: [BigInt(i)] }))).catch(() => null),
       user ? readUser(user) : Promise.resolve(null),
     ]);
   const spotTick = spot[1];
@@ -211,6 +215,7 @@ export async function readSnapshot(user: Address | null): Promise<Snapshot> {
       liquidity: s.liquidity,
       record: wad(s.record),
       growth: wad(s.growthIndex),
+      skill: skills ? wad(skills[i]) : null,
       stake: s.stake,
       unvested: s.unvested,
       claimable: s.claimable,

@@ -8,6 +8,7 @@ import {StateLibrary} from "@uniswap/v4-core/src/libraries/StateLibrary.sol";
 import {FullMath} from "@uniswap/v4-core/src/libraries/FullMath.sol";
 import {Currency} from "@uniswap/v4-core/src/types/Currency.sol";
 import {PodiumLens} from "../../src/PodiumLens.sol";
+import {PodiumSkill} from "../../src/PodiumSkill.sol";
 import {IPodium} from "../../src/interfaces/IPodium.sol";
 import {DemoToken} from "../../src/demo/DemoToken.sol";
 import {CuratorBot} from "../../src/demo/bots/CuratorBot.sol";
@@ -74,6 +75,7 @@ abstract contract ReplayHarness is PodiumTestBase {
     string internal outDir;
     CuratorBot[6] internal bots; // index = curator id (1 steady, 2 drifter, 3 reckless, 4 cautious, 5 adaptive)
     uint8[6] internal curatorOf; // sleeve -> curator id
+    PodiumSkill internal skill; // only in the runs that never fire (docs/skill.md); it reads the vault and changes nothing
     bool internal botsRegistered;
     uint256 internal seedBlock;
     uint256 internal startTs;
@@ -178,6 +180,7 @@ abstract contract ReplayHarness is PodiumTestBase {
             int24 wide = int24(int256(lp.readUint(".added_width_ticks.p90")));
             bots[4] = new CautiousBot(hook, lens, wide);
             bots[5] = new AdaptiveBot(hook, lens, int24(int256(lp.readUint(".bot_widths.steady"))), wide);
+            if (rc.noFiring) skill = new PodiumSkill(lens, 1800);
         } else if (rc.curators == 4) {
             bots[4] = new MyCurator(hook, lens, address(this)); // the starter kit's "try" (docs/curate.md), never published
         } else {
@@ -229,6 +232,7 @@ abstract contract ReplayHarness is PodiumTestBase {
                 _outOfMandate(k);
             }
         }
+        if (address(skill) != address(0) && ts >= skill.lastMark() + 1800) try skill.mark() {} catch {}
         if (ts >= uint256(hook.epochStart()) + hook.getConfig().epochLength) _trySettle(k, r);
         _continuity(k, r);
     }
@@ -596,6 +600,15 @@ abstract contract ReplayHarness is PodiumTestBase {
         vm.serializeString(o, "liquidity_share", _shareJson());
         string memory out = vm.serializeString(o, "gas", _gasJson());
         vm.writeJson(out, _file("run.json"));
+        if (address(skill) == address(0)) return;
+        if (vm.exists(_file("skill.csv"))) vm.removeFile(_file("skill.csv"));
+        vm.writeLine(_file("skill.csv"), "curator_id,skill_wad");
+        for (uint8 b = 1; b <= rc.curators; ++b) {
+            vm.writeLine(
+                _file("skill.csv"),
+                string.concat(vm.toString(uint256(b)), ",", vm.toString(skill.skill(bots[b].sleeve())))
+            );
+        }
     }
 
     function _configJson() internal returns (string memory) {

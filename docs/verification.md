@@ -172,6 +172,42 @@ PASS: the live vault is this code, and it did what the rules say
 ✓ built in 594ms
 ```
 
+## Re-run on 2026-12-03, evening, with the skill scoreboard
+
+From the working tree that adds `src/PodiumSkill.sol`, its tests and the starter kit (15:10Z to 15:30Z). The hook and its libraries are
+still as they were at `a5f3076`.
+
+```
+$ forge test
+Ran 7 tests for test/hook/Skill.t.sol:SkillTest
+Ran 22 test suites in 27.90s (49.18s CPU time): 134 tests passed, 0 failed, 1 skipped (135 total tests)
+$ python3 -m unittest discover -s pipeline/tests -t .
+Ran 46 tests in 1.440s
+OK
+$ make validate | tail -1
+VALID
+$ for r in dev holdout full; do make reference RUN=$r; done
+MUST checks: PASS
+MUST checks: PASS
+MUST checks: PASS
+$ python3 scripts/check-local.py
+check-local: PASS
+$ python3 -m pipeline.skill run --jobs 3 | tail -1
+every month replayed, and the scoreboard changed nothing
+$ make verify-live
+Contracts: comparing 12 with this repository's build
+  all equal, metadata included
+Settlements: reading the last 200 from the chain
+  357 settlements, epochs 253 to 609 (--all checks every one), last on 03 Dec 2026 15:21 UTC
+  weights: at most 1 units in the 18th decimal from the 60-digit model
+  356 score and record updates, 0 firings and 0 fees, all recomputed
+PASS: the live vault is this code, and it did what the rules say
+```
+
+| PodiumHook                      | 23,957           | 27,088            | 619                | 22,064              |
+| PodiumLens                      | 9,425            | 9,964             | 15,151             | 39,188              |
+| PodiumSkill                     | 3,048            | 3,986             | 21,528             | 45,166              |
+
 ## First record, 2026-11-23
 
 Command outputs pasted as produced on 2026-11-23T16:11Z at commit `a5f3076` (before this file was committed). A claim without output is not a result (spec §11).

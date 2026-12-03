@@ -309,3 +309,16 @@ every run passed the checks of §10.5. Six are left out under rule (a), all in 2
 - Reading: the cheaper start generalises to two markets nobody had run. It still does not beat doing nothing more often than not, and
   it was never going to: it makes trying managers cheap. No parameter was changed after these results, and the live vault keeps its own.
 
+## 2026-12-03 — which score names the truly best manager (not registered in public first)
+
+Full page: `docs/skill.md`, `data/results/skill.json`. The scores and the referee were defined in a note at 18:30 IST, before the first
+number, but that note was not pushed, so this is weaker evidence than the runs above. The 56 months and the `five-solo` runs are the
+registered ones.
+
+- `src/PodiumSkill.sol` ran inside every replay as run `five-skill`. The run had to reproduce the `five-solo` files byte for byte, which is
+  the check that the contract changes nothing. All 56 did.
+- The contract names the truly best of five in 44 of 56 months: 18 of 20, 15 of 18 and 11 of 18. The live record: 21. Fee income: 6. Random
+  would be 11, always the widest range 31 (and that costs less on average when wrong, 0.34 points against 0.47).
+- Tried afterwards and reported in the page: nine other variants. The 30-minute interval was picked from them.
+- No parameter of the hook changed. The contract is a separate, read-only deployment.
+

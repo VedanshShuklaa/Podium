@@ -566,7 +566,9 @@ function Board({ live }: { live: Live }) {
     <section id="leaderboard" className="card wide board" aria-labelledby="b-h">
       <div className="head">
         <h2 id="b-h">Leaderboard</h2>
-        <span>Ranked by record against passive. Demotion at {pc(-snap.config.demoteThreshold, 0)}.</span>
+        <span>
+          Ranked by record against passive. Demotion at {pc(-snap.config.demoteThreshold, 0)}. Skill leaves out what the price alone gave or took.
+        </span>
       </div>
       <div className="table-scroll">
         <div role="table" aria-label="Leaderboard" className="tbl">
@@ -578,6 +580,9 @@ function Board({ live }: { live: Live }) {
             </span>
             <span role="columnheader" className="num">
               Return
+            </span>
+            <span role="columnheader" className="num">
+              Skill
             </span>
             <span role="columnheader" className="num">
               Weight
@@ -623,6 +628,9 @@ function Board({ live }: { live: Live }) {
                     </span>
                     <span role="cell" data-label="Return" className="num cell-return">
                       {pc(s.growth - 1)}
+                    </span>
+                    <span role="cell" data-label="Skill" className="num cell-skill">
+                      {s.skill ? pc(s.skill) : "–"}
                     </span>
                     <span role="cell" data-label="Weight" className="num cell-weight" style={{ fontWeight: 600 }}>
                       {(s.weight * 100).toFixed(1)}%
