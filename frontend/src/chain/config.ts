@@ -19,6 +19,9 @@ export const DEC1 = 6;
 
 export const explorer = chain.blockExplorers.default.url;
 
+/** The contract's source, verified on Blockscout (and on Sourcify): every contract in DEPLOYMENTS.md is. */
+export const sourceUrl = (a: Address) => `https://unichain-sepolia.blockscout.com/address/${a}?tab=contract`;
+
 /** JSON-RPC endpoint for reads. Defaults to the chain's public endpoint; set VITE_RPC_URL at build or dev time to use
  *  a private endpoint (the public one rate-limits) or a local anvil fork for a rehearsal. */
 export const rpcUrl: string | undefined = import.meta.env.VITE_RPC_URL || undefined;

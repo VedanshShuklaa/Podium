@@ -109,6 +109,9 @@ export function num(x: number, d = 4): string {
   return x.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: d });
 }
 
+/** A dollar-token amount: always two decimals, and a plain 0 for nothing. */
+export const cents = (x: number): string => (x === 0 ? "0" : x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+
 /** A token amount as a plain number, for display only. */
 export const units = (x: bigint, dec: number): number => Number(x) / 10 ** dec;
 

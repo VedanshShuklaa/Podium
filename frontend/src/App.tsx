@@ -1,12 +1,12 @@
 // App shell: header with the mark, wordmark, tabs, network and wallet; hash routes for Vault, Curate and Replay.
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { addresses, explorer } from "./chain/config";
+import { addresses, explorer, sourceUrl } from "./chain/config";
 import { useVault, useWallet } from "./chain/vault";
 import { CuratePage } from "./Curate";
 import { ReplayPage } from "./replay/Replay";
 import { Mark, NetIcon, Spinner, Wordmark, shortAddr } from "./ui";
-import { VaultPage, type Live } from "./Vault";
+import { STEP_H, VaultPage, type Live } from "./Vault";
 
 type Route = "vault" | "curate" | "replay";
 
@@ -38,6 +38,37 @@ function useNow(chainTs: number | undefined) {
   }, []);
   const b = base.current;
   return b.at ? b.ts + (Date.now() - b.at) / 1000 : Date.now() / 1000;
+}
+
+/** The first read takes a few seconds on the public endpoint: hold the page's shape so nothing jumps when it lands. */
+function Loading({ route }: { route: Route }) {
+  const vault = route === "vault";
+  return (
+    <>
+      <div className="row" aria-busy="true">
+        <div className="card wide hero" style={{ minHeight: vault ? 614 : 808 }}>
+          <p className="wait" role="status">
+            <Spinner />
+            Reading the vault from Unichain Sepolia
+          </p>
+          {vault && (
+            <div className="pod" style={{ marginTop: 92 }} aria-hidden="true">
+              {STEP_H.map((h, col) => (
+                <div key={col} className="step wait-step" style={{ left: `calc(${col * 25}% + 6px)`, height: h }} />
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="card side" style={{ minHeight: vault ? 614 : 476 }} />
+      </div>
+      {vault && (
+        <div className="row" aria-hidden="true">
+          <div className="card wide" style={{ minHeight: 490 }} />
+          <div className="card side" style={{ minHeight: 490 }} />
+        </div>
+      )}
+    </>
+  );
 }
 
 export function App() {
@@ -102,9 +133,9 @@ export function App() {
           {tab("replay", "Replay")}
         </nav>
         <div className="shell-end">
-          <span className="pill">
+          <span className="pill pill-net" title="Unichain Sepolia">
             <NetIcon />
-            Unichain Sepolia
+            <span>Unichain Sepolia</span>
           </span>
           {walletBtn}
         </div>
@@ -120,10 +151,7 @@ export function App() {
         {route === "replay" ? (
           <ReplayPage />
         ) : !live ? (
-          <p className="pill" style={{ marginTop: 12 }}>
-            <Spinner />
-            Reading the vault from Unichain Sepolia
-          </p>
+          <Loading route={route} />
         ) : route === "curate" ? (
           <CuratePage live={live} />
         ) : (
@@ -133,10 +161,10 @@ export function App() {
 
       <footer className="foot">
         <span>Test tokens on a testnet. Worthless by design.</span>
-        <a href={`${explorer}/address/${addresses.hook}`} target="_blank" rel="noopener">
-          Hook contract
+        <a href={sourceUrl(addresses.hook)} target="_blank" rel="noopener">
+          Hook contract, verified source
         </a>
-        <a href={`${explorer}/address/${addresses.lens}`} target="_blank" rel="noopener">
+        <a href={sourceUrl(addresses.lens)} target="_blank" rel="noopener">
           Lens contract
         </a>
       </footer>

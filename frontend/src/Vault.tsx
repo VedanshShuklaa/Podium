@@ -1,6 +1,6 @@
 // The vault page: podium hero with live capital split, the deposit and withdraw card, the leaderboard and activity.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Address } from "viem";
 import { DEC0, DEC1, addresses, explorer, faucet } from "./chain/config";
 import {
@@ -22,6 +22,7 @@ import {
   Spinner,
   UsdcIcon,
   ago,
+  cents,
   cleanNumber,
   clock,
   num,
@@ -36,7 +37,7 @@ import {
 
 export interface Live {
   snap: Snapshot;
-  feed: FeedItem[];
+  feed: FeedItem[] | null;
   launch: number | null;
   now: number;
   refresh: () => void;
@@ -98,7 +99,14 @@ export function VaultPage({ live }: { live: Live }) {
 // ------------------------------------------------------------------ hero
 
 const COL: Record<number, number> = { 1: 1, 2: 0, 3: 2, 4: 3 };
-const STEP_H = [120, 168, 88, 28];
+export const STEP_H = [120, 168, 88, 28];
+/** The four blocks, left to right. A sleeve that is out of the race stands on a grey one. */
+const STEPS = [
+  { rank: 2, bg: "#F9CFE3", fg: "#A80F5B" },
+  { rank: 1, bg: "#E0157A", fg: "#FFFFFF" },
+  { rank: 3, bg: "#FDE6F1", fg: "#A80F5B" },
+  { rank: 4, bg: "#EFEFF3", fg: "#5D5D6B" },
+];
 
 function finding(s: Snapshot): string {
   const top = s.sleeves[0];
@@ -147,16 +155,16 @@ function Hero({ live }: { live: Live }) {
   return (
     <div className="card wide hero">
       <div className="hero-top">
-        <div style={{ minWidth: 0 }}>
+        <div className="hero-title">
           <h1 id="v-h">ETH / USDC vault</h1>
           <p>{finding(snap)}</p>
         </div>
-        <div style={{ textAlign: "right" }}>
+        <div className="hero-value">
           <div className="nav-usd">{usd(navUsd(snap))}</div>
-          <div style={{ fontSize: 15, color: "var(--ink2)" }}>
+          <div>
             {ret !== null && (
               <>
-                <b className={ret >= 0 ? "pos" : "neg"}>{pc(ret)}</b> since launch ·{" "}
+                <b className={ret > 0 ? "pos" : ""}>{pc(ret)}</b> since launch ·{" "}
               </>
             )}
             passive {passive ? pc(passive.growth - 1) : "–"}
@@ -165,18 +173,26 @@ function Hero({ live }: { live: Live }) {
       </div>
 
       <div className="pod" role="img" aria-label={"Standings: " + top4.map((s, i) => `${i + 1} ${s.name}`).join(", ")}>
-        <div className="step" style={{ left: 6, height: STEP_H[0], background: "#F9CFE3", color: "#A80F5B" }}>
-          2
-        </div>
-        <div className="step" style={{ left: "calc(25% + 6px)", height: STEP_H[1], background: "#E0157A", color: "#FFFFFF" }}>
-          1
-        </div>
-        <div className="step" style={{ left: "calc(50% + 6px)", height: STEP_H[2], background: "#FDE6F1", color: "#A80F5B" }}>
-          3
-        </div>
-        <div className="step step-watch" style={{ left: "calc(75% + 6px)", height: STEP_H[3], background: "#FBE3E1", color: "#B3261E" }}>
-          {top4[3] && isOut(top4[3]) ? "Out of the race" : "Demotion watch"}
-        </div>
+        {STEPS.map((st, col) => {
+          const s = top4[st.rank - 1];
+          const out = !!s && isOut(s);
+          return (
+            <div
+              key={st.rank}
+              className={"step" + (st.rank === 4 ? " step-last" : "")}
+              style={{ left: `calc(${col * 25}% + 6px)`, height: STEP_H[col], background: out ? "#EFEFF3" : st.bg, color: out ? "#5D5D6B" : st.fg }}
+            >
+              {st.rank < 4 ? (
+                st.rank
+              ) : (
+                <>
+                  <span className="wide-only">{out ? "Out of the race" : s ? "Demotion watch" : ""}</span>
+                  <span className="small-only">{s ? 4 : ""}</span>
+                </>
+              )}
+            </div>
+          );
+        })}
         {top4.map((s, i) => {
           const col = COL[i + 1];
           const out = isOut(s);
@@ -184,7 +200,7 @@ function Hero({ live }: { live: Live }) {
             <div key={s.id} className={"who" + (hop.has(s.id) ? " hop" : "")} style={{ transform: `translate(${col * 100}%, -${STEP_H[col]}px)` }}>
               <Avatar id={s.id} name={s.name} />
               <div className="who-name">{s.name}</div>
-              <div className={"who-rec " + (s.kind === "passive" ? "muted" : out || s.record < 0 ? "neg" : "pos")}>
+              <div className={"who-rec " + (s.kind === "passive" ? "muted" : out ? "neg" : s.record > 0 ? "pos" : "")}>
                 {s.kind === "passive" ? "Benchmark" : s.status === Status.Demoted ? "Demoted" : s.status === Status.Exited ? "Exited" : pc(s.record)}
               </div>
             </div>
@@ -193,9 +209,11 @@ function Hero({ live }: { live: Live }) {
       </div>
 
       <div className="cap-head">
-        <span style={{ fontWeight: 700 }}>Capital</span>
-        <span className="muted" style={{ fontSize: 15 }}>
-          Epoch {snap.epoch} · {left > 0 ? `next settlement in ${clock(left)}` : "settlement due, anyone can call it"}
+        <span className="cap-text">
+          <b>Capital</b>
+          <span>
+            Epoch {snap.epoch} · {left > 0 ? `next settlement in ${clock(left)}` : "settlement due, anyone can call it"}
+          </span>
         </span>
         <span>
           {left > 0 ? (
@@ -331,7 +349,7 @@ function Trade({ live }: { live: Live }) {
       <h2 id="dp-h" className="sr">
         Deposit or withdraw
       </h2>
-      <div className="tabs" style={{ margin: 4 }}>
+      <div className="tabs">
         <button type="button" className={tab === "deposit" ? "on" : ""} aria-pressed={tab === "deposit"} onClick={() => (setTab("deposit"), tx.reset())}>
           Deposit
         </button>
@@ -384,11 +402,11 @@ function Trade({ live }: { live: Live }) {
           <div className="box">
             <span className="box-label">
               <span>And, in the vault's mix</span>
-              {u && <span>{num(units(u.bal1, DEC1), 2)} mUSDC</span>}
+              {u && <span>{cents(units(u.bal1, DEC1))} mUSDC</span>}
             </span>
             <span className="box-line">
               <output className="amt" htmlFor="dep-a" style={{ display: "block" }}>
-                {num(units(need1, DEC1), 2)}
+                {cents(units(need1, DEC1))}
               </output>
               <span className="tok">
                 <UsdcIcon />
@@ -408,7 +426,7 @@ function Trade({ live }: { live: Live }) {
               </span>
             </span>
           </div>
-          <button className="btn btn-pink btn-lg" type="button" style={{ marginTop: 4 }} onClick={deposit} disabled={disabled}>
+          <button className="btn btn-pink btn-lg" type="button" onClick={deposit} disabled={disabled}>
             {tx.busy && <Spinner />}
             {label}
           </button>
@@ -422,7 +440,7 @@ function Trade({ live }: { live: Live }) {
           </div>
           <div className="fracs">
             {FRACS.map((x, i) => (
-              <button key={x.label} type="button" className={"btn " + (frac === i ? "btn-pink" : "btn-grey")} aria-pressed={frac === i} onClick={() => setFrac(i)}>
+              <button key={x.label} type="button" className={"btn " + (frac === i ? "btn-soft" : "btn-grey")} aria-pressed={frac === i} onClick={() => setFrac(i)}>
                 {x.label}
               </button>
             ))}
@@ -430,7 +448,7 @@ function Trade({ live }: { live: Live }) {
           <div className="box">
             <span className="box-label">You get, from every sleeve</span>
             <span style={{ display: "block", fontSize: 20, fontWeight: 700, marginTop: 4 }}>
-              {num(units(out0, DEC0))} mWETH + {num(units(out1, DEC1), 2)} mUSDC
+              {num(units(out0, DEC0))} mWETH + {cents(units(out1, DEC1))} mUSDC
             </span>
           </div>
           <button className="btn btn-pink btn-lg" type="button" onClick={withdraw} disabled={!!tx.busy || wShares === 0n}>
@@ -501,8 +519,6 @@ function maxDeposit(s: Snapshot, bal0: bigint, bal1: bigint): string {
 
 // ------------------------------------------------------------------ leaderboard
 
-const ROW = 68;
-
 function rangeCell(s: SleeveView): [string, string, string] {
   if (s.kind === "passive") return ["Full range", "Always in range", "st st-in"];
   if (s.status === Status.Demoted) return ["Closed", "Demoted", "st st-dem"];
@@ -527,17 +543,26 @@ function Board({ live }: { live: Live }) {
         <span>Ranked by record against passive. Demotion at {pc(-snap.config.demoteThreshold, 0)}.</span>
       </div>
       <div className="table-scroll">
-        <div role="table" aria-label="Leaderboard" style={{ minWidth: 860 }}>
+        <div role="table" aria-label="Leaderboard" className="tbl">
           <div role="row" className="cols thead">
             <span role="columnheader">#</span>
             <span role="columnheader">Curator</span>
-            <span role="columnheader">vs passive</span>
-            <span role="columnheader">Return</span>
-            <span role="columnheader">Weight</span>
-            <span role="columnheader">Range</span>
+            <span role="columnheader" className="num">
+              vs passive
+            </span>
+            <span role="columnheader" className="num">
+              Return
+            </span>
+            <span role="columnheader" className="num">
+              Weight
+            </span>
+            <span role="columnheader" className="cell-range">
+              Range
+            </span>
           </div>
-          <div role="rowgroup" className="tbody" style={{ height: rows.length * ROW }}>
+          <div role="rowgroup" className="tbody" style={{ "--n": rows.length } as CSSProperties}>
             {rows.map((s, i) => {
+              const [bot, addr] = s.who.split(" · ");
               const [range, state, stCls] = rangeCell(s);
               const cur = s.kind === "curator";
               return (
@@ -545,7 +570,7 @@ function Board({ live }: { live: Live }) {
                   key={s.id}
                   role="row"
                   className={"trow" + (flash.has(s.id) ? " flash" : "") + (isOut(s) ? " out" : "") + (cur && s.curator.toLowerCase() === me ? " mine" : "")}
-                  style={{ transform: `translateY(${i * ROW}px)` }}
+                  style={{ "--i": i } as CSSProperties}
                 >
                   <div className="cols">
                     <span role="cell" className="rank">
@@ -558,7 +583,8 @@ function Board({ live }: { live: Live }) {
                         <small>
                           {cur ? (
                             <a href={`${explorer}/address/${s.curator}`} target="_blank" rel="noopener" style={{ color: "inherit" }}>
-                              {s.who}
+                              {bot}
+                              {addr && <span className="addr"> · {addr}</span>}
                             </a>
                           ) : (
                             s.who
@@ -566,14 +592,16 @@ function Board({ live }: { live: Live }) {
                         </small>
                       </span>
                     </span>
-                    <span role="cell" className={cur ? (s.record >= 0 ? "pos" : "neg") : "muted"} style={{ fontWeight: 700 }}>
+                    <span role="cell" data-label="vs passive" className={"num cell-vs " + (cur ? (s.record > 0 ? "pos" : "") : "muted")} style={{ fontWeight: 700 }}>
                       {cur ? pc(s.record) : "0.00%"}
                     </span>
-                    <span role="cell">{pc(s.growth - 1)}</span>
-                    <span role="cell" style={{ fontWeight: 600 }}>
+                    <span role="cell" data-label="Return" className="num cell-return">
+                      {pc(s.growth - 1)}
+                    </span>
+                    <span role="cell" data-label="Weight" className="num cell-weight" style={{ fontWeight: 600 }}>
                       {(s.weight * 100).toFixed(1)}%
                     </span>
-                    <span role="cell">
+                    <span role="cell" className="cell-range">
                       <span style={{ display: "block" }}>{range}</span>
                       <span className={stCls}>{state}</span>
                     </span>
@@ -609,15 +637,16 @@ const ICON = {
   deposit: "M8 2.5V10.5M4.5 7 8 10.5 11.5 7M3 13.5H13",
   withdraw: "M8 13.5V5.5M4.5 9 8 5.5 11.5 9M3 2.5H13",
 };
-const TONE: Record<keyof typeof ICON, [string, string]> = {
-  settle: ["#EFEFF3", "#131318"],
-  fee: ["#DCF4EA", "#0D6B48"],
-  demotion: ["#FBE3E1", "#B3261E"],
-  move: ["#E1ECFB", "#1B4F95"],
-  register: ["#FDEBF4", "#A80F5B"],
-  retire: ["#FDF1D2", "#6F4C00"],
-  deposit: ["#EFEFF3", "#131318"],
-  withdraw: ["#EFEFF3", "#131318"],
+/** Colour only where the event means something: a fee earned, a demotion, a new or a leaving curator. */
+const TONE: Record<keyof typeof ICON, string> = {
+  settle: "var(--ink2)",
+  fee: "var(--pos)",
+  demotion: "var(--neg)",
+  move: "var(--ink2)",
+  register: "var(--pinkink)",
+  retire: "var(--warn)",
+  deposit: "var(--ink2)",
+  withdraw: "var(--ink2)",
 };
 
 function describe(e: FeedItem, s: Snapshot, me: string | undefined): { title: string; detail: string } {
@@ -646,25 +675,37 @@ function describe(e: FeedItem, s: Snapshot, me: string | undefined): { title: st
 function Activity({ live }: { live: Live }) {
   const { snap, feed, now, wallet } = live;
   const me = wallet.address?.toLowerCase();
-  const items = feed.slice(0, 6);
+  const rows = snap.sleeves.length + 2; // as tall as the leaderboard beside it
+  const items = feed?.slice(0, rows);
   return (
     <section className="card side activity" aria-labelledby="a-h">
       <div className="head">
         <h2 id="a-h">Activity</h2>
         <span>On Unichain Sepolia</span>
       </div>
-      {items.length === 0 ? (
+      {!items ? (
+        <ol className="feed" aria-busy="true" aria-label="Reading the last epochs">
+          {Array.from({ length: rows }, (_, i) => (
+            <li key={i} aria-hidden="true">
+              <span className="ic" />
+              <span>
+                <span className="sk" style={{ width: "48%" }} />
+                <span className="sk" style={{ width: "78%" }} />
+              </span>
+            </li>
+          ))}
+        </ol>
+      ) : items.length === 0 ? (
         <p className="empty-feed">Nothing in the last few epochs. Settlements, moves and deposits show up here.</p>
       ) : (
         <ol className="feed">
           {items.map((e) => {
             const d = describe(e, snap, me);
-            const [bg, fg] = TONE[e.kind];
             return (
               <li key={e.key}>
-                <span className="ic" style={{ background: bg }} aria-hidden="true">
+                <span className="ic" style={{ color: TONE[e.kind] }} aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 16 16">
-                    <path d={ICON[e.kind]} fill="none" stroke={fg} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d={ICON[e.kind]} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
                 <span style={{ minWidth: 0 }}>

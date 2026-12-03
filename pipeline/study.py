@@ -581,6 +581,23 @@ def study_page(d: dict) -> str:
         "refuses to write anything that does not reproduce the checksums in `data/datasets.toml`.", ""])
 
 
+def web_bundle(d: dict) -> dict:
+    """What the app's Replay tab shows of the study (frontend/public/study.json)."""
+    three, five = d["answers"]["three"], d["answers"]["five"]
+    ws = [{"from": w["from_ts"], "eth": w["eth_change"], "vault": w["vault"]["three"], "passive": w["passive_lp"],
+           "average": w["average_of_three"], "worst": min(w["curators_alone"][k] for k in "123"),
+           "best": max(w["curators_alone"][k] for k in "123")} for w in d["windows"]]
+    return {
+        "windows": [{k: round(v, 6) for k, v in w.items()} for w in ws],
+        "swaps": sum(w["swaps"] for w in d["windows"]), "volume_usdc": round(sum(w["volume_usdc"] for w in d["windows"])),
+        "vs_average": three["vs_average_curator"], "vs_average_without_reckless": three["after_vs_average_without_reckless"],
+        "vs_passive": three["vs_passive_lp"], "learning": three["learning"], "firing_five": five["after_firing"],
+        "follow": {r: d["answers"]["follow"][r]["vs_passive_lp"] for r in ("three-stake3", "three-entry5")},
+        "long": {"from": d["long"]["from_ts"], "to": d["long"]["to_ts"], "vault": d["long"]["runs"]["three"]["vault"],
+                 "passive": d["long"]["passive_lp"]},
+    }
+
+
 def table() -> int:
     from pipeline.report import _fill
     data = {"registered": "docs/replay-log.md, 2026-12-03", "windows": [collect(ds) for ds in study_ids()],
@@ -591,6 +608,8 @@ def table() -> int:
         data["answers"]["follow"] = follow_answers(data["windows"])
     common.write_json(common.DATA / "results" / "study.json", data)
     (common.ROOT / "docs" / "study.svg").write_text(chart_svg(data))
+    if "follow" in data["answers"]:
+        common.write_json(common.ROOT / "frontend" / "public" / "study.json", web_bundle(data))
     (common.ROOT / "docs" / "study.md").write_text(study_page(data))
     readme = common.ROOT / "README.md"
     readme.write_text(_fill(readme.read_text(), "study", readme_block(data)))

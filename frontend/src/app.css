@@ -46,9 +46,6 @@ a {
   color: var(--ink);
   text-underline-offset: 3px;
 }
-a:hover {
-  color: var(--pinkink);
-}
 :focus-visible {
   outline: 2px solid var(--pink);
   outline-offset: 2px;
@@ -94,9 +91,6 @@ h3 {
   text-decoration: none;
   color: var(--ink);
 }
-.brand:hover {
-  color: var(--ink);
-}
 .navs {
   display: flex;
   gap: 4px;
@@ -118,6 +112,9 @@ h3 {
 .nav.on {
   color: var(--ink);
   background: var(--s1);
+}
+.pill-net span {
+  white-space: nowrap;
 }
 .shell-end {
   margin-left: auto;
@@ -196,7 +193,8 @@ main {
   opacity: 0.45;
   cursor: not-allowed;
 }
-.btn .spin {
+.spin {
+  flex: none;
   width: 18px;
   height: 18px;
   border-radius: 999px;
@@ -282,6 +280,7 @@ main {
 .head h2 {
   margin: 0;
   font-size: 22px;
+  line-height: 1.2;
   font-weight: 800;
 }
 .head span {
@@ -292,14 +291,26 @@ main {
 /* ------------------------------------------------------------ hero and podium */
 
 .hero {
-  padding: 28px 28px 24px;
+  padding: 28px;
 }
 .hero-top {
   display: flex;
-  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px 32px;
+}
+.hero-title {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.hero-value {
+  flex: none;
+  text-align: right;
+  font-size: 15px;
+  color: var(--ink2);
+}
+.hero-value b:not(.pos) {
+  color: var(--ink);
 }
 .hero h1 {
   margin: 0;
@@ -315,6 +326,7 @@ main {
   max-width: 60ch;
 }
 .nav-usd {
+  color: var(--ink);
   font-size: 36px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -323,7 +335,7 @@ main {
 .pod {
   position: relative;
   height: 330px;
-  margin-top: 20px;
+  margin: 20px -6px 0; /* steps sit 6px inside their quarter: this puts the outer two on the card's text edges */
 }
 .step {
   position: absolute;
@@ -338,10 +350,13 @@ main {
   font-size: 40px;
   line-height: 1;
 }
-.step-watch {
+.step-last {
   font-size: 14px;
-  padding-top: 6px;
+  padding-top: 7px;
   font-weight: 700;
+}
+.small-only {
+  display: none;
 }
 .who {
   position: absolute;
@@ -395,6 +410,16 @@ main {
   gap: 12px;
   flex-wrap: wrap;
   margin-top: 22px;
+}
+.cap-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+}
+.cap-text span {
+  font-size: 15px;
+  color: var(--ink2);
 }
 .cap-head > span:last-child {
   margin-left: auto;
@@ -459,6 +484,12 @@ main {
   flex-direction: column;
   gap: 8px;
 }
+.trade .tabs {
+  margin-bottom: 4px;
+}
+.trade > .btn-lg {
+  margin-top: auto; /* the main button keeps its place when the tabs switch between a long and a short form */
+}
 .box {
   display: block;
   background: #fff;
@@ -484,8 +515,9 @@ main {
 }
 .box-foot {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: 2px 12px;
   font-size: 15px;
   color: var(--ink2);
   margin-top: 4px;
@@ -516,9 +548,6 @@ main {
   color: var(--pinkink);
   cursor: pointer;
 }
-.linkish:hover {
-  text-decoration: underline;
-}
 .tok {
   display: inline-flex;
   align-items: center;
@@ -545,7 +574,7 @@ main {
 }
 .receive {
   background: var(--pinkbg);
-  margin-top: 4px;
+  margin: 4px 0;
 }
 .receive .box-label {
   color: var(--pinkink);
@@ -565,20 +594,19 @@ main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  padding: 4px;
 }
 .note {
-  margin: 4px 8px 6px;
+  margin: 4px 18px 6px;
   font-size: 14px;
   color: var(--ink2);
 }
 .ok {
-  margin: 4px 8px 0;
+  margin: 4px 18px 0;
   color: var(--pos);
   font-weight: 700;
 }
 .err {
-  margin: 4px 8px 0;
+  margin: 4px 18px 0;
   color: var(--neg);
   font-weight: 600;
 }
@@ -586,44 +614,55 @@ main {
 /* ------------------------------------------------------------ leaderboard */
 
 .board {
-  padding: 24px 24px 20px;
+  --inset: 16px; /* rows, column heads and the slots box share this inner edge */
+  padding: 28px;
+  container: board / inline-size;
 }
 .table-scroll {
   overflow-x: auto;
   margin-top: 14px;
 }
+.tbl {
+  --row: 68px;
+  min-width: 740px;
+}
 .cols {
   display: grid;
-  grid-template-columns: 44px minmax(200px, 1.8fr) minmax(100px, 1fr) minmax(100px, 1fr) minmax(100px, 1fr) minmax(
-      150px,
-      1.4fr
-    );
+  grid-template-columns: 36px minmax(212px, 2.2fr) repeat(3, minmax(76px, 0.8fr)) minmax(148px, 1.3fr);
   column-gap: 16px;
   align-items: center;
 }
+.num {
+  text-align: right;
+}
+.cell-range {
+  padding-left: 16px;
+}
 .thead {
-  padding: 0 16px 8px;
+  padding: 0 var(--inset) 8px;
   font-size: 14px;
   color: var(--ink2);
   font-weight: 600;
 }
 .tbody {
   position: relative;
+  height: calc(var(--n) * var(--row));
 }
 .trow {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: 68px;
-  padding: 0 16px;
+  height: var(--row);
+  padding: 0 var(--inset);
   border-radius: 18px;
+  transform: translateY(calc(var(--i) * var(--row)));
   transition:
     transform 640ms var(--eio),
     background-color 160ms ease;
 }
 .trow > .cols {
-  height: 68px;
+  height: 100%;
 }
 .trow.mine {
   background: #fff;
@@ -680,9 +719,9 @@ main {
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-  margin-top: 10px;
-  padding: 16px 18px;
-  border-radius: 20px;
+  margin-top: 12px;
+  padding: 16px var(--inset);
+  border-radius: 22px;
   background: #fff;
 }
 .slots > div {
@@ -697,10 +736,102 @@ main {
   color: var(--ink2);
 }
 
+/* The board is as wide as its column, not as the window: between 1,088 and 1,240px it is as narrow as on a tablet. */
+@container board (max-width: 760px) {
+  .board > * {
+    --inset: 12px;
+  }
+  .tbl {
+    min-width: 592px;
+  }
+  .cols {
+    grid-template-columns: 20px minmax(150px, 1fr) repeat(3, 70px) 128px;
+    column-gap: 12px;
+  }
+  .cell-range {
+    padding-left: 12px;
+  }
+  .addr {
+    display: none; /* the link still leads to it */
+  }
+  .cur small {
+    font-size: 13px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+}
+/* On a phone each sleeve is two lines of labelled figures, so nothing has to be scrolled sideways to be read. */
+@container board (max-width: 560px) {
+  .board > * {
+    --inset: 0px;
+  }
+  .slots {
+    padding-inline: 16px;
+  }
+  .table-scroll {
+    overflow: visible;
+  }
+  .tbl {
+    --row: 120px;
+    min-width: 0;
+  }
+  .thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .trow {
+    left: -8px;
+    right: -8px;
+    padding: 0 8px;
+  }
+  .cols {
+    grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr) 36px 74px;
+    grid-template-areas:
+      "rank cur cur cur vs"
+      ". weight return range range";
+    gap: 6px 12px;
+    align-content: center;
+  }
+  .rank {
+    grid-area: rank;
+  }
+  .cur {
+    grid-area: cur;
+  }
+  .cell-vs {
+    grid-area: vs;
+  }
+  .cell-return {
+    grid-area: return;
+  }
+  .cell-weight {
+    grid-area: weight;
+  }
+  .cell-range {
+    grid-area: range;
+    padding-left: 0;
+    text-align: right;
+  }
+  .cell-return,
+  .cell-weight {
+    text-align: left;
+  }
+  .num::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink2);
+  }
+}
+
 /* ------------------------------------------------------------ activity */
 
 .activity {
-  padding: 24px 24px 12px;
+  padding: 28px 28px 18px;
 }
 .feed {
   list-style: none;
@@ -709,13 +840,14 @@ main {
 }
 .feed li {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-columns: 16px minmax(0, 1fr);
   column-gap: 12px;
   align-items: start;
   padding: 10px 0;
 }
 .feed-top {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 8px;
 }
@@ -726,16 +858,20 @@ main {
 }
 .feed-detail {
   display: block;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--ink2);
 }
 .ic {
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
+  height: 23px; /* the height of the title's line, so the icon sits on its middle */
   display: flex;
   align-items: center;
-  justify-content: center;
+}
+.sk {
+  display: block;
+  height: 12px;
+  margin: 5px 0 9px;
+  border-radius: 999px;
+  background: var(--s2);
 }
 .empty-feed {
   margin: 12px 0;
@@ -768,7 +904,7 @@ main {
 .range-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 12px;
 }
 .range-pair .amt {
   font-size: 28px;
@@ -776,7 +912,7 @@ main {
 .rangeviz {
   position: relative;
   height: 56px;
-  margin: 18px 4px 4px;
+  margin: 18px 0 4px;
 }
 .rangeviz .rail {
   position: absolute;
@@ -796,13 +932,10 @@ main {
 }
 .rangeviz .mine {
   position: absolute;
-  top: 22px;
+  inset: 22px 0 auto;
   height: 12px;
-  border-radius: 999px;
   background: var(--pink);
-  transition:
-    left 240ms var(--eo),
-    width 240ms var(--eo);
+  transition: clip-path 240ms var(--eo);
 }
 .rangeviz .mark {
   position: absolute;
@@ -838,18 +971,42 @@ main {
   flex: none;
 }
 .mine-card {
-  padding: 24px;
+  padding: 28px;
+}
+.mine-card .ok,
+.mine-card .err {
+  margin-inline: 0;
+}
+.hug {
+  align-self: flex-start; /* a short card keeps its own height instead of stretching over nothing */
+}
+.rules {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+}
+.rules div {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+}
+.rules dt {
+  font-weight: 700;
+}
+.rules dd {
+  margin: 0;
+  color: var(--ink2);
 }
 .facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 8px;
-  margin: 14px 0 0;
+  gap: 12px;
+  margin: 16px 0 0;
 }
 .facts div {
   background: #fff;
   border-radius: 18px;
-  padding: 12px 14px;
+  padding: 12px 18px;
 }
 .facts dt {
   font-size: 14px;
@@ -880,9 +1037,31 @@ main {
   color: var(--ink2);
 }
 
+/* ------------------------------------------------------------ first load: the page's own shape, so nothing jumps */
+
+.wait {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--ink2);
+}
+.wait-step {
+  background: var(--s2);
+}
+
 /* ------------------------------------------------------------ hover, small screens, reduced motion */
 
 @media (hover: hover) and (pointer: fine) {
+  a:where(:not(.btn)):hover {
+    color: var(--pinkink);
+  }
+  .brand:hover {
+    color: var(--ink);
+  }
+  .linkish:hover {
+    text-decoration: underline;
+  }
   .nav:hover {
     color: var(--ink);
     background: var(--s1);
@@ -904,6 +1083,36 @@ main {
   }
 }
 
+@media (max-width: 900px) {
+  .nav {
+    padding: 0 12px;
+  }
+  .pill-net {
+    justify-content: center;
+    width: 40px;
+    padding: 0;
+  }
+  .pill-net span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    gap: 8px 12px;
+  }
+  .navs {
+    order: 1;
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+}
+
 @media (max-width: 640px) {
   .shell,
   main,
@@ -919,7 +1128,19 @@ main {
   .board,
   .activity,
   .mine-card {
-    padding: 20px 16px 12px;
+    padding: 20px 16px 16px;
+  }
+  .foot a {
+    padding: 6px 0;
+  }
+  .track {
+    display: none; /* the countdown beside it says the same */
+  }
+  .hero-top {
+    flex-direction: column;
+  }
+  .hero-value {
+    text-align: left;
   }
   .hero h1,
   .curate h1 {
@@ -934,8 +1155,14 @@ main {
   .step {
     font-size: 28px;
   }
-  .step-watch {
-    font-size: 11px;
+  .wide-only {
+    display: none;
+  }
+  .small-only {
+    display: inline;
+  }
+  .step-last {
+    font-size: 14px;
   }
   .av {
     width: 44px;

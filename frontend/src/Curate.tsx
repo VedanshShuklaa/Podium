@@ -4,11 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import type { Address } from "viem";
 import { DEC1 } from "./chain/config";
 import { Status, dryRun, mulDiv, priceToTick, send, tickToPrice, type SleeveView, type Snapshot } from "./chain/vault";
-import { Check, Spinner, cleanNumber, clock, pc, usd, useTx } from "./ui";
+import { Check, Mark, Spinner, cleanNumber, clock, pc, usd, useTx } from "./ui";
 import { sharesUsd, walletGate, type Live } from "./Vault";
 
 const tickPct = (t: number) => (Math.pow(1.0001, t) - 1) * 100;
-const fmtPrice = (p: number) => String(Math.round(p * 100) / 100);
+const fmtPrice = (p: number) => p.toFixed(2);
 const priceOf = (s: string) => {
   const v = parseFloat(s);
   return isFinite(v) && v > 0 ? v : null;
@@ -104,7 +104,7 @@ function RangeFields({ r, snap }: { r: RangeState; snap: Snapshot }) {
       <div className="rangeviz" aria-hidden="true">
         <div className="rail" />
         <div className="allowed" style={{ left: x(r.market - c.maxCentreDistance) + "%", width: x(r.market + c.maxCentreDistance) - x(r.market - c.maxCentreDistance) + "%" }} />
-        {showBar && <div className="mine" style={{ left: x(r.tl!) + "%", width: Math.max(0.6, x(r.th!) - x(r.tl!)) + "%" }} />}
+        {showBar && <div className="mine" style={{ clipPath: `inset(0 ${100 - Math.max(x(r.tl!) + 0.6, x(r.th!))}% 0 ${x(r.tl!)}% round 999px)` }} />}
         <div className="mark" style={{ left: `calc(${x(r.market)}% - 1px)` }}>
           <span>Market {usd(tickToPrice(r.market), 0)}</span>
         </div>
@@ -234,7 +234,10 @@ function Register({ live }: { live: Live }) {
           <span className="box-line">
             <span style={{ fontSize: 36, fontWeight: 600, color: "var(--ink2)" }}>$</span>
             <input className="amt" inputMode="decimal" autoComplete="off" value={stake} onChange={(e) => setStake(cleanNumber(e.target.value))} />
-            <span className="tok">POD</span>
+            <span className="tok">
+              <Mark size={28} />
+              POD
+            </span>
           </span>
           <span className="box-foot">
             <span>Held by the hook while you curate</span>
@@ -302,7 +305,7 @@ function YourSleeve({ live, s }: { live: Live; s: SleeveView }) {
         </div>
         <div>
           <dt>vs passive</dt>
-          <dd className={s.record >= 0 ? "pos" : "neg"}>{pc(s.record)}</dd>
+          <dd className={s.record > 0 ? "pos" : ""}>{pc(s.record)}</dd>
         </div>
         <div>
           <dt>Weight</dt>
@@ -398,16 +401,16 @@ function Mandate({ snap }: { snap: Snapshot }) {
     ["Capital", `passive keeps ${Math.round(c.passiveFloor * 100)}% or more, one curator ${Math.round(c.curatorCap * 100)}% at most`],
   ];
   return (
-    <aside className="card side mine-card" aria-labelledby="m-h">
+    <aside className="card side mine-card hug" aria-labelledby="m-h">
       <div className="head">
         <h2 id="m-h">The mandate</h2>
         <span>Enforced by the hook</span>
       </div>
-      <dl style={{ margin: "14px 0 0", display: "grid", gap: 2 }}>
+      <dl className="rules">
         {rules.map(([k, v]) => (
-          <div key={k} style={{ display: "grid", gridTemplateColumns: "92px 1fr", gap: 12, padding: "10px 0", borderTop: "1px solid var(--s3)" }}>
-            <dt style={{ fontWeight: 700 }}>{k}</dt>
-            <dd style={{ margin: 0, color: "var(--ink2)" }}>{v}</dd>
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
           </div>
         ))}
       </dl>

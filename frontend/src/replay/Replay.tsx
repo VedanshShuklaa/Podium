@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { Bundle, RunIndex, SleeveSeries } from "../types";
 import { CapitalChart, RaceChart, seriesVar } from "./charts";
 import { day, lastAtOrBefore, pct, short, tickToPrice, usd, weightPct, when } from "../format";
+import { StudySection } from "./Study";
 import "./replay.css";
 
 const DATA = import.meta.env.BASE_URL + "data/";
@@ -71,6 +72,7 @@ export function ReplayPage() {
         </section>
       )}
       {load.state === "ready" && <Replay key={load.bundle.run.id} bundle={load.bundle} />}
+      <StudySection />
       <HowItWorks />
     </div></div>
   );
@@ -174,12 +176,12 @@ function Replay({ bundle }: { bundle: Bundle }) {
         <div className="race-head">
           <h2>The race on real prices</h2>
           <div className="controls">
-            <button type="button" onClick={togglePlay} aria-pressed={playing}>
+            <button type="button" className="btn btn-pink" onClick={togglePlay}>
               {playing ? "Pause" : playhead >= t1 ? "Replay from the start" : "Play"}
             </button>
-            <div className="speeds" role="group" aria-label="Playback speed">
+            <div className="tabs speeds" role="group" aria-label="Playback speed">
               {SPEEDS.map((s) => (
-                <button key={s} type="button" aria-pressed={speed === s} onClick={() => setSpeed(s)}>
+                <button key={s} type="button" className={speed === s ? "on" : ""} aria-pressed={speed === s} onClick={() => setSpeed(s)}>
                   {s}×
                 </button>
               ))}
@@ -226,8 +228,10 @@ function Legend({ bundle }: { bundle: Bundle }) {
         .map((s) => (
           <li key={s.id}>
             <span className="chip" style={{ background: seriesVar(s.curator_id) }} />
-            {s.label}
-            {s.kind === "passive" && <span className="muted"> (full range, not drawn on the price chart)</span>}
+            <span>
+              {s.label}
+              {s.kind === "passive" && <span className="muted"> (not drawn on the price chart)</span>}
+            </span>
           </li>
         ))}
     </ul>
@@ -313,19 +317,24 @@ function Tower({ bundle, playhead }: { bundle: Bundle; playhead: number }) {
                 <dd>{weightPct(r.weight)}</dd>
                 {r.s.kind === "curator" && (
                   <>
-                    <dt>Record against passive</dt>
+                    <dt>vs passive</dt>
                     <dd>{pct(r.record)}</dd>
                     <dt>Worst drawdown</dt>
                     <dd>{pct(-r.drawdown)}</dd>
                     <dt>Range</dt>
                     <dd>
                       {gone ? "none" : `${usd(tickToPrice(r.lower))}–${usd(tickToPrice(r.upper))}`}
-                      {!gone && (r.inRange ? ", in range" : ", out of range")}
                     </dd>
-                    <dt>Moves</dt>
-                    <dd>
-                      {r.accepted} accepted, {r.refused} refused
-                    </dd>
+                    {!gone && (
+                      <>
+                        <dt>Price</dt>
+                        <dd>{r.inRange ? "in range" : "out of range"}</dd>
+                      </>
+                    )}
+                    <dt>Moves accepted</dt>
+                    <dd>{r.accepted}</dd>
+                    <dt>Moves refused</dt>
+                    <dd>{r.refused}</dd>
                   </>
                 )}
               </dl>
@@ -347,9 +356,10 @@ function Tower({ bundle, playhead }: { bundle: Bundle; playhead: number }) {
 
 function Feed({ bundle, playhead }: { bundle: Bundle; playhead: number }) {
   const label = (id: number) => bundle.sleeves.find((s) => s.id === id)?.label ?? `Sleeve ${id}`;
-  const items = bundle.events.filter((e) => e.ts <= playhead).slice(-40).reverse();
+  const past = bundle.events.filter((e) => e.ts <= playhead);
+  const items = past.slice(-6).reverse();
   return (
-    <section className="feed" aria-label="What the hook did">
+    <section className="hook-log" aria-label="What the hook did">
       <h2>What the hook did</h2>
       {items.length === 0 ? (
         <p className="muted">Nothing yet. Press Play, or drag the slider forward.</p>
@@ -360,25 +370,30 @@ function Feed({ bundle, playhead }: { bundle: Bundle; playhead: number }) {
               <time>{when(e.ts)}</time>
               {e.kind === "refusal" && (
                 <p>
-                  Refused a move by <b>{label(e.sleeve)}</b> to {usd(tickToPrice(e.lower))}–{usd(tickToPrice(e.upper))}: the
+                  <strong className="neg">Refused</strong> a move by <b>{label(e.sleeve)}</b> to {usd(tickToPrice(e.lower))}–{usd(tickToPrice(e.upper))}: the
                   range was {e.text} ({RULES[e.code] ?? "mandate"}).{e.deliberate && " A deliberate test of the mandate."}
                 </p>
               )}
               {e.kind === "fee" && (
                 <p>
-                  Paid <b>{label(e.sleeve)}</b> a performance fee in new shares for beating passive above its previous
+                  <strong className="pos">Paid</strong> <b>{label(e.sleeve)}</b> a performance fee in new shares for beating passive above its previous
                   best. It vests over the next epochs.
                 </p>
               )}
               {e.kind === "demotion" && (
                 <p>
-                  Demoted <b>{label(e.sleeve)}</b>: its record against passive reached {pct(e.record)}. Half its stake
+                  <strong className="neg">Demoted</strong> <b>{label(e.sleeve)}</b>: its record against passive reached {pct(e.record)}. Half its stake
                   and all unvested fees were burned, and its capital went back to the others.
                 </p>
               )}
             </li>
           ))}
         </ul>
+      )}
+      {past.length > items.length && (
+        <p className="muted small">
+          The latest {items.length} of {past.length}. Drag the slider back for earlier ones.
+        </p>
       )}
     </section>
   );
@@ -393,7 +408,10 @@ function Results({ bundle }: { bundle: Bundle }) {
       .filter((c) => c.sleeve !== 0)
       .map((c) => ({ label: `${c.label}, on its own`, v: c.return, id: c.curator_id })),
   ];
-  const max = Math.max(...bars.map((b) => Math.abs(b.v)), 0.0001);
+  // Zero sits where this run needs it: at the right end when every return is negative, so the bars meet their figures.
+  const lo = Math.min(0, ...bars.map((b) => b.v));
+  const span = Math.max(0, ...bars.map((b) => b.v)) - lo || 1;
+  const zero = { "--zero": `${(-lo / span) * 100}%` } as CSSProperties;
   const gap = s.vault_return.value - (s.standalone_passive_lp_return.value ?? 0);
   return (
     <section className="results" aria-label="Results on real flow">
@@ -407,11 +425,12 @@ function Results({ bundle }: { bundle: Bundle }) {
         {bars.map((b) => (
           <li key={b.label}>
             <span className="bar-label">{b.label}</span>
-            <span className="bar-track" aria-hidden="true">
+            <span className="bar-track" style={zero} aria-hidden="true">
               <span
-                className={"bar" + (b.v < 0 ? " neg" : "")}
+                className={"bar" + (b.v < 0 ? " down" : "")}
                 style={{
-                  width: `${(Math.abs(b.v) / max) * 50}%`,
+                  left: `${((Math.min(0, b.v) - lo) / span) * 100}%`,
+                  width: `${(Math.abs(b.v) / span) * 100}%`,
                   background: b.id === -1 ? "var(--ink)" : seriesVar(b.id),
                 }}
               />
@@ -420,7 +439,7 @@ function Results({ bundle }: { bundle: Bundle }) {
           </li>
         ))}
       </ul>
-      <dl className="facts">
+      <dl className="run-facts">
         <dt>Measured regret against the best sleeve in hindsight</dt>
         <dd>
           {s.measured_regret.value.toFixed(4)} in log units; the worst case the rule guarantees is{" "}

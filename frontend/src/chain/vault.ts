@@ -199,7 +199,7 @@ export async function readSnapshot(user: Address | null): Promise<Snapshot> {
       id: i,
       curator: s.curator,
       name: passive ? "Passive" : known ? known.name : user && s.curator.toLowerCase() === user.toLowerCase() ? "You" : "Curator " + i,
-      who: passive ? "Full range, nobody controls it" : (known ? known.bot + " · " : "") + short(s.curator),
+      who: passive ? "Nobody controls it" : (known ? known.bot + " · " : "") + short(s.curator),
       kind: passive ? "passive" : "curator",
       status: s.status,
       lower: s.tickLower,
@@ -348,7 +348,7 @@ export async function readFeed(snap: Snapshot): Promise<FeedItem[]> {
 
 export function useVault(user: Address | null) {
   const [snap, setSnap] = useState<Snapshot | null>(null);
-  const [feed, setFeed] = useState<FeedItem[]>([]);
+  const [feed, setFeed] = useState<FeedItem[] | null>(null); // null until the first read lands: not the same as "nothing happened"
   const [error, setError] = useState<string | null>(null);
   const [launch, setLaunch] = useState<number | null>(null);
   const userRef = useRef(user);

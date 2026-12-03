@@ -15,7 +15,7 @@ export function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, n
   return [ref, w];
 }
 
-export const seriesVar = (curatorId: number) => `var(--s${curatorId})`;
+export const seriesVar = (curatorId: number) => `var(--h${curatorId})`;
 
 interface Band {
   sleeve: number;
@@ -59,7 +59,8 @@ interface TimeProps {
 
 export function RaceChart({ bundle, playhead, onScrub }: TimeProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
-  const height = Math.round(Math.min(420, Math.max(260, width * 0.48)));
+  // Beside the standings the two charts are as tall as they are, so neither column ends in a hole.
+  const height = width > 760 ? Math.round(Math.min(480, width * 0.52)) : width > 560 ? 400 : 260;
   const { ts, tick } = bundle.price;
   const t0 = ts[0];
   const t1 = ts[ts.length - 1];
@@ -178,7 +179,7 @@ export function RaceChart({ bundle, playhead, onScrub }: TimeProps) {
 
 export function CapitalChart({ bundle, playhead, onScrub }: TimeProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
-  const height = 180;
+  const height = width > 760 ? 270 : width > 560 ? 240 : 180;
   const t0 = bundle.price.ts[0];
   const t1 = bundle.price.ts[bundle.price.ts.length - 1];
   const x = (t: number) => M.l + ((t - t0) / (t1 - t0)) * (width - M.l - M.r);

@@ -8,12 +8,11 @@
   --grid: #efeff3;
   --focus: #e0157a;
   /* categorical slots 1-4 of the validated reference palette (dataviz skill), by curator id */
-  --s0: #2a78d6; /* passive */
-  --s1: #eb6834; /* steady */
-  --s2: #1baf7a; /* set and forget */
-  --s3: #eda100; /* reckless */
+  --h0: #2a78d6; /* passive */
+  --h1: #eb6834; /* steady */
+  --h2: #1baf7a; /* set and forget */
+  --h3: #eda100; /* reckless */
   --critical: #b3261e;
-  --real: #1c5cab;
   --band-opacity: 0.3;
 }
 
@@ -31,9 +30,7 @@
 }
 
 .replay .page {
-  max-width: 1376px;
-  margin: 0 auto;
-  padding: 8px 32px 64px;
+  padding-top: 8px; /* the app's <main> already sets the width and the gutters */
 }
 
 .replay a {
@@ -55,6 +52,13 @@
 }
 
 /* ------------------------------------------------------------ masthead */
+.replay .replay-title {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
 .replay .masthead {
   display: flex;
   justify-content: space-between;
@@ -62,74 +66,61 @@
   gap: 24px;
   flex-wrap: wrap;
 }
-.replay .wordmark {
-  margin: 0;
-  font-size: clamp(3.2rem, 9vw, 6rem);
-  line-height: 0.9;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
 .replay .lede {
   max-width: 62ch;
-  margin: 12px 0 0;
-  font-size: 1.1rem;
+  margin: 8px 0 0;
+  font-size: 17px;
   color: var(--muted);
 }
 .replay .run-picker {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.85rem;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
   color: var(--muted);
 }
-.replay select, .replay button, .replay input {
+/* A pill like the app's other pickers, with its own chevron */
+.replay .run-picker select {
+  appearance: none;
+  height: 40px;
+  max-width: 100%;
+  padding: 0 38px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--panel)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235d5d6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
   font: inherit;
+  font-weight: 600;
   color: var(--ink);
-}
-.replay select, .replay button {
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 6px 10px;
-}
-.replay button {
   cursor: pointer;
-}
-.replay button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--surface);
-  border-color: var(--ink);
 }
 
 /* ------------------------------------------------------------ authenticity strip */
 .replay .authenticity {
-  margin: 28px 0 32px;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  margin: 24px 0 40px;
+  padding: 24px 28px;
+  border-radius: 28px;
+  background: var(--panel);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px 32px;
-  font-size: 0.95rem;
+  gap: 12px 32px;
+  font-size: 15px;
 }
 .replay .authenticity p {
   margin: 0;
 }
 .replay .tag {
   display: inline-block;
-  margin-right: 6px;
-  padding: 0 7px;
-  border-radius: 4px;
-  font-size: 0.8rem;
+  margin-right: 4px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
   font-weight: 700;
-  border: 1.5px solid currentColor;
-}
-.replay .tag.real {
-  color: var(--real);
 }
 .replay .tag.modelled {
   color: var(--muted);
-  border-style: dashed;
 }
 .replay .provenance {
   grid-column: 1 / -1;
@@ -154,23 +145,23 @@
 
 /* ------------------------------------------------------------ race */
 .replay h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 14px;
   line-height: 1.2;
 }
 .replay h3.sub {
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin: 20px 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 24px 0 4px;
 }
 .replay .race-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 12px 24px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 16px;
 }
 .replay .race-head h2 {
   margin: 0;
@@ -182,8 +173,8 @@
   flex-wrap: wrap;
 }
 .replay .speeds {
-  display: flex;
-  gap: 4px;
+  grid-template-columns: repeat(3, 52px);
+  padding: 2px; /* 44px in all, like the button beside it */
 }
 .replay .controls input[type="range"] {
   width: 200px;
@@ -197,7 +188,7 @@
 }
 .replay .race-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) 360px; /* the side column of the other pages */
   gap: 24px;
   align-items: start;
 }
@@ -257,13 +248,12 @@
 .replay .tooltip {
   position: absolute;
   pointer-events: none;
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-size: 0.82rem;
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 13px;
   min-width: 190px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  box-shadow: 0 2px 12px rgb(19 19 24 / 0.12); /* it floats over the chart: the one shadow in the app */
 }
 .replay .tt-when {
   color: var(--muted);
@@ -282,17 +272,17 @@
   display: inline-block;
   width: 10px;
   height: 10px;
-  border-radius: 2px;
+  border-radius: 999px;
   flex: none;
 }
 .replay .legend {
   list-style: none;
   padding: 0;
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
-  font-size: 0.88rem;
+  gap: 6px 20px;
+  font-size: 15px;
 }
 .replay .legend li {
   display: flex;
@@ -303,33 +293,37 @@
 /* ------------------------------------------------------------ timing tower */
 .replay .tower {
   background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  padding: 16px;
+  border-radius: 28px;
+  padding: 28px;
 }
 .replay .tower h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.replay .tower > p {
+  margin: 6px 0 0;
 }
 .replay .tower ol {
   list-style: none;
   counter-reset: pos;
+  display: grid;
+  gap: 20px;
   padding: 0;
-  margin: 12px 0 0;
+  margin: 20px 0 0;
 }
 .replay .tower li {
   counter-increment: pos;
   display: grid;
-  grid-template-columns: 2.2ch 1fr auto;
-  gap: 0 8px;
-  padding: 10px 0;
-  border-top: 1px solid var(--rule);
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 0 10px;
 }
 .replay .tower li::before {
   content: counter(pos);
   font-weight: 800;
-  font-size: 1.3rem;
-  line-height: 1.1;
+  font-size: 18px;
+  line-height: 24px;
   grid-row: span 3;
 }
 .replay .tower li.gone {
@@ -337,22 +331,23 @@
 }
 .replay .tower-name {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  line-height: 1.25;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 700;
+  line-height: 24px;
 }
 .replay .tower-growth {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
+  line-height: 24px;
 }
 .replay .tower-facts {
   grid-column: 2 / -1;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0 10px;
-  margin: 6px 0 0;
-  font-size: 0.82rem;
+  margin: 4px 0 0;
+  font-size: 14px;
 }
 .replay .tower-facts dt {
   color: var(--muted);
@@ -367,9 +362,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 8px 0 0;
-  font-size: 0.82rem;
-  font-weight: 600;
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
 }
 .replay .badge.critical {
   color: var(--critical);
@@ -379,52 +374,47 @@
 .replay .lower {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px;
-  margin-top: 48px;
+  gap: 48px;
+  margin-top: 56px;
 }
-.replay .feed ul {
+.replay .hook-log ul {
   list-style: none;
-  padding: 0;
   margin: 0;
-  max-height: 520px;
-  overflow-y: auto;
+  padding: 0;
 }
 .replay .ev {
-  padding: 10px 0 10px 14px;
-  border-left: 3px solid var(--rule);
-  margin-bottom: 4px;
-}
-.replay .ev.refusal {
-  border-left-color: var(--ink);
-}
-.replay .ev.demotion {
-  border-left-color: var(--critical);
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 0;
 }
 .replay .ev time {
-  font-size: 0.8rem;
+  font-size: 13px;
   color: var(--muted);
+  white-space: nowrap;
 }
 .replay .ev p {
-  margin: 2px 0 0;
-  max-width: 64ch;
+  margin: 0;
+  max-width: 60ch;
 }
 .replay .verdict {
-  font-size: 1.1rem;
-  max-width: 60ch;
-  margin: 0 0 16px;
+  font-size: 17px;
+  max-width: 62ch;
+  margin: 0 0 20px;
 }
 .replay .bars {
   list-style: none;
   padding: 0;
-  margin: 0 0 20px;
+  margin: 0 0 24px;
 }
 .replay .bars li {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 7ch;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 7ch;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   padding: 5px 0;
-  font-size: 0.9rem;
+  font-size: 15px;
 }
 .replay .bar-track {
   position: relative;
@@ -433,9 +423,9 @@
 .replay .bar-track::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: -3px;
-  bottom: -3px;
+  left: calc(var(--zero) - 1px);
+  top: -5px;
+  bottom: -5px;
   width: 1px;
   background: var(--muted);
 }
@@ -443,12 +433,9 @@
   position: absolute;
   top: 0;
   height: 14px;
-  left: 50%;
   border-radius: 0 4px 4px 0;
 }
-.replay .bar.neg {
-  left: auto;
-  right: 50%;
+.replay .bar.down {
   border-radius: 4px 0 0 4px;
 }
 .replay .bar-value {
@@ -456,18 +443,21 @@
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
-.replay .facts {
+/* One list of labelled facts, used by the results and by the study. (The app has a .facts of its own: tiles.) */
+.replay .run-facts {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 22ch) minmax(0, 1fr);
+  gap: 10px 24px;
   margin: 0;
-  font-size: 0.92rem;
 }
-.replay .facts dt {
+.replay .run-facts dt {
   color: var(--muted);
-  margin-top: 8px;
+  font-size: 15px;
+  line-height: 24px;
 }
-.replay .facts dd {
+.replay .run-facts dd {
   margin: 0;
+  max-width: 70ch;
 }
 
 .replay .table-view {
@@ -498,10 +488,91 @@
 }
 
 /* ------------------------------------------------------------ how it works */
+/* ------------------------------------------------------------ the 20-window study */
+.replay .study {
+  margin-top: 56px;
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--panel);
+}
+.replay .study h2 {
+  margin-top: 0;
+}
+.replay .study .verdict {
+  max-width: 72ch;
+}
+.replay .study-chart {
+  overflow-x: auto;
+  border-radius: 18px;
+  background: var(--surface);
+}
+.replay .study-chart svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  font-size: 12px;
+  fill: var(--muted);
+}
+.replay .study-chart .grid {
+  stroke: var(--grid);
+}
+.replay .study-chart .zero {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.replay .study-chart .spread {
+  stroke: #c9c9d3;
+  stroke-width: 2;
+}
+.replay .study-chart .avg {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.replay .study-chart .vlt {
+  fill: var(--focus);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.replay .study-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+.replay .study-key li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.replay .study-key i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.replay .k-vault {
+  background: var(--focus);
+}
+.replay .k-avg {
+  background: var(--surface);
+  border: 2px solid var(--muted);
+}
+.replay .study-key .k-spread {
+  width: 2px;
+  height: 18px;
+  border-radius: 0;
+  background: #c9c9d3;
+}
+.replay .study .run-facts {
+  margin: 20px 0 16px;
+}
+
 .replay .how {
   margin-top: 56px;
-  padding-top: 24px;
-  border-top: 1px solid var(--rule);
 }
 .replay .how ol {
   list-style: none;
@@ -518,17 +589,17 @@
 .replay .how li::before {
   content: counter(step);
   font-weight: 800;
-  font-size: 2rem;
+  font-size: 34px;
   line-height: 1;
 }
 .replay .how h3 {
-  margin: 8px 0 4px;
-  font-size: 1.02rem;
+  margin: 10px 0 4px;
+  font-size: 16px;
 }
 .replay .how p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 15px;
 }
 
 .replay .empty {
@@ -539,7 +610,7 @@
 }
 
 /* ------------------------------------------------------------ narrow screens */
-@media (max-width: 900px) {
+@media (max-width: 1087px) {
   .replay .race-body, .replay .lower {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -547,12 +618,32 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
-@media (max-width: 560px) {
-  .replay .page {
-    padding: 20px 16px 48px;
+@media (max-width: 640px) {
+  .replay .replay-title {
+    font-size: 28px;
   }
   .replay .authenticity {
     grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px;
+  }
+  .replay .tower,
+  .replay .study {
+    padding: 20px 16px;
+  }
+  .replay .ev,
+  .replay .run-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .replay .run-facts dt:not(:first-child) {
+    margin-top: 12px;
+  }
+  .replay .controls {
+    width: 100%;
+  }
+  .replay .speeds {
+    grid-template-columns: repeat(3, 1fr);
+    flex: 1;
   }
   .replay .how ol {
     grid-template-columns: minmax(0, 1fr);
@@ -571,12 +662,4 @@
   .replay * {
     scroll-behavior: auto;
   }
-}
-
-.replay .replay-title {
-  margin: 0;
-  font-size: 34px;
-  line-height: 1.1;
-  font-weight: 800;
-  letter-spacing: -0.02em;
 }
