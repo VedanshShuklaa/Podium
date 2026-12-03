@@ -66,22 +66,44 @@
   gap: 24px;
   flex-wrap: wrap;
 }
+.replay .masthead > div:first-child {
+  flex: 1 1 340px;
+}
 .replay .lede {
   max-width: 62ch;
   margin: 8px 0 0;
   font-size: 17px;
   color: var(--muted);
 }
-.replay .run-picker {
-  display: flex;
+/* Labels in one column, controls in the other: a year of months per row, then the runs of the chosen month */
+.replay .picker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 8px 14px;
+  width: 632px; /* starts where the right-hand column below does */
+  max-width: 100%;
   font-size: 15px;
   color: var(--muted);
+}
+.replay .picker .tabs {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding: 2px;
+}
+.replay .picker .tabs button {
+  height: 36px;
+  padding: 0;
+  font-size: 15px;
+}
+.replay .run-picker {
+  display: contents;
 }
 /* A pill like the app's other pickers, with its own chevron */
 .replay .run-picker select {
   appearance: none;
+  justify-self: start;
   height: 40px;
   max-width: 100%;
   padding: 0 38px 0 16px;
@@ -104,7 +126,7 @@
   background: var(--panel);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px 32px;
+  gap: 12px 48px;
   font-size: 15px;
 }
 .replay .authenticity p {
@@ -166,6 +188,9 @@
 .replay .race-head h2 {
   margin: 0;
 }
+.replay .race {
+  scroll-margin-top: 16px;
+}
 .replay .controls {
   display: flex;
   align-items: center;
@@ -190,7 +215,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px; /* the side column of the other pages */
   gap: 24px;
-  align-items: start;
 }
 .replay .chart {
   position: relative;
@@ -292,6 +316,7 @@
 
 /* ------------------------------------------------------------ timing tower */
 .replay .tower {
+  margin-bottom: 28px; /* ends level with the 0% line of the chart beside it, whatever the window */
   background: var(--panel);
   border-radius: 28px;
   padding: 28px;
@@ -514,6 +539,17 @@
   font-size: 12px;
   fill: var(--muted);
 }
+.replay .study-chart .window {
+  fill: transparent;
+  cursor: pointer;
+  transition: fill 160ms ease;
+}
+.replay .study-chart .window.on {
+  fill: var(--pinkbg);
+}
+.replay .study-chart g {
+  pointer-events: none; /* the lines and dots lie on the windows, which take the click */
+}
 .replay .study-chart .grid {
   stroke: var(--grid);
 }
@@ -614,6 +650,9 @@
   .replay .race-body, .replay .lower {
     grid-template-columns: minmax(0, 1fr);
   }
+  .replay .tower {
+    margin-bottom: 0;
+  }
   .replay .how ol {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -621,6 +660,18 @@
 @media (max-width: 640px) {
   .replay .replay-title {
     font-size: 28px;
+  }
+  .replay .picker {
+    grid-template-columns: minmax(0, 1fr); /* each label above its control, so the months get the whole width */
+    gap: 4px;
+  }
+  .replay .picker span:not(:first-child),
+  .replay .run-picker span {
+    margin-top: 8px;
+  }
+  .replay .picker .tabs button {
+    height: 40px;
+    font-size: 13px;
   }
   .replay .authenticity {
     grid-template-columns: minmax(0, 1fr);
@@ -656,6 +707,11 @@
   }
   .replay .bar-track {
     display: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .replay .study-chart .window:not(.on):hover {
+    fill: var(--panel);
   }
 }
 @media (prefers-reduced-motion: reduce) {

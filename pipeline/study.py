@@ -7,6 +7,7 @@
     python3 -m pipeline.study long         # one vault over the joined tape
     python3 -m pipeline.study follow       # the same windows and long run with a stake that covers the damage
     python3 -m pipeline.study table        # data/results/study.json, docs/study.md and the README block
+    python3 -m pipeline.study bundles      # frontend/public/data: every window as a run the Replay tab can play
 
 The windows, the runs and the questions were written down before the first replay and are not edited here to suit a
 result. The new tapes are pinned by checksum but not committed (about 115 MB): `fetch` must reproduce them exactly.
@@ -576,7 +577,7 @@ def study_page(d: dict) -> str:
         "## Make it again", "", "```bash",
         "python3 -m pipeline.study fetch && python3 -m pipeline.study crosscheck   # network, about an hour",
         "python3 -m pipeline.study run && python3 -m pipeline.study long && python3 -m pipeline.study follow",
-        "python3 -m pipeline.study table", "```", "",
+        "python3 -m pipeline.study table && python3 -m pipeline.study bundles", "```", "",
         "The tapes are not in the repository (about 115 MB). `fetch` pulls them from public endpoints without a key and "
         "refuses to write anything that does not reproduce the checksums in `data/datasets.toml`.", ""])
 
@@ -617,9 +618,22 @@ def table() -> int:
     return 0
 
 
+def bundles() -> int:
+    """Every window's three-curator run (the headline run's settings) as a file the app's Replay tab can play."""
+    from pipeline import report
+    fe = common.ROOT / "frontend" / "public" / "data"
+    for ds in study_ids() + [dataset_id(LATE)]:
+        b = report.bundle(ds, "three", report.summarise(ds, "three"))
+        name = _day(b["summary"]["window"]["value"][0])
+        (fe / f"{name}.json").write_text(json.dumps(b, separators=(",", ":")) + "\n")
+        print(f"{name}: {b['summary']['scale']['value']['swaps_replayed']:,} swaps")
+    report.write_index(fe)
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["register", "fetch", "crosscheck", "run", "long", "follow", "table"])
+    ap.add_argument("command", choices=["register", "fetch", "crosscheck", "run", "long", "follow", "table", "bundles"])
     ap.add_argument("--jobs", type=int, default=2, help="replays at the same time (each needs about 1 GB)")
     a = ap.parse_args(argv)
     if a.command == "run":
@@ -628,7 +642,8 @@ def main(argv=None) -> int:
         return long_run(a.jobs)
     if a.command == "follow":
         return follow(a.jobs)
-    return {"register": register, "fetch": fetch, "crosscheck": crosscheck, "table": table}[a.command]() or 0
+    return {"register": register, "fetch": fetch, "crosscheck": crosscheck, "table": table,
+            "bundles": bundles}[a.command]() or 0
 
 
 if __name__ == "__main__":

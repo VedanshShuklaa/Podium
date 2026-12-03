@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import type { Bundle, RunIndex, SleeveSeries } from "../types";
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import type { Bundle, RunIndex, RunInfo, SleeveSeries } from "../types";
 import { CapitalChart, RaceChart, seriesVar } from "./charts";
-import { day, lastAtOrBefore, pct, short, tickToPrice, usd, weightPct, when } from "../format";
+import { day, lastAtOrBefore, monthName, pct, short, span, tickToPrice, usd, weightPct, when } from "../format";
 import { StudySection } from "./Study";
 import "./replay.css";
 
@@ -9,7 +9,7 @@ const DATA = import.meta.env.BASE_URL + "data/";
 const SPEEDS = [1, 4, 16];
 const RULES: Record<number, string> = { 1: "rule 1", 2: "rule 2", 3: "rule 3", 4: "rule 4", 5: "rule 5" };
 
-type Load = { state: "loading" } | { state: "empty"; why: string } | { state: "ready"; bundle: Bundle };
+type Load = { state: "loading" } | { state: "empty"; why: string } | { state: "ready"; run: string; bundle: Bundle };
 
 export function ReplayPage() {
   const [index, setIndex] = useState<RunIndex | null>(null);
@@ -29,12 +29,34 @@ export function ReplayPage() {
 
   useEffect(() => {
     if (!run) return;
-    setLoad({ state: "loading" });
+    let stale = false;
+    // The window on screen stays until the next one is here, so switching months never collapses the page.
+    setLoad((l) => (l.state === "ready" ? l : { state: "loading" }));
     fetch(DATA + run + ".json")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((b: Bundle) => setLoad({ state: "ready", bundle: b }))
-      .catch(() => setLoad({ state: "empty", why: `The bundle for run "${run}" could not be loaded.` }));
+      .then((bundle: Bundle) => stale || setLoad({ state: "ready", run, bundle }))
+      .catch(() => stale || setLoad({ state: "empty", why: `The bundle for run "${run}" could not be loaded.` }));
+    return () => {
+      stale = true;
+    };
   }, [run]);
+
+  const at = index?.runs.find((r) => r.id === run);
+  // A window picked in the study chart, far down the page: go up to the race once the new one is drawn.
+  const goUp = useRef(false);
+  useEffect(() => {
+    if (!goUp.current || load.state !== "ready" || load.run !== run) return;
+    goUp.current = false;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelector(".race")?.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  }, [load, run]);
+  const playWindow = (from: number) => {
+    const r = index?.runs.find((x) => x.from === from);
+    if (!r) return;
+    goUp.current = true;
+    setRun(r.id);
+    if (r.id === run) setLoad((l) => ({ ...l })); // already on screen: only the scroll is wanted
+  };
 
   return (
     <div className="replay"><div className="page">
@@ -42,22 +64,11 @@ export function ReplayPage() {
         <div>
           <h1 className="replay-title">Replay</h1>
           <p className="lede">
-            47,256 real mainnet swaps run through the same hook. Every four hours it scores each curator against passive
-            and moves capital toward the ones that earned more.
+            {index && `${(index.swaps / 1e6).toFixed(1)} million real mainnet swaps through the same hook, in ${index.windows} separate 30-day windows and the days since. Pick the month a window starts in. `}
+            Every four hours the hook scores each curator against passive and moves capital toward the ones that earned more.
           </p>
         </div>
-        {index && index.runs.length > 0 && (
-          <label className="run-picker">
-            <span>Run</span>
-            <select value={run} onChange={(e) => setRun(e.target.value)}>
-              {index.runs.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
+        {index && at && <Picker runs={index.runs} at={at} pick={setRun} />}
       </header>
       <Authenticity bundle={load.state === "ready" ? load.bundle : null} />
       {load.state === "loading" && <p className="status-line">Loading the replay…</p>}
@@ -71,10 +82,53 @@ export function ReplayPage() {
           </p>
         </section>
       )}
-      {load.state === "ready" && <Replay key={load.bundle.run.id} bundle={load.bundle} />}
-      <StudySection />
+      {load.state === "ready" && <Replay key={load.run} bundle={load.bundle} />}
+      <StudySection at={at?.from} play={playWindow} />
       <HowItWorks />
     </div></div>
+  );
+}
+
+/** Every 30-day window by the month it starts in, and the other runs of that month where there are any. */
+function Picker({ runs, at, pick }: { runs: RunInfo[]; at: RunInfo; pick: (id: string) => void }) {
+  const months = [...new Set(runs.map((r) => r.month))].sort().map((m) => runs.find((r) => r.month === m)!);
+  const years = [...new Set(months.map((r) => r.month.slice(0, 4)))];
+  const same = runs.filter((r) => r.month === at.month);
+  return (
+    <div className="picker">
+      {years.map((y) => (
+        <Fragment key={y}>
+          <span>{y}</span>
+          <div className="tabs" role="group" aria-label={"Windows that start in " + y}>
+            {months
+              .filter((r) => r.month.startsWith(y))
+              .map((r) => (
+                <button
+                  key={r.month}
+                  type="button"
+                  className={r.month === at.month ? "on" : ""}
+                  aria-pressed={r.month === at.month}
+                  aria-label={span(r.from, r.to)}
+                  title={span(r.from, r.to)}
+                  onClick={() => pick(r.id)}
+                >
+                  {monthName(r.month)}
+                </button>
+              ))}
+          </div>
+        </Fragment>
+      ))}
+      <label className="run-picker" style={{ visibility: same.length < 2 ? "hidden" : undefined }}>
+        <span>Run</span>
+        <select value={at.id} onChange={(e) => pick(e.target.value)}>
+          {same.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.label}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
   );
 }
 
@@ -131,6 +185,8 @@ function Authenticity({ bundle }: { bundle: Bundle | null }) {
 }
 
 function Replay({ bundle }: { bundle: Bundle }) {
+  const [from, to] = bundle.summary.window.value;
+  const twap = bundle.epochs.twap_tick;
   const t0 = bundle.price.ts[0];
   const t1 = bundle.price.ts[bundle.price.ts.length - 1];
   const [playhead, setPlayhead] = useState(t1);
@@ -174,7 +230,10 @@ function Replay({ bundle }: { bundle: Bundle }) {
     <>
       <section className="race" aria-label="The race">
         <div className="race-head">
-          <h2>The race on real prices</h2>
+          <div className="head">
+            <h2>The race, {span(from, to)}</h2>
+            <span>ETH {pct(tickToPrice(twap[twap.length - 1]) / tickToPrice(twap[0]) - 1, 1)}</span>
+          </div>
           <div className="controls">
             <button type="button" className="btn btn-pink" onClick={togglePlay}>
               {playing ? "Pause" : playhead >= t1 ? "Replay from the start" : "Play"}
@@ -401,12 +460,18 @@ function Feed({ bundle, playhead }: { bundle: Bundle; playhead: number }) {
 
 function Results({ bundle }: { bundle: Bundle }) {
   const s = bundle.summary;
+  const curators = s.curators.filter((c) => c.sleeve !== 0);
+  const n = curators.length;
+  const ahead = curators.filter((c) => c.final_record > 0).length;
+  const better = `${ahead === n ? "Every scripted curator" : `${ahead} of the ${n} scripted curators`} did better than the passive range.`;
+  const fired = curators.filter((c) => c.demoted_at_epoch !== null).map((c) => c.label.split(":")[0]);
+  // A fired curator's return stops on the day it was fired, so its bar has to say so.
+  const held = (epoch: number | null) =>
+    epoch === null ? "on its own" : `until it was fired on ${day(bundle.epochs.ts[bundle.epochs.epoch.indexOf(epoch)])}`;
   const bars = [
     { label: "The vault (what a depositor got)", v: s.vault_return.value, id: -1 },
     { label: "Passive full-range LP, on its own", v: s.standalone_passive_lp_return.value ?? 0, id: 0 },
-    ...s.curators
-      .filter((c) => c.sleeve !== 0)
-      .map((c) => ({ label: `${c.label}, on its own`, v: c.return, id: c.curator_id })),
+    ...curators.map((c) => ({ label: `${c.label}, ${held(c.demoted_at_epoch)}`, v: c.return, id: c.curator_id })),
   ];
   // Zero sits where this run needs it: at the right end when every return is negative, so the bars meet their figures.
   const lo = Math.min(0, ...bars.map((b) => b.v));
@@ -417,9 +482,9 @@ function Results({ bundle }: { bundle: Bundle }) {
     <section className="results" aria-label="Results on real flow">
       <h2>Results for this run</h2>
       <p className="verdict">
-        {gap >= 0
-          ? `The vault beat passive liquidity provision by ${(gap * 100).toFixed(2)} percentage points.`
-          : `The vault trailed passive liquidity provision by ${(-gap * 100).toFixed(2)} percentage points. Every scripted curator did worse than the passive range, and the learning rule moved capital away from them too slowly to make up the difference.`}
+        The vault {gap >= 0 ? "beat" : "trailed"} passive liquidity provision by {Math.abs(gap * 100).toFixed(2)} percentage points.{" "}
+        {ahead === 0 ? "Every scripted curator did worse than the passive range." : better}{" "}
+        {fired.length ? `The hook fired ${new Intl.ListFormat("en-US").format(fired)}.` : "The hook fired nobody."}
       </p>
       <ul className="bars">
         {bars.map((b) => (

@@ -1,6 +1,6 @@
 {
   "best_in_hindsight": {
-    "source": "largest product of growth_wad per sleeve",
+    "source": "largest product of growth_wad per sleeve that was never demoted",
     "value": "Passive (full range)"
   },
   "checks": {

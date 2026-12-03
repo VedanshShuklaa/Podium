@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { pct } from "../format";
+import { monthName, pct } from "../format";
 
 // The 20-window study (docs/study.md). Every number comes from public/study.json, which `pipeline.study table` writes.
 
@@ -18,13 +18,23 @@ type Study = {
   long: { from: number; to: number; vault: number; passive: number };
 };
 
-const month = new Intl.DateTimeFormat("en-GB", { month: "short", year: "2-digit", timeZone: "UTC" });
+/** "Feb 25" */
+const month = (ts: number) => {
+  const iso = new Date(ts * 1000).toISOString();
+  return monthName(iso) + " " + iso.slice(2, 4);
+};
 const pts = (x: number, d = 1) => Math.abs(x * 100).toFixed(d);
 const W = 960;
 const H = 400;
 const BOX = { l: 56, r: 16, t: 20, b: 44 };
 
-function Chart({ ws }: { ws: Window[] }) {
+interface Pick {
+  /** First settlement of the window that is playing above, and how to play another one. */
+  at: number | undefined;
+  play: (from: number) => void;
+}
+
+function Chart({ ws, at, play }: { ws: Window[] } & Pick) {
   const rel = ws.map((w) => ({
     v: (w.vault - w.passive) * 100,
     a: (w.average - w.passive) * 100,
@@ -38,6 +48,22 @@ function Chart({ ws }: { ws: Window[] }) {
   const ticks = Array.from({ length: (top - bottom) / 10 + 1 }, (_, k) => top - 10 * k);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Twenty 30-day windows against a plain passive LP. The vault stays close to it; the average curator is usually far below.">
+      {ws.map((w, i) => (
+        <rect
+          key={w.from}
+          className={"window" + (w.from === at ? " on" : "")}
+          x={x(i) - 21}
+          y={BOX.t - 8}
+          width={42}
+          height={H - BOX.t - BOX.b + 16}
+          rx={14}
+          onClick={() => play(w.from)}
+        >
+          <title>
+            {month(w.from)}: vault {pct(w.vault)}, plain LP {pct(w.passive)}, average curator {pct(w.average)}. Play it above.
+          </title>
+        </rect>
+      ))}
       {ticks.map((t) => (
         <g key={t}>
           <line x1={BOX.l} x2={W - BOX.r} y1={y(t)} y2={y(t)} className={t === 0 ? "zero" : "grid"} />
@@ -50,14 +76,10 @@ function Chart({ ws }: { ws: Window[] }) {
         <g key={w.from}>
           <line x1={x(i)} x2={x(i)} y1={y(rel[i].hi)} y2={y(rel[i].lo)} className="spread" />
           <circle cx={x(i)} cy={y(rel[i].a)} r={4.5} className="avg" />
-          <circle cx={x(i)} cy={y(rel[i].v)} r={5.5} className="vlt">
-            <title>
-              {month.format(new Date(w.from * 1000))}: vault {pct(w.vault)}, plain LP {pct(w.passive)}, average curator {pct(w.average)}
-            </title>
-          </circle>
+          <circle cx={x(i)} cy={y(rel[i].v)} r={5.5} className="vlt" />
           {i % 2 === 0 && (
             <text x={x(i)} y={H - BOX.b + 22} textAnchor="middle">
-              {month.format(new Date(w.from * 1000))}
+              {month(w.from)}
             </text>
           )}
         </g>
@@ -66,7 +88,7 @@ function Chart({ ws }: { ws: Window[] }) {
   );
 }
 
-export function StudySection() {
+export function StudySection({ at, play }: Pick) {
   const [s, setS] = useState<Study | null>(null);
   useEffect(() => {
     fetch(import.meta.env.BASE_URL + "study.json")
@@ -77,7 +99,7 @@ export function StudySection() {
   if (!s) return null;
   return (
     <section className="study" aria-label="Twenty more windows">
-      <h2>The 20 months before</h2>
+      <h2>The 20 windows before October 2026</h2>
       <p className="verdict">
         {(s.swaps / 1e6).toFixed(1)} million more real swaps through the same frozen hook, in {s.windows.length} separate 30-day windows. The
         vault stayed close to a plain passive LP while the curators, picked one at a time, often did not. It still did not beat doing nothing.
@@ -88,9 +110,11 @@ export function StudySection() {
         <li><i className="k-spread" />Best to worst curator</li>
       </ul>
       <div className="study-chart">
-        <Chart ws={s.windows} />
+        <Chart ws={s.windows} at={at} play={play} />
       </div>
-      <p className="small muted">Percentage points against a standalone full-range LP (the dark line), by the month each window starts.</p>
+      <p className="small muted">
+        Percentage points against a standalone full-range LP (the dark line), by the month each window starts. Click a window to play it above.
+      </p>
       <dl className="run-facts">
         <dt>Against picking a curator blind</dt>
         <dd>

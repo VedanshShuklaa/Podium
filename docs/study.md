@@ -106,7 +106,7 @@ Dataset A (the headline run), dataset B (the fresh window) and the days since.
 ```bash
 python3 -m pipeline.study fetch && python3 -m pipeline.study crosscheck   # network, about an hour
 python3 -m pipeline.study run && python3 -m pipeline.study long && python3 -m pipeline.study follow
-python3 -m pipeline.study table
+python3 -m pipeline.study table && python3 -m pipeline.study bundles
 ```
 
 The tapes are not in the repository (about 115 MB). `fetch` pulls them from public endpoints without a key and refuses to write anything that does not reproduce the checksums in `data/datasets.toml`.

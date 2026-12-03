@@ -108,4 +108,5 @@ The first reads on a fresh fork take 10–20 s while anvil fetches state; after 
 - The checklist on the Curate page refuses a bad range before anything is sent. **Ask the hook anyway** puts the same
   call to the contract as a free simulation (nothing is signed or sent) and shows the hook's own refusal, for
   example "Range refused: centred too far from the market price."
-- The Replay tab needs no chain at all: it plays committed results from `data/results/`.
+- The Replay tab needs no chain at all: it plays the committed files in `frontend/public/data/`, one per 30-day window.
+  It opens on the headline run; the months at the top play any other window.

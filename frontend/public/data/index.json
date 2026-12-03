@@ -1,44 +1,223 @@
 {
   "runs": [
     {
+      "from": 1792082891,
       "id": "full",
-      "label": "Full tape (headline)"
+      "label": "Full tape (headline)",
+      "month": "2026-10",
+      "to": 1794663959
     },
     {
+      "from": 1792082891,
       "id": "dev",
-      "label": "Development part"
+      "label": "Development part",
+      "month": "2026-10",
+      "to": 1793736131
     },
     {
+      "from": 1793764811,
       "id": "holdout",
-      "label": "Holdout part (after the freeze)"
+      "label": "Holdout part (after the freeze)",
+      "month": "2026-10",
+      "to": 1794662915
     },
     {
+      "from": 1739953415,
+      "id": "2025-02-19",
+      "label": "19 Feb to 21 Mar 2025",
+      "month": "2025-02",
+      "to": 1742536067
+    },
+    {
+      "from": 1742559551,
+      "id": "2025-03-21",
+      "label": "21 Mar to 20 Apr 2025",
+      "month": "2025-03",
+      "to": 1745146355
+    },
+    {
+      "from": 1745163971,
+      "id": "2025-04-20",
+      "label": "20 Apr to 20 May 2025",
+      "month": "2025-04",
+      "to": 1747764971
+    },
+    {
+      "from": 1747781219,
+      "id": "2025-05-20",
+      "label": "20 May to 19 Jun 2025",
+      "month": "2025-05",
+      "to": 1750377287
+    },
+    {
+      "from": 1750392455,
+      "id": "2025-06-20",
+      "label": "20 Jun to 20 Jul 2025",
+      "month": "2025-06",
+      "to": 1752975299
+    },
+    {
+      "from": 1752999983,
+      "id": "2025-07-20",
+      "label": "20 Jul to 19 Aug 2025",
+      "month": "2025-07",
+      "to": 1755581927
+    },
+    {
+      "from": 1755607415,
+      "id": "2025-08-19",
+      "label": "19 Aug to 18 Sep 2025",
+      "month": "2025-08",
+      "to": 1758189815
+    },
+    {
+      "from": 1758213359,
+      "id": "2025-09-18",
+      "label": "18 Sep to 18 Oct 2025",
+      "month": "2025-09",
+      "to": 1760797799
+    },
+    {
+      "from": 1760822711,
+      "id": "2025-10-18",
+      "label": "18 Oct to 17 Nov 2025",
+      "month": "2025-10",
+      "to": 1763406695
+    },
+    {
+      "from": 1763434727,
+      "id": "2025-11-18",
+      "label": "18 Nov to 18 Dec 2025",
+      "month": "2025-11",
+      "to": 1766034839
+    },
+    {
+      "from": 1766057555,
+      "id": "2025-12-18",
+      "label": "18 Dec to 17 Jan 2026",
+      "month": "2025-12",
+      "to": 1768635299
+    },
+    {
+      "from": 1768661975,
+      "id": "2026-01-17",
+      "label": "17 Jan to 16 Feb 2026",
+      "month": "2026-01",
+      "to": 1771249595
+    },
+    {
+      "from": 1771266779,
+      "id": "2026-02-16",
+      "label": "16 Feb to 18 Mar 2026",
+      "month": "2026-02",
+      "to": 1773856127
+    },
+    {
+      "from": 1773870947,
+      "id": "2026-03-18",
+      "label": "18 Mar to 17 Apr 2026",
+      "month": "2026-03",
+      "to": 1776448091
+    },
+    {
+      "from": 1776472691,
+      "id": "2026-04-18",
+      "label": "18 Apr to 17 May 2026",
+      "month": "2026-04",
+      "to": 1779047783
+    },
+    {
+      "from": 1779072503,
+      "id": "2026-05-18",
+      "label": "18 May to 16 Jun 2026",
+      "month": "2026-05",
+      "to": 1781653787
+    },
+    {
+      "from": 1781674475,
+      "id": "2026-06-17",
+      "label": "17 Jun to 17 Jul 2026",
+      "month": "2026-06",
+      "to": 1784252015
+    },
+    {
+      "from": 1784276843,
+      "id": "2026-07-17",
+      "label": "17 Jul to 16 Aug 2026",
+      "month": "2026-07",
+      "to": 1786858823
+    },
+    {
+      "from": 1786878659,
+      "id": "2026-08-16",
+      "label": "16 Aug to 15 Sep 2026",
+      "month": "2026-08",
+      "to": 1789454315
+    },
+    {
+      "from": 1789479323,
+      "id": "2026-09-15",
+      "label": "15 Sep to 15 Oct 2026",
+      "month": "2026-09",
+      "to": 1792058375
+    },
+    {
+      "from": 1795140263,
+      "id": "2026-11-20",
+      "label": "20 Nov to 2 Dec 2026",
+      "month": "2026-11",
+      "to": 1796224787
+    },
+    {
+      "from": 1794683303,
       "id": "fresh",
-      "label": "Fresh window (dataset B)"
+      "label": "Fresh window (dataset B)",
+      "month": "2026-11",
+      "to": 1795116611
     },
     {
+      "from": 1792082891,
       "id": "sweep-eta-0",
-      "label": "Learning rate \u00d7 0 (full tape)"
+      "label": "Learning rate \u00d7 0 (full tape)",
+      "month": "2026-10",
+      "to": 1794663959
     },
     {
+      "from": 1792082891,
       "id": "sweep-eta-0.5",
-      "label": "Learning rate \u00d7 0.5 (full tape)"
+      "label": "Learning rate \u00d7 0.5 (full tape)",
+      "month": "2026-10",
+      "to": 1794663959
     },
     {
+      "from": 1792082891,
       "id": "sweep-eta-1",
-      "label": "Learning rate \u00d7 1 (full tape)"
+      "label": "Learning rate \u00d7 1 (full tape)",
+      "month": "2026-10",
+      "to": 1794663959
     },
     {
+      "from": 1792082891,
       "id": "sweep-eta-2",
-      "label": "Learning rate \u00d7 2 (full tape)"
+      "label": "Learning rate \u00d7 2 (full tape)",
+      "month": "2026-10",
+      "to": 1794663959
     },
     {
+      "from": 1792082891,
       "id": "sweep-eta-4",
-      "label": "Learning rate \u00d7 4 (full tape)"
+      "label": "Learning rate \u00d7 4 (full tape)",
+      "month": "2026-10",
+      "to": 1794663959
     },
     {
+      "from": 1792082891,
       "id": "sweep-eta-8",
-      "label": "Learning rate \u00d7 8 (full tape)"
+      "label": "Learning rate \u00d7 8 (full tape)",
+      "month": "2026-10",
+      "to": 1794663959
     }
-  ]
+  ],
+  "swaps": 1498001,
+  "windows": 21
 }

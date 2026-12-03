@@ -6,8 +6,9 @@ competes, and moves capital toward the better ones. Depositors hold one share to
 always leave in kind.
 
 - App: <https://vedanshshuklaa.github.io/Podium/>, the live vault on Unichain Sepolia (deposit, withdraw, register
-  and run a curator sleeve) plus the replay of real mainnet flow. Built by `.github/workflows/pages.yml` on every
-  push to `main`, or run it locally: `cd frontend && pnpm install && pnpm dev`. Demo runbook: [`docs/demo.md`](docs/demo.md).
+  and run a curator sleeve) plus the replay of real mainnet flow: pick any of 21 thirty-day windows and play it. Built by
+  `.github/workflows/pages.yml` on every push to `main`, or run it locally: `cd frontend && pnpm install && pnpm dev`. Demo
+  runbook: [`docs/demo.md`](docs/demo.md).
 - Video: _to be added by the owner._
 - Deployments: [`DEPLOYMENTS.md`](DEPLOYMENTS.md). The source of all 11 contracts is verified on Sourcify and Blockscout.
 - Tools: `python3 scripts/podium.py verify` checks that the live contracts are this repository and recomputes the live

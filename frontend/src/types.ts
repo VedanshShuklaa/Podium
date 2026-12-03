@@ -102,6 +102,19 @@ export interface Bundle {
   real_stats: Record<string, unknown>;
 }
 
+export interface RunInfo {
+  id: string;
+  label: string;
+  /** The month the run's window starts in, "2025-02". The first run listed for a month is the one that opens. */
+  month: string;
+  /** First and last settlement. */
+  from: number;
+  to: number;
+}
+
 export interface RunIndex {
-  runs: { id: string; label: string }[];
+  /** Real swaps in all the tapes together, and how many of the tapes are complete 30-day windows. */
+  swaps: number;
+  windows: number;
+  runs: RunInfo[];
 }

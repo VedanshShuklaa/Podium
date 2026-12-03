@@ -14,6 +14,7 @@ import json
 import math
 import re
 import sys
+import time
 from decimal import Decimal
 from pathlib import Path
 
@@ -26,6 +27,7 @@ RUN_LABELS = {
     "dev": "Development part",
     "holdout": "Holdout part (after the freeze)",
     "fresh": "Fresh window (dataset B)",
+    "three": "Study window, the frozen three curators",
 }
 CURATOR_LABELS = {0: "Passive (full range)", 1: "Steady: wide and patient", 2: "Set and forget: the typical LP",
                   3: "Reckless: narrow and chasing"}
@@ -121,7 +123,8 @@ def summarise(dataset: str, run: str) -> dict:
             "moves_accepted": sum(1 for m in sm if m["accepted"] == "1"), "moves_refused": refused,
             "fee_shares": str(p["fee_shares"]),
         })
-    best = max(curators, key=lambda c: c["return"])
+    # A fired curator's return stops at its demotion, so it can't be compared with a whole window.
+    best = max((c for c in curators if c["demoted_at_epoch"] is None), key=lambda c: c["return"])
     T = max(c["epochs_scored"] for c in curators)
     n_sleeves = len(curators)
     clamp = int(cfg["clampXWad"]) / WAD
@@ -146,7 +149,7 @@ def summarise(dataset: str, run: str) -> dict:
         "standalone_passive_lp_return": _fig(checks.get("standalone_passive_lp", {}).get("return"),
                                              "checks.json: full-range LP from the tape alone (sim/checks.py)"),
         "curators": curators,
-        "best_in_hindsight": _fig(best["label"], "largest product of growth_wad per sleeve"),
+        "best_in_hindsight": _fig(best["label"], "largest product of growth_wad per sleeve that was never demoted"),
         "measured_regret": _fig(regret, "ln(best sleeve growth) - ln(vault growth)", "log units"),
         "regret_bound": _fig(bound, f"2 * clampX * sqrt(T ln N / 2), T={T}, N={n_sleeves}", "log units"),
         "moves": _fig({"submitted": len(moves), "accepted": sum(1 for m in moves if m["accepted"] == "1"),
@@ -247,6 +250,35 @@ def bundle(dataset: str, run: str, summary: dict) -> dict:
         "summary": summary,
         "real_stats": {k: v for k, v in lp.items() if k != "definitions"} | {"definitions": lp["definitions"]},
     }
+
+
+def write_index(fe: Path) -> None:
+    """The Replay tab's run list, made from the bundles in `fe`. Each run stands under the month its dataset starts in, and
+    the first run of a month is the one the tab opens."""
+    day = lambda ts, f: time.strftime(f, time.gmtime(ts))
+    runs, data = [], {}
+    for p in fe.glob("*.json"):
+        if p.stem == "index":
+            continue
+        b = json.loads(p.read_text())
+        a, z = b["summary"]["window"]["value"]
+        d = data.setdefault(b["dataset"]["id"], {"from": a, "days": 0, "swaps": b["provenance"]["rows"]["swaps.csv"]})
+        d["from"], d["days"] = min(d["from"], a), max(d["days"], (z - a) / 86400)
+        if b["run"]["id"] == "three":
+            label = f"{day(a, '%-d %b')} to {day(z, '%-d %b %Y')}"
+        elif p.stem.startswith("sweep-eta-"):
+            label = f"Learning rate × {p.stem.removeprefix('sweep-eta-')} (full tape)"
+        else:
+            label = RUN_LABELS.get(p.stem, p.stem)
+        runs.append({"id": p.stem, "label": label, "dataset": b["dataset"]["id"], "from": a, "to": z})
+    order = {"full": 0, "dev": 1, "holdout": 2, "fresh": 4}
+    runs.sort(key=lambda r: (order.get(r["id"], 9 if r["id"].startswith("sweep") else 3), r["id"]))
+    for r in runs:
+        r["month"] = day(data[r.pop("dataset")]["from"], "%Y-%m")
+    common.write_json(fe / "index.json", {
+        "swaps": sum(d["swaps"] for d in data.values()),
+        "windows": sum(d["days"] > 29 for d in data.values()),  # complete 30-day windows: B and the late window are shorter
+        "runs": runs})
 
 
 def readme_table(s: dict) -> str:
@@ -373,15 +405,7 @@ def main(argv=None) -> int:
     fe = common.ROOT / "frontend" / "public" / "data"
     fe.mkdir(parents=True, exist_ok=True)
     (fe / f"{a.run}.json").write_text(json.dumps(bundle(a.dataset, a.run, s), separators=(",", ":")) + "\n")
-    runs = sorted(p.stem for p in fe.glob("*.json") if p.stem != "index")
-    order = ["full", "dev", "holdout", "fresh"]
-    runs.sort(key=lambda r: (order.index(r) if r in order else 9, r))
-    def label(r: str) -> str:
-        if r.startswith("sweep-eta-"):
-            return f"Learning rate × {r.removeprefix('sweep-eta-')} (full tape)"
-        return RUN_LABELS.get(r, r)
-
-    common.write_json(fe / "index.json", {"runs": [{"id": r, "label": label(r)} for r in runs]})
+    write_index(fe)
     readme = common.ROOT / "README.md"
     if a.run == HEADLINE_RUN and readme.exists():
         text = readme.read_text()

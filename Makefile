@@ -48,7 +48,8 @@ study-fetch:      ## network: pull every 30-day window since 2025 and compare it
 	$(PY) -m pipeline.study fetch && $(PY) -m pipeline.study crosscheck
 
 study:            ## replay every window, the long run and the tables (docs/study.md)
-	$(PY) -m pipeline.study run && $(PY) -m pipeline.study long && $(PY) -m pipeline.study follow && $(PY) -m pipeline.study table
+	$(PY) -m pipeline.study run && $(PY) -m pipeline.study long && $(PY) -m pipeline.study follow && $(PY) -m pipeline.study table && \
+	$(PY) -m pipeline.study bundles
 
 verify-live:      ## live contracts = this repository's build, and the last 200 live settlements recomputed (ARGS=--all for every one)
 	forge build --skip test --skip script && $(PY) scripts/podium.py verify $(ARGS)

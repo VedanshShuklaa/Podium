@@ -9,17 +9,17 @@ export const pct = (x: number, digits = 2): string => (x >= 0 ? "+" : "−") + M
 
 export const weightPct = (w: number): string => (w * 100).toFixed(1) + "%";
 
-const dateFmt = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "UTC",
-});
-export const when = (ts: number): string => dateFmt.format(new Date(ts * 1000)) + " UTC";
-
-const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-export const day = (ts: number): string => dayFmt.format(new Date(ts * 1000));
+// Dates are UTC and spelled out here: Intl's en-GB writes "Sept" beside eleven three-letter months.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const utc = (ts: number) => new Date(ts * 1000);
+/** The month of an ISO month or date, "2025-02" or longer: "Feb". */
+export const monthName = (iso: string): string => MONTHS[Number(iso.slice(5, 7)) - 1];
+/** "19 Feb" */
+export const day = (ts: number): string => utc(ts).getUTCDate() + " " + MONTHS[utc(ts).getUTCMonth()];
+/** "19 Feb, 08:23 UTC" */
+export const when = (ts: number): string => day(ts) + ", " + utc(ts).toISOString().slice(11, 16) + " UTC";
+/** "19 Feb to 21 Mar 2025" */
+export const span = (from: number, to: number): string => `${day(from)} to ${day(to)} ${utc(to).getUTCFullYear()}`;
 
 export const short = (hex: string, n = 6): string => hex.slice(0, 2 + n) + "…" + hex.slice(-4);
 
