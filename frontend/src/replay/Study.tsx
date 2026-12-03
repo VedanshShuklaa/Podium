@@ -15,6 +15,8 @@ type Study = {
   learning: Compare;
   firing_five: Compare;
   follow: Record<"three-stake3" | "three-entry5", Compare>;
+  big_moves: { half: number; calm: number; wild: number };
+  protection: Record<"one_of_three" | "without_reckless" | "vault", { n: number; over_10: number; worst: number }>;
   long: { from: number; to: number; vault: number; passive: number };
 };
 
@@ -121,9 +123,20 @@ export function StudySection({ at, play }: Pick) {
           The vault won {s.vs_average.wins} of {s.vs_average.n} windows, by {pts(s.vs_average.mean)} points on average. Leave out the deliberately
           reckless curator and it won {s.vs_average_without_reckless.wins}.
         </dd>
+        <dt>A bad month</dt>
+        <dd>
+          Held alone for a month, one of the three ended more than 10 points behind a plain passive LP in {s.protection.one_of_three.over_10} of{" "}
+          {s.protection.one_of_three.n} cases ({s.protection.without_reckless.over_10} of {s.protection.without_reckless.n} without the reckless
+          one). The vault never did: its worst month was {pts(s.protection.vault.worst)} points behind.
+        </dd>
         <dt>Against a plain passive LP</dt>
         <dd>
           It won {s.vs_passive.wins} of {s.vs_passive.n}, and was {pts(s.vs_passive.mean)} points behind on average.
+        </dd>
+        <dt>When it trails</dt>
+        <dd>
+          Mostly when ETH moves a lot, up or down: {pts(s.big_moves.calm)} points behind in the {s.big_moves.half} calmest windows,{" "}
+          {pts(s.big_moves.wild)} in the {s.big_moves.half} wildest. Found after the fact.
         </dd>
         <dt>Firing and learning</dt>
         <dd>

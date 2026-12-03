@@ -238,11 +238,41 @@
     });
     box.innerHTML = out + "</svg>";
   }
+  // ------------------------------------------------------------ one manager picked blind against the vault, month by month
+  for (const box of document.querySelectorAll(".protect")) {
+    const P = window.PROTECT;
+    const [W, H, L, R, T, B] = [1124, 560, 20, 20, 20, 50];
+    const rows = [
+      { name: "One of our three managers, picked blind", dots: P.one.map(([g, reckless]) => [g, reckless ? "#c9c9d3" : "#131318"]), c: P.counts.one_of_three },
+      { name: "The vault, live settings", dots: P.vault.map((g) => [g, "#e0157a"]), c: P.counts.vault },
+      { name: "The vault, new managers start at 5%", dots: P.entry5.map((g) => [g, "#e0157a"]), c: P.counts.vault_entry5 },
+    ];
+    const lo = Math.floor(Math.min(...P.one.map((d) => d[0])) / 10) * 10;
+    const hi = Math.ceil(Math.max(...P.one.map((d) => d[0])) / 10) * 10;
+    const x = (p) => L + ((W - L - R) * (p - lo)) / (hi - lo);
+    const band = (H - T - B) / rows.length;
+    let out = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;font-size:21px;fill:var(--ink2)">`;
+    out += `<rect x="${x(lo)}" y="${T}" width="${x(-10) - x(lo)}" height="${H - T - B}" rx="18" fill="#f7f7f9"/>`;
+    for (let p = lo; p <= hi; p += 10) {
+      out += `<line x1="${x(p)}" x2="${x(p)}" y1="${T}" y2="${H - B}" stroke="${p ? "#e4e4ea" : "#131318"}" stroke-width="${p ? 1 : 2.5}"/>`;
+      out += `<text x="${x(p)}" y="${H - 14}" text-anchor="middle">${p === 0 ? "0" : (p > 0 ? "+" : "−") + Math.abs(p)}</text>`;
+    }
+    rows.forEach((r, i) => {
+      const y0 = T + band * i;
+      out += `<text x="${x(lo) + 18}" y="${y0 + 34}" style="font-size:24px;font-weight:700;fill:var(--ink)">${r.name}</text>`;
+      out += `<text x="${x(lo) + 18}" y="${y0 + 64}">${r.c.over_10} of ${r.c.n} months more than 10 points behind</text>`;
+      r.dots.forEach(([g, fill], k) => {
+        const y = y0 + band / 2 + 34 + (((k * 7) % 11) - 5) * 4.4; // a fixed spread, so dots don't hide each other
+        out += `<circle cx="${x(g)}" cy="${y}" r="8" fill="${fill}" fill-opacity="0.82" stroke="#fff" stroke-width="2"/>`;
+      });
+    });
+    box.innerHTML = out + "</svg>";
+  }
   // <span data-study="vs_passive.mean" data-as="points">: a figure from window.STUDY by its path.
   const AS = { count: (v) => String(v), millions: (v) => (v / 1e6).toFixed(1), points: (v) => Math.abs(v * 100).toFixed(1),
     points2: (v) => Math.abs(v * 100).toFixed(2) };
   for (const node of document.querySelectorAll("[data-study]")) {
-    const v = node.dataset.study.split(".").reduce((o, k) => o[k], window.STUDY);
+    const v = node.dataset.study.split(".").reduce((o, k) => o[k], node.dataset.from === "protect" ? window.PROTECT : window.STUDY);
     node.textContent = AS[node.dataset.as || "count"](v);
   }
 

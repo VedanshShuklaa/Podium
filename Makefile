@@ -4,7 +4,7 @@ RUN ?= full
 PY ?= python3
 
 .PHONY: fetch crosscheck validate derive test test-pipeline replay report reference evidence study study-fetch check-local demo-local sizes \
-        verify-live explain mutation keeper-start keeper-stop keeper-log
+        verify-live explain mutation keeper-start keeper-stop keeper-log markets markets-fetch try
 
 fetch:            ## network: pull logs and headers, validate, pin
 	$(PY) -m pipeline.fetch --dataset $(DATASET)
@@ -50,6 +50,15 @@ study-fetch:      ## network: pull every 30-day window since 2025 and compare it
 study:            ## replay every window, the long run and the tables (docs/study.md)
 	$(PY) -m pipeline.study run && $(PY) -m pipeline.study long && $(PY) -m pipeline.study follow && $(PY) -m pipeline.study table && \
 	$(PY) -m pipeline.study bundles
+
+markets-fetch:    ## network: the same windows of two more pools, and a second operator (about two hours)
+	$(PY) -m pipeline.markets fetch && $(PY) -m pipeline.markets crosscheck
+
+markets:          ## replay them and write the tables (docs/markets.md)
+	$(PY) -m pipeline.markets run; $(PY) -m pipeline.markets table
+
+try:              ## examples/MyCurator.sol as a fourth curator on a real month (docs/curate.md)
+	$(PY) scripts/podium.py try
 
 verify-live:      ## live contracts = this repository's build, and the last 200 live settlements recomputed (ARGS=--all for every one)
 	forge build --skip test --skip script && $(PY) scripts/podium.py verify $(ARGS)

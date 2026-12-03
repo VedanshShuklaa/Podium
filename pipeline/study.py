@@ -363,6 +363,19 @@ def collect(ds: str) -> dict:
     }
 
 
+def big_moves(ws: list[dict]) -> dict:
+    """Not registered, found after the fact: the vault's distance from the passive LP against the size of ETH's move."""
+    gap = lambda w: w["vault"]["three"] - w["passive_lp"]
+    mean = lambda xs: statistics.mean(gap(w) for w in xs)
+    by, half, n = sorted(ws, key=lambda w: abs(w["eth_change"])), len(ws) // 2, len(ws)
+    rank = lambda xs: [sorted(xs).index(x) for x in xs]
+    d2 = sum((i - j) ** 2 for i, j in zip(rank([abs(w["eth_change"]) for w in ws]), rank([gap(w) for w in ws])))
+    up, down = [w for w in ws if w["eth_change"] > 0], [w for w in ws if w["eth_change"] <= 0]
+    return {"half": half, "calm": mean(by[:half]), "calm_up_to": abs(by[half - 1]["eth_change"]),
+            "wild": mean(by[half:]), "wild_from": abs(by[half]["eth_change"]), "rank_correlation": 1 - 6 * d2 / (n * (n * n - 1)),
+            "up": mean(up), "n_up": len(up), "down": mean(down), "n_down": len(down)}
+
+
 def answers(ws: list[dict]) -> dict:
     out = {}
     for s, avg in (("three", "average_of_three"), ("five", "average_of_five")):
@@ -385,6 +398,7 @@ def answers(ws: list[dict]) -> dict:
             "after_vs_average_without_reckless": compare(v, rest),
         }
     out["five"]["after_firing"] = compare([w["vault"]["five-flat"] for w in ws], [w["vault"]["five-solo"] for w in ws])
+    out["three"]["after_big_moves"] = big_moves(ws)
     return out
 
 
@@ -428,6 +442,16 @@ def _vs(c: dict) -> str:
             f"from {c['min'] * 100:+.2f} to {c['max'] * 100:+.2f})")
 
 
+def big_moves_text(m: dict) -> str:
+    pts = lambda x: f"{abs(x) * 100:.2f}"
+    return (f"**When does the vault trail? †** Mostly when ETH moves a lot, in either direction. In the {m['half']} windows with "
+            f"the smallest move (up to {m['calm_up_to'] * 100:.1f}%) it was {pts(m['calm'])} points behind the passive LP on "
+            f"average, in the {m['half']} with the largest (from {m['wild_from'] * 100:.1f}%) {pts(m['wild'])}. The rank "
+            f"correlation between the size of the move and the gap is {m['rank_correlation']:.2f}. Rising and falling windows "
+            f"were about the same ({pts(m['up'])} behind over {m['n_up']}, {pts(m['down'])} over {m['n_down']}). That is what "
+            "narrow ranges do: a big move leaves them behind, and the hook never swaps to catch up.").replace(" -0", " −0")
+
+
 def readme_block(d: dict) -> str:
     w, a, n = d["windows"], d["answers"], len(d["windows"])
     three, five = a["three"], a["five"]
@@ -456,6 +480,7 @@ def readme_block(d: dict) -> str:
         row("Demotions", lambda s: str(s["demotions"])),
         "",
         "† Not one of the registered questions: added after seeing the results, from the registered runs.",
+        "", big_moves_text(three["after_big_moves"]),
     ]
     if d["long"]:
         g, r = d["long"], d["long"]["runs"]
@@ -584,7 +609,9 @@ def study_page(d: dict) -> str:
 
 def web_bundle(d: dict) -> dict:
     """What the app's Replay tab shows of the study (frontend/public/study.json)."""
+    from pipeline import markets
     three, five = d["answers"]["three"], d["answers"]["five"]
+    protection = markets.protection(markets.eth_usdc(d["windows"]))
     ws = [{"from": w["from_ts"], "eth": w["eth_change"], "vault": w["vault"]["three"], "passive": w["passive_lp"],
            "average": w["average_of_three"], "worst": min(w["curators_alone"][k] for k in "123"),
            "best": max(w["curators_alone"][k] for k in "123")} for w in d["windows"]]
@@ -594,6 +621,8 @@ def web_bundle(d: dict) -> dict:
         "vs_average": three["vs_average_curator"], "vs_average_without_reckless": three["after_vs_average_without_reckless"],
         "vs_passive": three["vs_passive_lp"], "learning": three["learning"], "firing_five": five["after_firing"],
         "follow": {r: d["answers"]["follow"][r]["vs_passive_lp"] for r in ("three-stake3", "three-entry5")},
+        "big_moves": three["after_big_moves"],
+        "protection": {k: protection[k] for k in ("one_of_three", "without_reckless", "vault")},
         "long": {"from": d["long"]["from_ts"], "to": d["long"]["to_ts"], "vault": d["long"]["runs"]["three"]["vault"],
                  "passive": d["long"]["passive_lp"]},
     }

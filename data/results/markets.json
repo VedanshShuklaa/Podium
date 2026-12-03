@@ -1,0 +1,1493 @@
+{
+  "both_new_markets": {
+    "protection": {
+      "one_of_three": {
+        "ahead": 44,
+        "mean": -0.028605678997954093,
+        "median": -0.008463949175399636,
+        "n": 108,
+        "over_10": 13,
+        "over_5": 23,
+        "worst": -0.3583319044565555
+      },
+      "vault": {
+        "ahead": 9,
+        "mean": -0.006978317703555637,
+        "median": -0.006957329912485528,
+        "n": 36,
+        "over_10": 0,
+        "over_5": 0,
+        "worst": -0.03317608068439741
+      },
+      "vault_entry5": {
+        "ahead": 13,
+        "mean": -0.0011577075261917688,
+        "median": -0.0014604571307559617,
+        "n": 36,
+        "over_10": 0,
+        "over_5": 0,
+        "worst": -0.007605851759564006
+      },
+      "vault_stake3": {
+        "ahead": 11,
+        "mean": -0.0031236027869736725,
+        "median": -0.00376384769193611,
+        "n": 36,
+        "over_10": 0,
+        "over_5": 0,
+        "worst": -0.020578182704296163
+      },
+      "without_reckless": {
+        "ahead": 35,
+        "mean": -0.010819039093747327,
+        "median": -0.001056386857373472,
+        "n": 72,
+        "over_10": 4,
+        "over_5": 10,
+        "worst": -0.14804286478810702
+      }
+    },
+    "runs": {
+      "three": {
+        "demotions": 15,
+        "max": 0.018315430889625048,
+        "mean": -0.006978317703555637,
+        "median": -0.006957329912485528,
+        "min": -0.03317608068439741,
+        "n": 36,
+        "wins": 9
+      },
+      "three-entry5": {
+        "demotions": 14,
+        "max": 0.008632220511305064,
+        "mean": -0.0011577075261917688,
+        "median": -0.0014604571307559617,
+        "min": -0.007605851759564006,
+        "n": 36,
+        "wins": 13
+      },
+      "three-stake3": {
+        "demotions": 15,
+        "max": 0.018315430889599735,
+        "mean": -0.0031236027869736725,
+        "median": -0.00376384769193611,
+        "min": -0.020578182704296163,
+        "n": 36,
+        "wins": 11
+      }
+    },
+    "swaps": 942055,
+    "windows": 36
+  },
+  "left_out": {
+    "mainnet-ethwbtc500-21878000-22093999": "the real pool held no liquidity at all after at least one swap",
+    "mainnet-ethwbtc500-22094000-22309999": "at its thinnest the real pool was so empty that the vault would be more than 10% of it even at a 16th of the seed",
+    "mainnet-ethwbtc500-22310000-22525999": "at its thinnest the real pool was so empty that the vault would be more than 10% of it even at a 16th of the seed",
+    "mainnet-wbtcusdc500-21878000-22093999": "the real pool held no liquidity at all after at least one swap",
+    "mainnet-wbtcusdc500-22310000-22525999": "at its thinnest the real pool was so empty that the vault would be more than 10% of it even at a 16th of the seed",
+    "mainnet-wbtcusdc500-22526000-22741999": "at its thinnest the real pool was so empty that the vault would be more than 10% of it even at a 16th of the seed"
+  },
+  "markets": {
+    "ethwbtc": [
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": -0.03641697907616215,
+          "2": 0.03617425800807572,
+          "3": -0.17149150065308338,
+          "4": 0.025639668823201456,
+          "5": 0.06856985702435225
+        },
+        "dataset": "mainnet-ethwbtc500-22526000-22741999",
+        "demoted": {
+          "three": [
+            "3"
+          ],
+          "three-entry5": [
+            "3"
+          ],
+          "three-stake3": [
+            "3"
+          ]
+        },
+        "from_ts": 1747781315,
+        "passive_lp": 0.019137641625008292,
+        "price_change": 0.02234488434385784,
+        "seed_token1_raw": 2500000000000000,
+        "swaps": 7574,
+        "to_ts": 1750367735,
+        "vault": {
+          "three": 0.001674352333905782,
+          "three-entry5": 0.011885618732449865,
+          "three-stake3": 0.010718226918363438
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": -0.0032504382882788674,
+          "2": 0.03307513151333108,
+          "3": -0.23108233386385857,
+          "4": 0.07890100730626837,
+          "5": 0.020347174858872608
+        },
+        "dataset": "mainnet-ethwbtc500-22742000-22957999",
+        "demoted": {
+          "three": [
+            "1",
+            "2",
+            "3"
+          ],
+          "three-entry5": [
+            "1",
+            "3"
+          ],
+          "three-stake3": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "from_ts": 1750392539,
+        "passive_lp": 0.12724957059269693,
+        "price_change": 0.2732693968671096,
+        "seed_token1_raw": 1250000000000000,
+        "swaps": 5446,
+        "to_ts": 1752981959,
+        "vault": {
+          "three": 0.10682088624470065,
+          "three-entry5": 0.1301481038454375,
+          "three-stake3": 0.1376669784434461
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": -0.05665819311169851,
+          "2": 0.05647240601292758,
+          "3": -0.2332808280813734,
+          "4": 0.07268141488517688,
+          "5": 0.03394082569535284
+        },
+        "dataset": "mainnet-ethwbtc500-22958000-23173999",
+        "demoted": {
+          "three": [
+            "1",
+            "3"
+          ],
+          "three-entry5": [
+            "1",
+            "3"
+          ],
+          "three-stake3": [
+            "1",
+            "3"
+          ]
+        },
+        "from_ts": 1753001255,
+        "passive_lp": 0.0913846716764085,
+        "price_change": 0.18115370338033765,
+        "seed_token1_raw": 1250000000000000,
+        "swaps": 8708,
+        "to_ts": 1755592139,
+        "vault": {
+          "three": 0.06462293440476907,
+          "three-entry5": 0.09338360026605441,
+          "three-stake3": 0.08412023792300638
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": 0.020721933097356926,
+          "2": 0.03100931272349028,
+          "3": -0.0924649696513703,
+          "4": 0.035149576700928664,
+          "5": 0.029749763985262856
+        },
+        "dataset": "mainnet-ethwbtc500-23174000-23389999",
+        "demoted": {
+          "three": [
+            "3"
+          ],
+          "three-entry5": [
+            "3"
+          ],
+          "three-stake3": [
+            "3"
+          ]
+        },
+        "from_ts": 1755607571,
+        "passive_lp": 0.02614239618868958,
+        "price_change": 0.05242544206312649,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 26759,
+        "to_ts": 1758187871,
+        "vault": {
+          "three": 0.01888264662731043,
+          "three-entry5": 0.027505291741604765,
+          "three-stake3": 0.028083722470997996
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": -0.05004662690696482,
+          "2": -0.05154131459317601,
+          "3": -0.07974616752033414,
+          "4": -0.03388618750283301,
+          "5": -0.038405893249826684
+        },
+        "dataset": "mainnet-ethwbtc500-23390000-23605999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1758213959,
+        "passive_lp": -0.03666504005005174,
+        "price_change": -0.0781713606814779,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 20279,
+        "to_ts": 1760795267,
+        "vault": {
+          "three": -0.0483782460326746,
+          "three-entry5": -0.04197318297860664,
+          "three-stake3": -0.04837824603268326
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": -0.04264579763316223,
+          "2": -0.06562993094351943,
+          "3": -0.08084118306155352,
+          "4": -0.046761283013450616,
+          "5": -0.042322159379614255
+        },
+        "dataset": "mainnet-ethwbtc500-23606000-23821999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1760822819,
+        "passive_lp": -0.04914089756363269,
+        "price_change": -0.09651423578480578,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 24320,
+        "to_ts": 1763413667,
+        "vault": {
+          "three": -0.05513331250344944,
+          "three-entry5": -0.05058338633695114,
+          "three-stake3": -0.05513331250346354
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": 0.004743310967452841,
+          "2": 0.03355565936474436,
+          "3": 0.07576497746623878,
+          "4": 0.005441465755810171,
+          "5": 0.011776834765276911
+        },
+        "dataset": "mainnet-ethwbtc500-23822000-24037999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1763434847,
+        "passive_lp": -0.007588528251273195,
+        "price_change": -0.0118288871038158,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 39599,
+        "to_ts": 1766039195,
+        "vault": {
+          "three": 0.010726902638351854,
+          "three-entry5": 0.0010436922600318699,
+          "three-stake3": 0.010726902638326541
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": 0.032503037464182816,
+          "2": 0.03109217491825378,
+          "3": 0.04532448503663411,
+          "4": 0.03025804753461414,
+          "5": 0.0402063407481037
+        },
+        "dataset": "mainnet-ethwbtc500-24038000-24253999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1766058395,
+        "passive_lp": 0.029362482596197594,
+        "price_change": 0.05854693873798844,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 26819,
+        "to_ts": 1768643951,
+        "vault": {
+          "three": 0.03176942162548668,
+          "three-entry5": 0.030235602341952772,
+          "three-stake3": 0.03176942162547225
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": -0.12018143888331145,
+          "2": -0.1503600514651794,
+          "3": -0.11945828135063763,
+          "4": -0.1108362892894208,
+          "5": -0.12868090900095086
+        },
+        "dataset": "mainnet-ethwbtc500-24254000-24469999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1768662443,
+        "passive_lp": -0.08887007439560829,
+        "price_change": -0.17245395984652523,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 45085,
+        "to_ts": 1771244771,
+        "vault": {
+          "three": -0.10687114655670127,
+          "three-entry5": -0.09514831063318552,
+          "three-stake3": -0.10687114655672891
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": 0.03807069908058813,
+          "2": 0.0376619127435871,
+          "3": -0.012209265478126174,
+          "4": 0.03030041578269138,
+          "5": 0.03292104129508866
+        },
+        "dataset": "mainnet-ethwbtc500-24470000-24685999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1771266935,
+        "passive_lp": 0.026859533457346853,
+        "price_change": 0.050953150901844824,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 31848,
+        "to_ts": 1773851135,
+        "vault": {
+          "three": 0.023162925220765018,
+          "three-entry5": 0.025077907008351774,
+          "three-stake3": 0.02316292522074681
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": 0.02357718361739969,
+          "2": 0.023556258548557585,
+          "3": -0.03720768639420702,
+          "4": 0.01225733230186754,
+          "5": 0.020506047944801375
+        },
+        "dataset": "mainnet-ethwbtc500-24686000-24901999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1773871295,
+        "passive_lp": 0.009243046472629007,
+        "price_change": 0.016636038116887075,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 24501,
+        "to_ts": 1776451607,
+        "vault": {
+          "three": 0.006048625163947552,
+          "three-entry5": 0.007764620984435533,
+          "three-stake3": 0.006048625163931343
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": -0.08464912274447611,
+          "2": -0.08778635187788641,
+          "3": -0.049151301001969405,
+          "4": -0.0639512698739888,
+          "5": -0.07574713912774333
+        },
+        "dataset": "mainnet-ethwbtc500-24902000-25117999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1776473375,
+        "passive_lp": -0.054704441577957376,
+        "price_change": -0.10737999981584878,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 15859,
+        "to_ts": 1779051407,
+        "vault": {
+          "three": -0.06326096152676874,
+          "three-entry5": -0.05789414723955488,
+          "three-stake3": -0.06326096152678207
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": 0.008269720863486762,
+          "2": 0.009139555336769023,
+          "3": -0.08188907199707873,
+          "4": 0.0010940867236017837,
+          "5": 0.014489738360615956
+        },
+        "dataset": "mainnet-ethwbtc500-25118000-25333999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1779073007,
+        "passive_lp": -0.004168396461463973,
+        "price_change": -0.01054349360089546,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 24202,
+        "to_ts": 1781656643,
+        "vault": {
+          "three": -0.011567647055731656,
+          "three-entry5": -0.007090364700352958,
+          "three-stake3": -0.01156764705573965
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": 0.031507306276604696,
+          "2": 0.032180422778695705,
+          "3": 0.023091313375918077,
+          "4": 0.03444336361136813,
+          "5": 0.013147220370062218
+        },
+        "dataset": "mainnet-ethwbtc500-25334000-25549999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1781674595,
+        "passive_lp": 0.034675945272341996,
+        "price_change": 0.06918497778175303,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 25176,
+        "to_ts": 1784262263,
+        "vault": {
+          "three": 0.03166314435301065,
+          "three-entry5": 0.033536121702727684,
+          "three-stake3": 0.031663144352995776
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
+        "curators_alone": {
+          "1": 0.018561453003877126,
+          "2": 0.018561453003877126,
+          "3": -0.002295126875021758,
+          "4": 0.014166104094480492,
+          "5": 0.020998343837075995
+        },
+        "dataset": "mainnet-ethwbtc500-25550000-25765999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1784277167,
+        "passive_lp": 0.01267513883905687,
+        "price_change": 0.02531383896676287,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 16080,
+        "to_ts": 1786852799,
+        "vault": {
+          "three": 0.011943817193559303,
+          "three-entry5": 0.012521210292739005,
+          "three-stake3": 0.011943817193550199
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.028461745928183513,
+          "2": 0.02585464946984084,
+          "3": -0.06903723354798408,
+          "4": 0.037581566112014464,
+          "5": 0.017983606662064444
+        },
+        "dataset": "mainnet-ethwbtc500-25766000-25981999",
+        "demoted": {
+          "three": [
+            "3"
+          ],
+          "three-entry5": [
+            "3"
+          ],
+          "three-stake3": [
+            "3"
+          ]
+        },
+        "from_ts": 1786878971,
+        "passive_lp": 0.039040139207327254,
+        "price_change": 0.07874271505016162,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 20075,
+        "to_ts": 1789461023,
+        "vault": {
+          "three": 0.026889929049646488,
+          "three-entry5": 0.03799914129376858,
+          "three-stake3": 0.03616338246865358
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": -0.06597180624785592,
+          "2": -0.06726116367535384,
+          "3": -0.08986821893071517,
+          "4": -0.050949151644853696,
+          "5": -0.059909618274180065
+        },
+        "dataset": "mainnet-ethwbtc500-25982000-26197999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1789479851,
+        "passive_lp": -0.046075791568149935,
+        "price_change": -0.09125905581634519,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 15133,
+        "to_ts": 1792063223,
+        "vault": {
+          "three": -0.05840158420852348,
+          "three-entry5": -0.050467546696632115,
+          "three-stake3": -0.05840158420853414
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": -0.021933632735125164,
+          "2": -0.012902647894290964,
+          "3": -0.07008930011165249,
+          "4": -0.018201145611428604,
+          "5": -0.006770475142501953
+        },
+        "dataset": "mainnet-ethwbtc500-26198000-26413999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1792082891,
+        "passive_lp": -0.020731686897728103,
+        "price_change": -0.04371353874277961,
+        "seed_token1_raw": 20000000000000000,
+        "swaps": 25778,
+        "to_ts": 1794661667,
+        "vault": {
+          "three": -0.02770692532485397,
+          "three-entry5": -0.023633838493570702,
+          "three-stake3": -0.027706925324870846
+        }
+      }
+    ],
+    "wbtcusdc": [
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": -0.04481069844883934,
+          "2": 0.04871584577331678,
+          "3": -0.21056905227764,
+          "4": 0.024948114945624766,
+          "5": 0.09185930701857514
+        },
+        "dataset": "mainnet-wbtcusdc500-22094000-22309999",
+        "demoted": {
+          "three": [
+            "3"
+          ],
+          "three-entry5": [
+            "3"
+          ],
+          "three-stake3": [
+            "3"
+          ]
+        },
+        "from_ts": 1742559743,
+        "passive_lp": 0.012534059452899735,
+        "price_change": 0.008535798972806097,
+        "seed_token1_raw": 500000000,
+        "swaps": 9341,
+        "to_ts": 1745138063,
+        "vault": {
+          "three": -0.0014498627125915098,
+          "three-entry5": 0.009792923558650468,
+          "three-stake3": 0.007561652235964722
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.03778274374010038,
+          "2": 0.0347312018422552,
+          "3": 0.01836747131199834,
+          "4": 0.056574992835958016,
+          "5": 0.046972477684448455
+        },
+        "dataset": "mainnet-wbtcusdc500-22742000-22957999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1750393355,
+        "passive_lp": 0.06338027118172401,
+        "price_change": 0.12771559636182306,
+        "seed_token1_raw": 1000000000,
+        "swaps": 21425,
+        "to_ts": 1752975383,
+        "vault": {
+          "three": 0.04817801103720187,
+          "three-entry5": 0.05783009394822214,
+          "three-stake3": 0.048177705443419594
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.014678999276765303,
+          "2": 0.014483109247513282,
+          "3": 0.022017144126079913,
+          "4": -0.005356337502113617,
+          "5": 0.006116018207285467
+        },
+        "dataset": "mainnet-wbtcusdc500-22958000-23173999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1753000223,
+        "passive_lp": -0.01245645660899157,
+        "price_change": -0.024103535919954067,
+        "seed_token1_raw": 2000000000,
+        "swaps": 36370,
+        "to_ts": 1755582863,
+        "vault": {
+          "three": -0.0003507007034183607,
+          "three-entry5": -0.007380475745458637,
+          "three-stake3": -0.0003509337804895596
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.03267108612276104,
+          "2": 0.036925271597608056,
+          "3": 0.05944193619045346,
+          "4": 0.016643260802862603,
+          "5": 0.02860952206524625
+        },
+        "dataset": "mainnet-wbtcusdc500-23174000-23389999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1755607643,
+        "passive_lp": 0.00883838843041733,
+        "price_change": 0.015213814562289096,
+        "seed_token1_raw": 2000000000,
+        "swaps": 25727,
+        "to_ts": 1758189059,
+        "vault": {
+          "three": 0.02198624038942598,
+          "three-entry5": 0.013477223979000419,
+          "three-stake3": 0.02198606384563173
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": -0.05904264263592651,
+          "2": -0.04293864467960817,
+          "3": -0.041161215277193186,
+          "4": -0.04350759373794433,
+          "5": -0.10599525168636736
+        },
+        "dataset": "mainnet-wbtcusdc500-23390000-23605999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1758213767,
+        "passive_lp": -0.046862174636403006,
+        "price_change": -0.09289323660428195,
+        "seed_token1_raw": 2000000000,
+        "swaps": 29183,
+        "to_ts": 1760805623,
+        "vault": {
+          "three": -0.04777105132616988,
+          "three-entry5": -0.046554359955082836,
+          "three-stake3": -0.047771210584699686
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": -0.07768626772527032,
+          "2": -0.0768420770903896,
+          "3": -0.10233916371854002,
+          "4": -0.07370359912133018,
+          "5": -0.09494106537584301
+        },
+        "dataset": "mainnet-wbtcusdc500-23606000-23821999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1760822723,
+        "passive_lp": -0.07232177410752895,
+        "price_change": -0.14254991411148443,
+        "seed_token1_raw": 2000000000,
+        "swaps": 35054,
+        "to_ts": 1763409191,
+        "vault": {
+          "three": -0.07926119550537414,
+          "three-entry5": -0.07430363524011341,
+          "three-stake3": -0.07926144428956783
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.03217553042619192,
+          "2": 0.022804853109248402,
+          "3": -0.08514886962728663,
+          "4": -0.004581699437357312,
+          "5": 0.020665258966099387
+        },
+        "dataset": "mainnet-wbtcusdc500-23822000-24037999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1763434967,
+        "passive_lp": -0.01761327820040352,
+        "price_change": -0.048673074401031746,
+        "seed_token1_raw": 2000000000,
+        "swaps": 40712,
+        "to_ts": 1766034191,
+        "vault": {
+          "three": -0.018222250847035548,
+          "three-entry5": -0.020476077106254098,
+          "three-stake3": -0.018222537508459702
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.05115184318457611,
+          "2": 0.04618796269026215,
+          "3": 0.0654298791724226,
+          "4": 0.04786984299400898,
+          "5": 0.05206674675746514
+        },
+        "dataset": "mainnet-wbtcusdc500-24038000-24253999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1766057447,
+        "passive_lp": 0.046152847723830784,
+        "price_change": 0.09285721008188808,
+        "seed_token1_raw": 2000000000,
+        "swaps": 25426,
+        "to_ts": 1768646051,
+        "vault": {
+          "three": 0.0489669314399761,
+          "three-entry5": 0.04746353696720873,
+          "three-stake3": 0.04896679925834446
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": -0.2683265749870509,
+          "2": -0.2638911165707266,
+          "3": -0.3817732540203116,
+          "4": -0.2162095287474577,
+          "5": -0.2568581807967747
+        },
+        "dataset": "mainnet-wbtcusdc500-24254000-24469999",
+        "demoted": {
+          "three": [
+            "1",
+            "2",
+            "3"
+          ],
+          "three-entry5": [
+            "1",
+            "2",
+            "3"
+          ],
+          "three-stake3": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "from_ts": 1768662179,
+        "passive_lp": -0.15065216886637547,
+        "price_change": -0.28357615588836227,
+        "seed_token1_raw": 2000000000,
+        "swaps": 45426,
+        "to_ts": 1771251467,
+        "vault": {
+          "three": -0.17740887970023989,
+          "three-entry5": -0.1519992770547105,
+          "three-stake3": -0.15448325601364765
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.05754902913014148,
+          "2": 0.07897580535693027,
+          "3": -0.0928655450793946,
+          "4": 0.040974125347819745,
+          "5": 0.06678011122193794
+        },
+        "dataset": "mainnet-wbtcusdc500-24470000-24685999",
+        "demoted": {
+          "three": [
+            "3"
+          ],
+          "three-entry5": [
+            "3"
+          ],
+          "three-stake3": [
+            "3"
+          ]
+        },
+        "from_ts": 1771266839,
+        "passive_lp": 0.02570716568242238,
+        "price_change": 0.046862619856497645,
+        "seed_token1_raw": 2000000000,
+        "swaps": 46854,
+        "to_ts": 1773847631,
+        "vault": {
+          "three": 0.02590903503491293,
+          "three-entry5": 0.02884103556933848,
+          "three-stake3": 0.03516202386927181
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.04732582649585626,
+          "2": 0.05702331462595933,
+          "3": 0.008226572648363684,
+          "4": 0.05282365937727018,
+          "5": 0.02657182495044008
+        },
+        "dataset": "mainnet-wbtcusdc500-24686000-24901999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1773871115,
+        "passive_lp": 0.04823665437320614,
+        "price_change": 0.0952640221280232,
+        "seed_token1_raw": 2000000000,
+        "swaps": 37259,
+        "to_ts": 1776443795,
+        "vault": {
+          "three": 0.042336823719548056,
+          "three-entry5": 0.04625979857485807,
+          "three-stake3": 0.04233661358405749
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.038206923930764525,
+          "2": 0.040050082788558594,
+          "3": 0.019323134374677586,
+          "4": 0.015689631315506825,
+          "5": 0.042760182238281264
+        },
+        "dataset": "mainnet-wbtcusdc500-24902000-25117999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1776473099,
+        "passive_lp": 0.008385393266080851,
+        "price_change": 0.014300578807939779,
+        "seed_token1_raw": 2000000000,
+        "swaps": 33583,
+        "to_ts": 1779049115,
+        "vault": {
+          "three": 0.017138872899670865,
+          "three-entry5": 0.011426333441769243,
+          "three-stake3": 0.017138685296966605
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": -0.11943751178345752,
+          "2": -0.10121026196610783,
+          "3": -0.13436829649707072,
+          "4": -0.08315927450368998,
+          "5": -0.12589132700996009
+        },
+        "dataset": "mainnet-wbtcusdc500-25118000-25333999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1779072659,
+        "passive_lp": -0.07244190187414208,
+        "price_change": -0.14426301495779503,
+        "seed_token1_raw": 2000000000,
+        "swaps": 35863,
+        "to_ts": 1781647175,
+        "vault": {
+          "three": -0.09301986175486021,
+          "three-entry5": -0.08004775363370609,
+          "three-stake3": -0.09302008457843824
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.001036898579254375,
+          "2": 0.013915086667052101,
+          "3": -0.045860201668096234,
+          "4": -0.0011774217083385663,
+          "5": 0.004527891807188045
+        },
+        "dataset": "mainnet-wbtcusdc500-25334000-25549999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1781674871,
+        "passive_lp": -0.013257310446191547,
+        "price_change": -0.02809632098442838,
+        "seed_token1_raw": 2000000000,
+        "swaps": 28149,
+        "to_ts": 1784252495,
+        "vault": {
+          "three": -0.012133803938938925,
+          "three-entry5": -0.012444903239469007,
+          "three-stake3": -0.012134010912233206
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.02559199858137684,
+          "2": 0.02355919404776019,
+          "3": 0.027284961759506787,
+          "4": 0.008597895154158985,
+          "5": 0.03257855935917253
+        },
+        "dataset": "mainnet-wbtcusdc500-25550000-25765999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1784277611,
+        "passive_lp": 0.004896936842785656,
+        "price_change": 0.0054143348356561205,
+        "seed_token1_raw": 2000000000,
+        "swaps": 18750,
+        "to_ts": 1786852043,
+        "vault": {
+          "three": 0.011113400641548532,
+          "three-entry5": 0.006128217380848566,
+          "three-stake3": 0.011113306390265532
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.03273911959864462,
+          "2": 0.018540478905570312,
+          "3": -0.025241202430476006,
+          "4": 0.07185592383773987,
+          "5": 0.029580626276097144
+        },
+        "dataset": "mainnet-wbtcusdc500-25766000-25981999",
+        "demoted": {
+          "three": [
+            "2",
+            "3"
+          ],
+          "three-entry5": [
+            "2",
+            "3"
+          ],
+          "three-stake3": [
+            "2",
+            "3"
+          ]
+        },
+        "from_ts": 1786880207,
+        "passive_lp": 0.1097633802086803,
+        "price_change": 0.22861768697743612,
+        "seed_token1_raw": 2000000000,
+        "swaps": 23969,
+        "to_ts": 1789450883,
+        "vault": {
+          "three": 0.07658729952428289,
+          "three-entry5": 0.10564437134843851,
+          "three-stake3": 0.09630781093657048
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": 0.02024840175240894,
+          "2": 0.02307310835579024,
+          "3": -0.05484057398238473,
+          "4": 0.029890218055635298,
+          "5": 0.013246254609042385
+        },
+        "dataset": "mainnet-wbtcusdc500-25982000-26197999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1789479323,
+        "passive_lp": 0.02659790682406447,
+        "price_change": 0.05000776582159605,
+        "seed_token1_raw": 2000000000,
+        "swaps": 23599,
+        "to_ts": 1792062695,
+        "vault": {
+          "three": 0.013017503811895814,
+          "three-entry5": 0.02115236822697275,
+          "three-stake3": 0.013017354564928363
+        }
+      },
+      {
+        "checks_ok": true,
+        "cross_check": null,
+        "curators_alone": {
+          "1": -0.12812490842887725,
+          "2": -0.13710408532911966,
+          "3": -0.09682763460619748,
+          "4": -0.11352974818605222,
+          "5": -0.12704470026808146
+        },
+        "dataset": "mainnet-wbtcusdc500-26198000-26413999",
+        "demoted": {
+          "three": [],
+          "three-entry5": [],
+          "three-stake3": []
+        },
+        "from_ts": 1792082843,
+        "passive_lp": -0.09310673361994214,
+        "price_change": -0.17912967584412787,
+        "seed_token1_raw": 2000000000,
+        "swaps": 22124,
+        "to_ts": 1794654419,
+        "vault": {
+          "three": -0.1061147961966169,
+          "three-entry5": -0.09719011056614535,
+          "three-stake3": -0.10611488451165418
+        }
+      }
+    ]
+  },
+  "registered": "docs/replay-log.md, 2026-12-03",
+  "summary": {
+    "ETH/USDC": {
+      "protection": {
+        "one_of_three": {
+          "ahead": 15,
+          "mean": -0.09614482550054247,
+          "median": -0.06372303233958779,
+          "n": 60,
+          "over_10": 24,
+          "over_5": 33,
+          "worst": -0.471003364438536
+        },
+        "vault": {
+          "ahead": 2,
+          "mean": -0.019153934120278472,
+          "median": -0.010951699846894937,
+          "n": 20,
+          "over_10": 0,
+          "over_5": 2,
+          "worst": -0.0849346345193524
+        },
+        "vault_entry5": {
+          "ahead": 7,
+          "mean": -0.002000069521905715,
+          "median": -0.0009238082631993164,
+          "n": 20,
+          "over_10": 0,
+          "over_5": 0,
+          "worst": -0.018162474612686663
+        },
+        "vault_stake3": {
+          "ahead": 6,
+          "mean": -0.005644641111647828,
+          "median": -0.002310560784015879,
+          "n": 20,
+          "over_10": 0,
+          "over_5": 1,
+          "worst": -0.05205521382792061
+        },
+        "without_reckless": {
+          "ahead": 14,
+          "mean": -0.04319773265986239,
+          "median": -0.026466605778376166,
+          "n": 40,
+          "over_10": 9,
+          "over_5": 15,
+          "worst": -0.20198150299887224
+        }
+      },
+      "runs": {
+        "three": {
+          "demotions": 30,
+          "max": 0.007375732421271118,
+          "mean": -0.019153934120278472,
+          "median": -0.010951699846894937,
+          "min": -0.0849346345193524,
+          "n": 20,
+          "wins": 2
+        },
+        "three-entry5": {
+          "demotions": 30,
+          "max": 0.0036363915550944037,
+          "mean": -0.002000069521905715,
+          "median": -0.0009238082631993164,
+          "min": -0.018162474612686663,
+          "n": 20,
+          "wins": 7
+        },
+        "three-stake3": {
+          "demotions": 30,
+          "max": 0.01453910477568729,
+          "mean": -0.005644641111647828,
+          "median": -0.002310560784015879,
+          "min": -0.05205521382792061,
+          "n": 20,
+          "wins": 6
+        }
+      },
+      "swaps": 1415763,
+      "windows": 20
+    },
+    "ETH/WBTC": {
+      "protection": {
+        "one_of_three": {
+          "ahead": 19,
+          "mean": -0.0359610135459416,
+          "median": -0.014128930700018673,
+          "n": 54,
+          "over_10": 7,
+          "over_5": 11,
+          "worst": -0.3583319044565555
+        },
+        "vault": {
+          "ahead": 2,
+          "mean": -0.008052219306393736,
+          "median": -0.007329500077823417,
+          "n": 18,
+          "over_10": 0,
+          "over_5": 0,
+          "worst": -0.026761737271639427
+        },
+        "vault_entry5": {
+          "ahead": 5,
+          "mean": -0.0013064208761743193,
+          "median": -0.0014604571307559617,
+          "n": 18,
+          "over_10": 0,
+          "over_5": 0,
+          "worst": -0.007252022892558427
+        },
+        "vault_stake3": {
+          "ahead": 4,
+          "mean": -0.0037265637750638642,
+          "median": -0.004844511588215444,
+          "n": 18,
+          "over_10": 0,
+          "over_5": 0,
+          "worst": -0.018001072161120624
+        },
+        "without_reckless": {
+          "ahead": 16,
+          "mean": -0.015503814713300937,
+          "median": -0.002832080744691795,
+          "n": 36,
+          "over_10": 2,
+          "over_5": 5,
+          "worst": -0.14804286478810702
+        }
+      },
+      "runs": {
+        "three": {
+          "demotions": 8,
+          "max": 0.018315430889625048,
+          "mean": -0.008052219306393736,
+          "median": -0.007329500077823417,
+          "min": -0.026761737271639427,
+          "n": 18,
+          "wins": 2
+        },
+        "three-entry5": {
+          "demotions": 7,
+          "max": 0.008632220511305064,
+          "mean": -0.0013064208761743193,
+          "median": -0.0014604571307559617,
+          "min": -0.007252022892558427,
+          "n": 18,
+          "wins": 5
+        },
+        "three-stake3": {
+          "demotions": 8,
+          "max": 0.018315430889599735,
+          "mean": -0.0037265637750638642,
+          "median": -0.004844511588215444,
+          "min": -0.018001072161120624,
+          "n": 18,
+          "wins": 4
+        }
+      },
+      "swaps": 403241,
+      "windows": 18
+    },
+    "WBTC/USDC": {
+      "protection": {
+        "one_of_three": {
+          "ahead": 25,
+          "mean": -0.021250344449966593,
+          "median": -0.0036228497272647858,
+          "n": 54,
+          "over_10": 6,
+          "over_5": 12,
+          "worst": -0.23112108515393612
+        },
+        "vault": {
+          "ahead": 7,
+          "mean": -0.0059044161007175385,
+          "median": -0.0034043536717124796,
+          "n": 18,
+          "over_10": 0,
+          "over_5": 0,
+          "worst": -0.03317608068439741
+        },
+        "vault_entry5": {
+          "ahead": 8,
+          "mean": -0.001008994176209218,
+          "median": -0.0016619819933415513,
+          "n": 18,
+          "over_10": 0,
+          "over_5": 0,
+          "worst": -0.007605851759564006
+        },
+        "vault_stake3": {
+          "ahead": 7,
+          "mean": -0.0025206417988834807,
+          "median": -0.0023700615477844286,
+          "n": 18,
+          "over_10": 0,
+          "over_5": 0,
+          "worst": -0.020578182704296163
+        },
+        "without_reckless": {
+          "ahead": 19,
+          "mean": -0.006134263474193716,
+          "median": 0.0019793224616131005,
+          "n": 36,
+          "over_10": 2,
+          "over_5": 5,
+          "worst": -0.11767440612067545
+        }
+      },
+      "runs": {
+        "three": {
+          "demotions": 7,
+          "max": 0.013147851959008652,
+          "mean": -0.0059044161007175385,
+          "median": -0.0034043536717124796,
+          "min": -0.03317608068439741,
+          "n": 18,
+          "wins": 7
+        },
+        "three-entry5": {
+          "demotions": 7,
+          "max": 0.005075980863532933,
+          "mean": -0.001008994176209218,
+          "median": -0.0016619819933415513,
+          "min": -0.007605851759564006,
+          "n": 18,
+          "wins": 8
+        },
+        "three-stake3": {
+          "demotions": 7,
+          "max": 0.013147675415214402,
+          "mean": -0.0025206417988834807,
+          "median": -0.0023700615477844286,
+          "min": -0.020578182704296163,
+          "n": 18,
+          "wins": 7
+        }
+      },
+      "swaps": 538814,
+      "windows": 18
+    }
+  }
+}

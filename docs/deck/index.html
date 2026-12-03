@@ -330,7 +330,7 @@ b { font-weight: 700; }
     <li><b>Passive</b> matches an independent model every epoch, within 1e-6.</li>
     <li><b>Conservation:</b> settlement changes each token’s total by at most a few raw units.</li>
     <li><b>Fee growth</b> after the whole tape matches the closed form.</li>
-    <li><b>167 tests</b>, invariants I1 to I12, a deep run of 512 × 300. Planting bugs found 7 gaps in the tests; now all 45 are caught.</li>
+    <li><b>174 tests</b>, invariants I1 to I12, a deep run of 512 × 300. Planting bugs found 7 gaps in the tests; now all 45 are caught.</li>
   </ul>
   <div class="code abs" style="left:1040px;top:300px;width:784px">
 <pre>git clone --recurse-submodules \
@@ -359,7 +359,21 @@ make report RUN=full</pre>
   <div class="tape" data-at="1792068371" data-label="Oct 15: the 20 windows end where the tape begins"></div>
 </section>
 
-<!-- 14. What is real. -->
+<!-- 14. What it protects you from. Figures come from window.PROTECT. -->
+<section class="slide">
+  <h2 class="abs" style="left:96px;top:96px;width:1640px">Picked blind, 1 month in 5 goes badly. In the vault, none of 56.</h2>
+  <p class="lead abs" style="left:96px;top:300px;width:530px">Each dot is one month in one of three markets: how far it ended from a plain position that nobody manages.</p>
+  <ul class="checks abs" style="left:96px;top:500px;width:530px">
+    <li>Pick one of our three managers blind: <b><span data-study="counts.one_of_three.over_10" data-from="protect"></span> of <span data-study="counts.one_of_three.n" data-from="protect"></span></b> months end more than 10 points behind. Without the reckless one, <span data-study="counts.without_reckless.over_10" data-from="protect"></span> of <span data-study="counts.without_reckless.n" data-from="protect"></span>.</li>
+    <li>The Podium vault: <b><span data-study="counts.vault.over_10" data-from="protect"></span> of <span data-study="counts.vault.n" data-from="protect"></span></b>.</li>
+    <li>Not higher returns: the vault beat doing nothing in <span data-study="counts.vault.ahead" data-from="protect"></span> of <span data-study="counts.vault.n" data-from="protect"></span>.</li>
+  </ul>
+  <div class="protect abs" style="left:700px;top:276px;width:1124px"></div>
+  <p class="cap abs" style="left:720px;top:852px;width:1084px">Points against a standalone full-range LP in the same pool (the dark line). Pale dots: the deliberately reckless manager. The 5% setting was chosen on the 20 ETH/USDC months, then tested on 36 months of ETH/WBTC and WBTC/USDC.</p>
+  <div class="tape" data-at="1792068371" data-label="Oct 15: the same months, one manager at a time"></div>
+</section>
+
+<!-- 15. What is real. -->
 <section class="slide">
   <h2 class="abs" style="left:96px;top:96px;width:1300px">What is real, and what is not.</h2>
   <div class="cols abs" style="left:96px;top:300px;width:1728px">
@@ -380,11 +394,11 @@ make report RUN=full</pre>
       <li>An audit</li>
     </ul></div>
   </div>
-  <p class="abs" style="left:96px;top:720px;width:1400px">Returns are those of a marginal LP in this market, not at scale; one pool. There is no admin, no pause and no upgrade, so exits can never be blocked and a bug cannot be patched in place. Unaudited hackathon code.</p>
+  <p class="abs" style="left:96px;top:720px;width:1400px">Returns are those of a marginal LP, not at scale; three pools of one fee tier. There is no admin, no pause and no upgrade, so exits can never be blocked and a bug cannot be patched in place. Unaudited hackathon code.</p>
   <div class="tape" data-at="1794672000" data-label="Nov 14: what the month can and cannot say"></div>
 </section>
 
-<!-- 15. Live. -->
+<!-- 16. Live. -->
 <section class="slide">
   <h2 class="abs" style="left:96px;top:96px;width:760px">Live on Unichain Sepolia. Try it.</h2>
   <p class="lead abs" style="left:96px;top:300px;width:720px">Deposit and withdraw, register a curator and run a sleeve inside the mandate, or replay the month. Epochs there are 120 seconds, and a keeper replays the tape so the board keeps moving.</p>

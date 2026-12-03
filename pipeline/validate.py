@@ -50,7 +50,9 @@ def check_rows(swaps: list[tuple], mods: list[tuple], blocks: list[tuple], allow
         and all(a[1] <= b[1] for a, b in zip(blocks, blocks[1:])),
         # A dust swap can round one side to zero; equal signs or two zeros never happen.
         "amount_signs": all(s[5] * s[6] <= 0 and (s[5] or s[6]) for s in swaps),
-        "tick_consistent": all(abs(tick_at_sqrt_price(s[7]) - s[9]) <= 1.0 for s in swaps),
+        # A swap that ends exactly on a tick while the price falls stores the tick below it: a distance of exactly 1, which
+        # floating point can push a hair further.
+        "tick_consistent": all(abs(tick_at_sqrt_price(s[7]) - s[9]) <= 1.0 + 1e-6 for s in swaps),
     }
     fees = sorted({s[10] for s in swaps})
     if allowed_fees:

@@ -14,9 +14,54 @@ always leave in kind.
 - Tools: `python3 scripts/podium.py verify` checks that the live contracts are this repository and recomputes the live
   settlements; `python3 scripts/podium.py explain` tells one settlement in words. Security notes: [`SECURITY.md`](SECURITY.md).
 - Evidence: one month in detail, then [20 more windows](#every-30-day-window-since-february-2025): 1.4 million real
-  swaps through the same frozen hook, planned in writing before the first run and published as they came out.
+  swaps through the same frozen hook, and [two more markets](#two-more-markets). Each was planned in writing before the first
+  run and published as it came out.
+- Want to run a slice yourself? [`docs/curate.md`](docs/curate.md): a template, a test on a real month, a launch script.
 
 UHI11 hookathon, themed track (Active Management & Curation). Solo. Unaudited.
+
+## Judges, start here
+
+Three minutes, in this order:
+
+1. **The live vault.** Open <https://vedanshshuklaa.github.io/Podium/>. It reads Unichain Sepolia directly and needs no wallet.
+   Each block shows how far a manager's record is above the line where the hook fires it. Two of the three scripted managers
+   fell below it, and the contract fired them: no vote, no admin. A keeper replays real ETH prices, so an epoch settles about
+   every two minutes.
+2. **The evidence.** In the [Replay tab](https://vedanshshuklaa.github.io/Podium/#replay) press **Replay from the start** at
+   16×, then click other months at the top. 1.5 million real mainnet swaps went through this hook's own bytecode.
+3. **The code.** Most of the time is the clone. The tests took 45 seconds on a laptop, compiling included.
+
+```bash
+git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/VedanshShuklaa/Podium && cd Podium
+forge test                        # unit, hook, invariant and replay tests
+make verify-live                  # the live contracts are this code, and the last 200 live settlements follow the rules
+python3 scripts/podium.py try     # a manager of your own (examples/MyCurator.sol) on a real month, offline
+```
+
+| Criterion | What we claim | Where to check it |
+|---|---|---|
+| **Original idea** | One vault that hires several managers at once, scores each against a slice nobody manages, moves money by the score and fires at −10%, on-chain and without an admin. The organisers' own list of ideas names a "Multi-Manager Allocator" that none of 759 past entries had built | [How it works](#how-it-works), [spec, §1.2](docs/superpowers/specs/2026-11-14-podium-design.md) |
+| **Unique execution** | The hook owns every position and moves tokens between slices in kind, never by a swap. Real swaps run through the real bytecode, a separate 60-digit model recomputes every weight, and 45 of 45 planted bugs are caught | [`src/PodiumHook.sol`](src/PodiumHook.sol), [independent checks](#independent-checks-spec-105), [`test/mutation/results.md`](test/mutation/results.md) |
+| **Impact** | Protection from picking a bad manager, measured on real prices in three markets, and what it takes to run this with real money | [The table below](#what-it-changes-for-a-depositor), [`docs/mainnet.md`](docs/mainnet.md) |
+| **Functionality** | Live, the source of all 11 contracts verified, deposits, exits and curator slots open to anyone, and a tool that recomputes every live settlement | [`DEPLOYMENTS.md`](DEPLOYMENTS.md), [`docs/curate.md`](docs/curate.md), [`SECURITY.md`](SECURITY.md) |
+| **Pitch** | Video: _to be added by the owner._ A deck, and a guide for readers who are new to all of this | [`docs/podium-deck.pdf`](docs/podium-deck.pdf), [`docs/guide.html`](docs/guide.html) |
+
+### What it changes for a depositor
+
+Podium is not a way to earn more than doing nothing: in most months of real prices it didn't. It is a way to use managers
+without betting on one.
+
+<!-- protection:start -->
+| More than 10 points behind doing nothing (worst month) | ETH/USDC, 20 months | ETH/WBTC, 18 months | WBTC/USDC, 18 months |
+|---|---|---|---|
+| One of our three scripted managers, picked blind | 24 of 60 (−47.1) | 7 of 54 (−35.8) | 6 of 54 (−23.1) |
+| The same, leaving out the deliberately reckless one | 9 of 40 (−20.2) | 2 of 36 (−14.8) | 2 of 36 (−11.8) |
+| **The Podium vault, with the live settings** | 0 of 20 (−8.5) | 0 of 18 (−2.7) | 0 of 18 (−3.3) |
+| The Podium vault, new managers start with 5% of it ‡ | 0 of 20 (−1.8) | 0 of 18 (−0.7) | 0 of 18 (−0.8) |
+
+‡ Chosen after seeing the ETH/USDC months, then tested on the other two markets, whose rules were written down and pushed first. "Doing nothing" is a plain full-range LP in the same pool.
+<!-- protection:end -->
 
 ---
 
@@ -24,7 +69,9 @@ UHI11 hookathon, themed track (Active Management & Curation). Solo. Unaudited.
 
 Today a depositor who wants managed liquidity picks a manager by reputation and cannot check the record before
 following them. Managers wrap Uniswap from outside, and there is no standard for how a curator is paid or fired.
-Meanwhile most real liquidity is barely managed at all. In the pool this project replays:
+On-chain lending shows where that leads: [97 curators manage $9.10B and the three largest hold 75% of it](https://castlelabs.io/research/institutional-vaults)
+(Castle Labs, from DefiLlama data of 1 December 2026). That is lending and not Uniswap, but it suggests that people choose by
+brand. Meanwhile most real liquidity is barely managed at all. In the pool this project replays:
 
 <!-- realstats:start -->
 - **47,256 swaps** and **136.0M USDC** of volume passed through the mainnet v4 ETH/USDC 0.05% pool in **30.1 days**.
@@ -95,7 +142,7 @@ Run `full`, tape rows 0–47,255 (`a9a8a605a287…`). Generated by `make report`
 | Demotions | 1 |
 | Vault liquidity / real pool liquidity | mean 0.48%, max 1.59% |
 | `settle()` gas (median) | 421,473 ≈ $0.063 at the median base fee, $0.332 at p90 |
-| Scale | 47,255 swaps replayed, 179 settlements, 167 tests |
+| Scale | 47,255 swaps replayed, 179 settlements, 174 tests |
 <!-- results:end -->
 
 **What this run says.** In a month where ETH fell from about $2,355 to $1,851, every scripted curator did worse than
@@ -147,6 +194,8 @@ Each row: `make replay RUN=<run>`, `make reference RUN=<run>`, `make report RUN=
 
 † Not one of the registered questions: added after seeing the results, from the registered runs.
 
+**When does the vault trail? †** Mostly when ETH moves a lot, in either direction. In the 10 windows with the smallest move (up to 15.1%) it was 0.71 points behind the passive LP on average, in the 10 with the largest (from 15.3%) 3.13. The rank correlation between the size of the move and the gap is −0.77. Rising and falling windows were about the same (2.02 behind over 11, 1.78 over 9). That is what narrow ranges do: a big move leaves them behind, and the hook never swaps to catch up.
+
 **One vault, never reset, 2025-02-19 to 2026-12-02** (1,498,001 swaps, ETH -38.77%): vault -20.65% with three curators (-20.52% with learning off) and -23.79% with five (-23.59% with learning off); standalone passive LP -16.42%.
 
 **Follow-up: a stake that covers the damage.** Registered after the study and before these runs. They use the same windows that suggested the change, so this is not out-of-sample evidence. Wins and differences are in points per window.
@@ -187,6 +236,33 @@ Every window, curator by curator: [`docs/study.md`](docs/study.md). The windows,
   deal (they risk about 20 times what they can earn for beating passive by 5% in a window, against 7 times now), so the
   fee would have to rise. The live deployment keeps the frozen settings, because its config is immutable.
 
+### Two more markets
+
+The settings that looked best above were chosen after seeing those months, and every run used one pool. So the same frozen
+design, and those two settings, ran on ETH/WBTC and WBTC/USDC over the same windows. The markets, runs, questions and
+predictions were written down and pushed before the first replay ([`docs/replay-log.md`](docs/replay-log.md), 2026-12-03).
+
+<!-- markets:start -->
+| The vault against a passive LP: months won, mean, median, worst | ETH/USDC | ETH/WBTC | WBTC/USDC | Both new markets |
+|---|---|---|---|---|
+| Live settings | 2 of 20, −1.9, −1.1, −8.5 | 2 of 18, −0.8, −0.7, −2.7 | 7 of 18, −0.6, −0.3, −3.3 | 9 of 36, −0.7, −0.7, −3.3 |
+| New managers start with 5% | 7 of 20, −0.2, −0.1, −1.8 | 5 of 18, −0.1, −0.1, −0.7 | 8 of 18, −0.1, −0.2, −0.8 | 13 of 36, −0.1, −0.1, −0.8 |
+| 3% stake | 6 of 20, −0.6, −0.2, −5.2 | 4 of 18, −0.4, −0.5, −1.8 | 7 of 18, −0.3, −0.2, −2.1 | 11 of 36, −0.3, −0.4, −2.1 |
+
+Every window, curator by curator: [`docs/markets.md`](docs/markets.md). Generated by `python3 -m pipeline.markets table`; do not edit by hand.
+<!-- markets:end -->
+
+**What it says.**
+
+- **The 5% start holds up outside the months that suggested it.** Over 36 months of the two new markets the vault was 0.12 points
+  behind a passive LP on average and 0.76 at worst. The prediction was within 0.5 and never more than 3.
+- **The protection holds too.** In 36 months the vault was never more than 10 points behind, with either setting (3.32 at worst with
+  the live ones). One of the three scripts, picked blind, was in 13 of 108 cases, and in 4 of 72 without the reckless one.
+- **It is still not a way to earn more than doing nothing.** With the 5% start the vault beat the passive LP in 13 of 36 months, and
+  with the live settings in 9.
+- **Six of the 42 windows are left out,** all in 2025, because the real pool was nearly empty at some swap and a vault cannot be
+  small next to that. [`docs/markets.md`](docs/markets.md) names each one. The rule was registered before the first run.
+
 ### What is real and what is modelled
 
 | Element | Real or modelled | Detail |
@@ -205,9 +281,9 @@ Every window, curator by curator: [`docs/study.md`](docs/study.md). The windows,
 
 **Limits.** The result is the per-dollar return of a *marginal* LP in this market; returns at scale are not
 measured. The curators are scripted, not real managers, and their placement rule (inventory matching, because the
-hook never swaps) means a sleeve only follows the price once it leaves its range. One pool: the headline run covers one
-month of it and the study above the 20 months before, but no other pair, fee tier or chain. Since 2026 the real pool
-charges a 125 protocol fee on top of the 500 LP fee; the replay pool charges the LP fee only, which changes LP income
+hook never swaps) means a sleeve only follows the price once it leaves its range. Three pools of one fee tier on one chain:
+the headline run covers one month of one of them. Since 2026 the real pools
+charge a 125 protocol fee on top of the 500 LP fee; the replay pool charges the LP fee only, which changes LP income
 by about one part in 8,000.
 
 ### Independent checks (spec §10.5)
@@ -249,13 +325,15 @@ make reference RUN=full && make report RUN=full
 python3 scripts/check-local.py               # deploy scripts + 500 tape rows on anvil, with assertions
 make verify-live                             # the live contracts and their last 200 settlements, checked (network)
 make explain E=125 RUN_ID=full               # the settlement that fired the reckless curator, in words
+make try                                     # a curator of your own on the real month (docs/curate.md)
 make mutation                                # plants 45 small bugs, one at a time, and checks that a test notices (6 min)
 make study-fetch && make study               # the 20-window study: an hour of downloads, then about an hour of replays
+make markets-fetch && make markets           # the same windows of ETH/WBTC and WBTC/USDC: two hours, then about one
 ```
 
-Everything above except `make verify-live` and the last line is offline and reads only committed files. The study's tapes are not committed
-(about 115 MB): `make study-fetch` must reproduce the checksums pinned in `data/datasets.toml`, and its results are in
-`data/results/study.json`. Optional, network: `make fetch` re-pulls the tape from
+Everything above except `make verify-live` and the last two lines is offline and reads only committed files. The tapes of the
+study and of the two markets are not committed: the fetches must reproduce the checksums pinned in `data/datasets.toml`, and the
+results are in `data/results/study.json` and `data/results/markets.json`. Optional, network: `make fetch` re-pulls the tape from
 public keyless RPC endpoints and must reproduce the three checksums below; `make crosscheck` re-pulls every swap from
 a second operator and compares.
 
@@ -289,7 +367,8 @@ src/libraries/TwapOracle.sol  two-checkpoint rolling TWAP
 src/libraries/SleeveMath.sol  liquidity and valuation maths
 src/libraries/Mandate.sol     the five range rules
 src/demo/                     demo tokens, replay router, init-and-seed helper, the scripted curators (three live, two for the study)
-script/                       DeployDemoTokens, DeployPodium (CREATE2 hook address, helper as initializer), SeedDemo
+examples/MyCurator.sol        a curator to copy and change (docs/curate.md)
+script/                       DeployDemoTokens, DeployPodium (CREATE2 hook address, helper as initializer), SeedDemo, LaunchCurator
 test/                         unit, hook scenarios, invariants I1–I12, replay harness and runs
 pipeline/  sim/               data pipeline (Python stdlib) and the independent reference model
 data/                         pinned tape, derived files, committed results

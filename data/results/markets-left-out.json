@@ -1,0 +1,8 @@
+{
+  "mainnet-ethwbtc500-21878000-22093999": "the real pool held no liquidity at all after at least one swap",
+  "mainnet-ethwbtc500-22094000-22309999": "at its thinnest the real pool was so empty that the vault would be more than 10% of it even at a 16th of the seed",
+  "mainnet-ethwbtc500-22310000-22525999": "at its thinnest the real pool was so empty that the vault would be more than 10% of it even at a 16th of the seed",
+  "mainnet-wbtcusdc500-21878000-22093999": "the real pool held no liquidity at all after at least one swap",
+  "mainnet-wbtcusdc500-22310000-22525999": "at its thinnest the real pool was so empty that the vault would be more than 10% of it even at a 16th of the seed",
+  "mainnet-wbtcusdc500-22526000-22741999": "at its thinnest the real pool was so empty that the vault would be more than 10% of it even at a 16th of the seed"
+}

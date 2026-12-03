@@ -1198,14 +1198,22 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
       <div class="tile" style="background:var(--s1)"><p class="k" style="margin:0 0 8px"><b style="color:var(--ink)">It shows the rules work</b></p>
         <ul class="small" style="margin:0"><li>In the headline month all 21 forbidden moves were refused and 221 allowed moves went through.</li><li>The curator who fell 10% behind was fired and lost half its stake, with no human involved.</li><li>No coins appeared or vanished in 179 settlements, give or take a few of the smallest units.</li><li>A second depositor joined and left twice along the way at a fair price.</li></ul></div>
       <div class="tile" style="background:var(--s1)"><p class="k" style="margin:0 0 8px"><b style="color:var(--ink)">It doesn’t show that</b></p>
-        <ul class="small" style="margin:0"><li>Podium beats passive. In the headline month it didn’t, and in 18 of the 20 other windows it didn’t either.</li><li>Good human managers would do better or worse than our scripts.</li><li>Results hold for a large vault, or for another pool or chain.</li></ul></div>
+        <ul class="small" style="margin:0"><li>Podium beats passive. In the headline month it didn’t, and in 18 of the 20 other windows it didn’t either.</li><li>Good human managers would do better or worse than our scripts.</li><li>Results hold for a large vault, another fee tier or another chain.</li></ul></div>
     </div>
+    <h4>Two more markets</h4>
+    <p>All of that used one pool, and the kinder setting (new managers start with 5% of the vault) was chosen after seeing those months. So we wrote down a new test, put it online, and only then ran the same windows of two other real pools: ETH/WBTC and WBTC/USDC. 36 of the 42 windows could be used. The other six are left out because the real pool was almost empty at some moment.</p>
+    <div class="t wide stack"><table><thead><tr><th scope="col">One month, against doing nothing</th><th scope="col">ETH/USDC</th><th scope="col">ETH/WBTC</th><th scope="col">WBTC/USDC</th></tr></thead><tbody>
+      <tr><th scope="row">One of our three scripts, picked blind: more than 10 points behind</th><td data-l="ETH/USDC">24 of 60</td><td data-l="ETH/WBTC">7 of 54</td><td data-l="WBTC/USDC">6 of 54</td></tr>
+      <tr><th scope="row">The Podium vault: more than 10 points behind</th><td data-l="ETH/USDC"><b>0 of 20</b></td><td data-l="ETH/WBTC"><b>0 of 18</b></td><td data-l="WBTC/USDC"><b>0 of 18</b></td></tr>
+      <tr><th scope="row">The vault with the 5% start, average</th><td data-l="ETH/USDC">0.2 behind</td><td data-l="ETH/WBTC">0.1 behind</td><td data-l="WBTC/USDC">0.1 behind</td></tr>
+    </tbody></table></div>
+    <p>The predictions held. The vault still beat doing nothing in only 13 of those 36 months with the kinder setting, so this is about not being hurt by a bad manager. It isn’t about earning more.</p>
     <div class="keep"><p>In short: the accountability worked and the returns didn’t. Bad managers were fired, and the vault lost far less than the worst of them. But doing nothing did better in 18 of 20 windows, by 1.9 points on average, and the project says so.</p></div>
   </section>
 
   <section class="ch" id="c18" data-toc="Tests and checks">
     <h3><span class="n">18</span><span class="ttl">Tests and independent checks</span></h3>
-    <p>There are <b>167 tests</b>: 126 for the contracts and 41 for the tools. We ran them again on 3 December 2026. 166 passed, and the remaining one is the full-month replay, which runs separately. GitHub repeats the whole set on every push.</p>
+    <p>There are <b>174 tests</b>: 128 for the contracts and 46 for the tools. We ran them again on 3 December 2026. 173 passed, and the remaining one is the full-month replay, which runs separately. GitHub repeats the whole set on every push.</p>
     <p>The strongest ones are <dfn>invariants</dfn>: statements that must be true at all times. The computer plays three depositors, three curators, a trader and a settlement <a class="g" href="#g-keeper">keeper</a> doing random things in random order, and checks the statements after every step. The deepest run made 153,600 random calls for each one with no failure.</p>
     <details class="code" open><summary>The twelve invariants in plain words</summary><div>
       <ol class="small">
@@ -1357,7 +1365,7 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
       <div class="shot"><img data-shot="race" width="1500" height="1126" alt="The Replay page: real prices with each curator's range, capital weights below, and standings.">
         <span class="pin" style="left:44%;top:4.4%">1</span><span class="pin" style="left:32%;top:9.8%">2</span><span class="pin" style="left:24%;top:59.3%">3</span><span class="pin" style="left:74%;top:10.3%">4</span></div>
       <ol class="pins">
-        <li><b>Play</b> the 30-day test at 1×, 4× or 16×, or drag the slider.</li>
+        <li><b>Play</b> a 30-day window at 1×, 4× or 16×, or drag the slider. Since this picture was taken, the top of the page also has every month since February 2025: click one to play it.</li>
         <li><b>The race.</b> The real price in black and each curator’s range as a coloured band. A thin amber band hugging the price is Reckless.</li>
         <li><b>Capital</b> after every settlement. The step in early November is the firing.</li>
         <li><b>Standings</b> at the moment shown.</li>
@@ -1410,6 +1418,9 @@ make keeper-stop      <span class="c"># always before starting the fast one</spa
     <pre class="cmd"><code>anvil --fork-url https://sepolia.unichain.org --port 8545 --block-time 1
 cd frontend &amp;&amp; VITE_RPC_URL=http://127.0.0.1:8545 pnpm dev --port 5174</code></pre>
     <p>Run the two lines in two terminals. Then point your wallet at <code>http://127.0.0.1:8545</code> with chain id 1301. The rest of the steps are in <code>docs/demo.md</code>.</p>
+    <h4>Try a curator of your own</h4>
+    <pre class="cmd"><code>python3 scripts/podium.py try             <span class="c"># your rule on the real month, about half a minute</span></code></pre>
+    <p>It runs <code>examples/MyCurator.sol</code> as a fourth curator beside our three, through the real hook, and prints how each of them did. Change the rule, run it again. <code>docs/curate.md</code> then shows how to put it on the live vault and how to leave with your <a class="g" href="#g-stake">stake</a>.</p>
     <h4>Check the evidence</h4>
     <pre class="cmd"><code>forge test                                <span class="c"># about 25 seconds</span>
 make replay RUN=full                      <span class="c"># the whole month through the hook, about 30 seconds</span>
@@ -1429,7 +1440,7 @@ make explain E=125 RUN_ID=full            <span class="c"># the one in the test 
       <li>Your wallet is on Unichain Sepolia, has a little test ETH, and isn’t the deployer account.</li>
       <li>After a deposit, wait one block (about a second) before withdrawing.</li>
       <li>A new curator starts at zero weight and gets money at the next settlement. Expect small numbers within five minutes.</li>
-      <li><b>You can free a curator slot you used.</b> Press Retire, let three settlements pass (about six minutes with the keeper running), then press Withdraw <a class="g" href="#g-stake">stake</a>. The slot is open again.</li>
+      <li><b>You can free a curator slot you used.</b> Press Retire, let three settlements pass (about six minutes with the keeper running), then press Withdraw stake. The slot is open again.</li>
     </ul>
   </section>
 </section>
@@ -1561,7 +1572,7 @@ make explain E=125 RUN_ID=full            <span class="c"># the one in the test 
       <div><h4>Why not move money faster?</h4><p>We tried six speeds on the headline month. Faster was worse, because the curators led for three weeks and then all lost together. A slow rate also comes with a stronger worst-case promise. The 20-window study shows the other side: at this speed learning adds almost nothing (0.05 points per window). Firing does most of the work.</p></div>
       <div><h4>Who pays the curators?</h4><p>Every POD holder, a tiny bit, because pay is created as new shares. It happens only when a curator’s record reaches a new best above zero.</p></div>
       <div><h4>Can the developer change the rules later?</h4><p>No. There is no admin key, no pause and no upgrade. The other side of that coin is that a bug can’t be patched in place. A new version would be a new contract that people choose to move to.</p></div>
-      <div><h4>Is it safe? Is it audited?</h4><p>It is unaudited hackathon code on a test network. It has 167 tests and deep random testing. We also tested the tests by planting small bugs (chapter 18). It has not had a professional audit. Nobody should put real money into it. <code>SECURITY.md</code> in the repository lists the threats we thought of, what stops each one, and what is still open.</p></div>
+      <div><h4>Is it safe? Is it audited?</h4><p>It is unaudited hackathon code on a test network. It has 174 tests and deep random testing. We also tested the tests by planting small bugs (chapter 18). It has not had a professional audit. Nobody should put real money into it. <code>SECURITY.md</code> in the repository lists the threats we thought of, what stops each one, and what is still open.</p></div>
       <div><h4>Does it protect me if ETH crashes?</h4><p>No. You hold a mix of ETH and dollars in a pool, so you lose when ETH falls, like any LP.</p></div>
       <div><h4>Why may only the hook put money in the pool?</h4><p>So scores can’t be distorted from outside. The cost is that the pool is only as deep as the vault. Whether traders would choose it over bigger pools in real life is something the test doesn’t measure.</p></div>
       <div><h4>Did you tune the settings until it looked good?</h4><p>The result itself suggests not. The settings are the ones in the original design document. They were frozen on 20 November, before the holdout, the headline and the fresh run. After the freeze a review found a real bug (a curator could retire to dodge a loss). It was fixed and every run was made again. All results were identical except for slightly higher gas.</p></div>
@@ -1593,7 +1604,7 @@ make explain E=125 RUN_ID=full            <span class="c"># the one in the test 
       <li>Curator slots are first come, first served. Five slots, no challenge rule.</li>
       <li>Because the hook never swaps, some coins sit <a class="g" href="#g-idle">idle</a>. The project measures it: in the test, Set and forget had 21% of its money idle on average, passive 3%, the other two under 1%.</li>
       <li>Capital moves slowly by design.</li>
-      <li>Returns were measured for a tiny vault, in one pool. The headline run is one month; the study covers the 20 months before it.</li>
+      <li>Returns were measured for a tiny vault, in three pools of one fee tier on one chain. The headline run is one month of one of them.</li>
       <li>In the frozen settings a new curator can cost the vault more than its <a class="g" href="#g-burn">burned</a> <a class="g" href="#g-stake">stake</a> gives back: about 1.4% against 0.5% with three curators. Two other settings close most of that gap, but they give curators a worse deal, and the live vault keeps the frozen settings.</li>
       <li>The curators in the evidence are scripts.</li>
       <li>The real pool charges a small extra protocol fee that the replay leaves out. Its effect on <a class="g" href="#g-lp">LP</a> income is about one part in 8,000.</li>

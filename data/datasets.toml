@@ -437,3 +437,801 @@ fee_values   = [500, 625]
 swaps_sha256 = "f6c1344283feca77f6629ab6e24cfc6bfacb7574057e8b0ee3dfb4564cde477c"
 liquidity_events_sha256 = "569278f980eb8a82e756cd04b0e2be8d0ac933e2f0a61d9d5e3c152bcd937cbe"
 blocks_sha256 = "248349bbffcad13daa32a6abcad35e146be1a4b0d7c431c7859f4698bb598829"
+
+[mainnet-ethwbtc500-21878000-22093999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 01"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 21878000
+to_block     = 22093999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "8e2c2c87c06e7fb63e5b5959e67554113bb85cb54f47ec9696dd4100c086d069"
+liquidity_events_sha256 = "e58ee8433d5a077516ef7a09fff74899878869e76ccccf8034ebc9d6e30079b2"
+blocks_sha256 = "7b08982e4142c0531caa074cd7660751419cf7a714a2f96cc701cfc809185f3c"
+
+[mainnet-ethwbtc500-22094000-22309999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 02"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 22094000
+to_block     = 22309999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "f0358b6db1e6d04a58fa208dacfe740eb667892e82c9df2dd8720d9a9b69b209"
+liquidity_events_sha256 = "9c6b66012cb58f046f6d3dd14b2be61c10948d25182055e625334812f680284f"
+blocks_sha256 = "89cc18292aed38f39797db611cf35b124b75188c4cf426de9e5b7d81602dc811"
+
+[mainnet-ethwbtc500-22310000-22525999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 03"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 22310000
+to_block     = 22525999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "e995e1d7c6a8c8f3b22f5b15e08abfb9828bb945522b5a9c09303f1fd7e6f2f8"
+liquidity_events_sha256 = "9f63eb85647ec059b8d55a53b19baf07ab8062bc1de1340e44467bed187c868b"
+blocks_sha256 = "7d33ae14f2b8b2f1a2a6ff099d4ee3c494b4414c444d73e65fb8e2776276008e"
+
+[mainnet-ethwbtc500-22526000-22741999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 04"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 22526000
+to_block     = 22741999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "4a9cf76a6fd6c43ec9ce2727a268bdf982d54860716c951aa8c2f9b29b45b98b"
+liquidity_events_sha256 = "45e3bf2e5b8b62b95126b3b868816e19f93ea80df6e2b9f39f95078e9fb84b74"
+blocks_sha256 = "8c2800eea072d7b495ee4e8e4359d045be0f3e1756a3b232adf8dae7b996da13"
+
+[mainnet-ethwbtc500-22742000-22957999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 05"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 22742000
+to_block     = 22957999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "e02183a82058950fc7023a7dfcbf8f35e9aa93d9e912f8fb0f1c93ff3864607c"
+liquidity_events_sha256 = "cac5bfefa547db89da00a2511974fd18f22323afe6f259a5827cb6da890b0974"
+blocks_sha256 = "235e91d79bf625e0440a2627579b1712cc258347397e9eb2367b5b41b8e648a4"
+
+[mainnet-ethwbtc500-22958000-23173999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 06"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 22958000
+to_block     = 23173999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "455a43ac10222bd8ed481f3185e00972939a4ea05087493cfb1d0a3422351c3c"
+liquidity_events_sha256 = "c1d8c1fadc1160ee4b37a71320ea13c909f02e2cc169bbb628ceaea951d2806b"
+blocks_sha256 = "ec14c57ddf62c2986d31c235e9bcadd10b64f278d596bb744cf29cf0edb246eb"
+
+[mainnet-ethwbtc500-23174000-23389999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 07"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 23174000
+to_block     = 23389999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "06405987987c8f7f6a56b6bfd3ad80b073ee7864bdcae99e0271311cdacb998a"
+liquidity_events_sha256 = "26231e8d306cb7a1c18daded9e6119d5a3998a9a8bcf13c5fc5d5f3370ffa8b9"
+blocks_sha256 = "0bafb551af1ca9637a5aa1a711355ccbdb881ff452428f22a9191af8da80d08c"
+
+[mainnet-ethwbtc500-23390000-23605999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 08"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 23390000
+to_block     = 23605999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "c950f5a744b101b260e88e3858b50f0ee9f60f032674245d684d99143d819968"
+liquidity_events_sha256 = "34d329a5855f1fafaa7d91fc84f76428828029fcd7ededd5f9ed0d3e1cc43750"
+blocks_sha256 = "16adca6c3cbcf414cb2fc05e032e06ddb4c6b654db5db83c37dd2e652d52ade5"
+
+[mainnet-ethwbtc500-23606000-23821999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 09"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 23606000
+to_block     = 23821999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "23a816d02db5c730396f19a24e9ba108a210571d89bd8c0fcc53aae40d310e14"
+liquidity_events_sha256 = "6fdc70170cd80b399894c28bbe24818258d7d3564493946e688434bb1e3f9fa9"
+blocks_sha256 = "4ceca7bb20413010071c9b50f510670c3611de508a084c6259e9b866254913db"
+
+[mainnet-ethwbtc500-23822000-24037999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 10"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 23822000
+to_block     = 24037999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "9a9520f3f7179c841a23c90d642e4e420a7124ff4985a8453933c1a84c98922b"
+liquidity_events_sha256 = "e901f95e1794b2bbff01232925595cec653ef94fce866cca26b61a5fa136047a"
+blocks_sha256 = "bbb7ba229dd2d3d22043ff8e5442ddeeebb584ef845fcaadb7cfe9451a6a4286"
+
+[mainnet-ethwbtc500-24038000-24253999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 11"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 24038000
+to_block     = 24253999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "8a5fc8ddc91387866ab66d269cf0eb1fcc6a32fe3fdd5f46e1ce5920a8ec8b43"
+liquidity_events_sha256 = "6061a41916969ace4a44e8d3c1fb18ddd33dbe06fa86fab857bc25b1e938c076"
+blocks_sha256 = "019ab9e2a7f3eb44830e6da121de14b022073e7e8ba52c3d3dab1368fa8b8072"
+
+[mainnet-ethwbtc500-24254000-24469999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 12"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 24254000
+to_block     = 24469999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "b139d14f9f9a9353b2ca0accb929e62c61a10a590a346369d3203d6deaa9ab34"
+liquidity_events_sha256 = "99f8ca4253364fbca5dc533ce292098bba342791bab09342ee3bb2915f95a26e"
+blocks_sha256 = "3a5029db1ac5a2e7682fd3bc1536c85e2f225caab1a1e1a27d22d9e988cb1382"
+
+[mainnet-ethwbtc500-24470000-24685999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 13"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 24470000
+to_block     = 24685999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "46cf8afc46da69606db0cf323dc4cfbd280bc8733da0ba1821f8682133b4d6c9"
+liquidity_events_sha256 = "b92c3db66eae38569dc4a5f044aee0f0b446bb6eab422d76f4a7fec07ee034fa"
+blocks_sha256 = "d0e323230c62f07f51015324160ae24e97d54fba3cd564bb733beab2796742d7"
+
+[mainnet-ethwbtc500-24686000-24901999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 14"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 24686000
+to_block     = 24901999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "2bf9f95f9f6f174bc96b908fe37373197ce6f7e7366be01708fffdd2ad8a006c"
+liquidity_events_sha256 = "e1b116404e5995467e450a04f5001881d15a09e5e301283d48ef506f60a1ef02"
+blocks_sha256 = "914d2ba60f3819364722ebbf0edbd7faa30318e9722640c332573b730e0c5dcc"
+
+[mainnet-ethwbtc500-24902000-25117999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 15"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 24902000
+to_block     = 25117999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "16ae54e4380f2d0624a9160294ee1fb1536596de679a370bfbbf2eee6928d8e2"
+liquidity_events_sha256 = "5df000e4dbc13ddeefd4986826e7bb1f20d7af78f6b6dfa0ba78214d2e2cf72e"
+blocks_sha256 = "12bd591904d6975b3a7a02fc60598ea92352fa02af86c5e1f5edc008228f9712"
+
+[mainnet-ethwbtc500-25118000-25333999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 16"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 25118000
+to_block     = 25333999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "c8f22e713530f752965f7bb873f423e723642c74101279708369145cb93d24a6"
+liquidity_events_sha256 = "fbb9128f5000a6433bb098a1ef2926e637398445efbb4b003df3b052183d53bc"
+blocks_sha256 = "bc5f55c799ea13dc97f551214bfe459054353ed0ebf72ee824ee939396af0d57"
+
+[mainnet-ethwbtc500-25334000-25549999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 17"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 25334000
+to_block     = 25549999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "59ae0a3d5444142f7eedeb15ce2b9e5f50d14d46027da93d9845408f8141137b"
+liquidity_events_sha256 = "d93dce4b16850f0172639dcbf70ebbb1ee159637251c9290a55f0de0caceff05"
+blocks_sha256 = "4fb83fbfa91dc73fac41d9c1be556f3f09920f1398bc5ad06ecdbae5f6950f25"
+
+[mainnet-ethwbtc500-25550000-25765999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 18"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 25550000
+to_block     = 25765999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "22ae7ec4fc24cd567a49fa34dd4c77992cf95a7e9c1f3811fb1a4edbf22ef548"
+liquidity_events_sha256 = "6c88f6857246e45caba232deaf2a49c5c662e28e117a90c4f2c2e121187874ee"
+blocks_sha256 = "2bd4cf240f112629c53ac4d7853b4219d2622b4f546fff6fd1ff309a25f34575"
+
+[mainnet-ethwbtc500-25766000-25981999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 19"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 25766000
+to_block     = 25981999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "0b0eb0eeec4c872955613822b53bb8c68f238bb7f97ab1f122ae7df120b5a2b6"
+liquidity_events_sha256 = "d62ae0ee8846adf79fa7f3e0d72ac959a6d9ccf9487bc707ae421cca37da0269"
+blocks_sha256 = "533ba4b4ab5ab880e75dacc25f7d22ef4b0127a358f929bfb458b713f8d30ee8"
+
+[mainnet-ethwbtc500-25982000-26197999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 20"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 25982000
+to_block     = 26197999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "29eb57752b2ba16ae238aa1ba8677a46cffc1e70efe7a56d22c4adeb69cbeb00"
+liquidity_events_sha256 = "6e02ba9641349cc0a795e31fb45d7a79fc11dc26c42dd7aec8d5d78a36cb148a"
+blocks_sha256 = "5105b4e5a42134dc48ec53f5bf5d4a9e073be9f41dddffd36f59fc35d6324855"
+
+[mainnet-ethwbtc500-26198000-26413999]
+label        = "Ethereum mainnet · v4 ETH/WBTC 0.05% · market window 21"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e"
+currency0    = { address = "0x0000000000000000000000000000000000000000", symbol = "ETH", decimals = 18 }
+currency1    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 26198000
+to_block     = 26413999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "be98749067e984a99c9a2197e4f989f97e3d39e2e13312e209d294c4626025a4"
+liquidity_events_sha256 = "0213320a68f3359208d88c51c866fb04740489e7f5c5a5f0c7ab43f428839bf5"
+blocks_sha256 = "77a84955ca3040f0bbb963eb88a7f4c8c182f7b3cb06aa4e6eb07e6c90228085"
+
+[mainnet-wbtcusdc500-21878000-22093999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 01"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 21878000
+to_block     = 22093999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "95b0f24e88c7216a3e5470242a8194a47d9efdc0ce065f9595dbdd43495abe50"
+liquidity_events_sha256 = "1ac0e41c50f62cc9114f63fd1227986535966849389e23f97bcd2db3ffbe1ea9"
+blocks_sha256 = "7b08982e4142c0531caa074cd7660751419cf7a714a2f96cc701cfc809185f3c"
+
+[mainnet-wbtcusdc500-22094000-22309999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 02"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 22094000
+to_block     = 22309999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "19d55bec5e5839f0699c40732b8233e7bf423a3e9afbdf5c2547b10bfa342b3a"
+liquidity_events_sha256 = "cc46355cc07e950b29232040ae34685ae100f70898d5d82bbe2aa0cdee6c7c8b"
+blocks_sha256 = "89cc18292aed38f39797db611cf35b124b75188c4cf426de9e5b7d81602dc811"
+
+[mainnet-wbtcusdc500-22310000-22525999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 03"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 22310000
+to_block     = 22525999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "30a3f3f013201c7a5c0522b16937487a9c5697242c81b382659359039e0d6f62"
+liquidity_events_sha256 = "355b6d5089e44a8fe8367e2f3a41484d3b23415ce5f2c29a5cdc3cce80eb65b7"
+blocks_sha256 = "7d33ae14f2b8b2f1a2a6ff099d4ee3c494b4414c444d73e65fb8e2776276008e"
+
+[mainnet-wbtcusdc500-22526000-22741999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 04"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 22526000
+to_block     = 22741999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "499cd2c5e231a3fc53447e7afe0dfe63e7c04ae283aed2e9beada0ca8a5b9583"
+liquidity_events_sha256 = "c4038f4648af821e35e61aa2b0739715bcb9e9f89b46ccb5b74937999c9463ae"
+blocks_sha256 = "8c2800eea072d7b495ee4e8e4359d045be0f3e1756a3b232adf8dae7b996da13"
+
+[mainnet-wbtcusdc500-22742000-22957999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 05"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 22742000
+to_block     = 22957999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "df5b002d46cd2df57273f565e46f78b76bf9c641f4bfff6a625aae464ac1079d"
+liquidity_events_sha256 = "d90c336d3b6013895dd977f326252e01ee733e61b78825c5333fb3b1347fd77a"
+blocks_sha256 = "235e91d79bf625e0440a2627579b1712cc258347397e9eb2367b5b41b8e648a4"
+
+[mainnet-wbtcusdc500-22958000-23173999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 06"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 22958000
+to_block     = 23173999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "2872f9a74f1ce548db4813690932fc4bf8f6265cfadbbb30c6d754a34c01af60"
+liquidity_events_sha256 = "5fcc548266df65927ecf809eedf258b9806499106dbb955c9d8ead3db3d71e54"
+blocks_sha256 = "ec14c57ddf62c2986d31c235e9bcadd10b64f278d596bb744cf29cf0edb246eb"
+
+[mainnet-wbtcusdc500-23174000-23389999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 07"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 23174000
+to_block     = 23389999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "1ed975c81e588e350a59855c6498d54b5bc0ea1aaa8bc04e40bbb20ca829dc11"
+liquidity_events_sha256 = "84354480c896fdb1f872385a07f922586c3ab3be531dd64107826b2799c65dfb"
+blocks_sha256 = "0bafb551af1ca9637a5aa1a711355ccbdb881ff452428f22a9191af8da80d08c"
+
+[mainnet-wbtcusdc500-23390000-23605999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 08"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 23390000
+to_block     = 23605999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "4c7bd2789514d7cb23745e7241cba431d114a72843c00fa22ee49d1fd7dfd8c4"
+liquidity_events_sha256 = "cbc18a4cebe56a7bdcfe39ce56a78d5bcdc9e8c943b50369d693bf38b75d32b5"
+blocks_sha256 = "16adca6c3cbcf414cb2fc05e032e06ddb4c6b654db5db83c37dd2e652d52ade5"
+
+[mainnet-wbtcusdc500-23606000-23821999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 09"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 23606000
+to_block     = 23821999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "9a0bd26aa1dcc798273af15a549f2e2f42c8bb162eae67bf2e88034b88c58fc9"
+liquidity_events_sha256 = "ca0df4c36913c80a8ba2ca78e9dd18081922dce6b4ba05751050894cc85a2b23"
+blocks_sha256 = "4ceca7bb20413010071c9b50f510670c3611de508a084c6259e9b866254913db"
+
+[mainnet-wbtcusdc500-23822000-24037999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 10"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 23822000
+to_block     = 24037999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "6c43094b073584aead2cd98051eb2380f8860907d361198555ee5149dae783b8"
+liquidity_events_sha256 = "84724b7b7574665e59de6ccbf8e8f9e8f579b31455891df3cba2360461403f7a"
+blocks_sha256 = "bbb7ba229dd2d3d22043ff8e5442ddeeebb584ef845fcaadb7cfe9451a6a4286"
+
+[mainnet-wbtcusdc500-24038000-24253999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 11"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 24038000
+to_block     = 24253999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "708803bf2f71a940da4d5259b29c598674bd00fc68c40cdc0d51ec63a0aaec1a"
+liquidity_events_sha256 = "1ce5a2941ce19f41d1d8224ac9c5d16a7535cdd401da207180b033eebe9437ea"
+blocks_sha256 = "019ab9e2a7f3eb44830e6da121de14b022073e7e8ba52c3d3dab1368fa8b8072"
+
+[mainnet-wbtcusdc500-24254000-24469999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 12"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 24254000
+to_block     = 24469999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "9436585101ea9704204c247cfbfd952a5fb3b995d60ab5e2ec063d51147f1e06"
+liquidity_events_sha256 = "94aec7753b02c54caf5fc051a9ce23784088a9fb556be695ff47ebe541cff8fb"
+blocks_sha256 = "3a5029db1ac5a2e7682fd3bc1536c85e2f225caab1a1e1a27d22d9e988cb1382"
+
+[mainnet-wbtcusdc500-24470000-24685999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 13"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 24470000
+to_block     = 24685999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "2201539d9a781ed68c1afe3ecf0de266301c238d1841cfd74872e0fdfb566def"
+liquidity_events_sha256 = "420aaa3cb805a0054864b229f0ec28f67f6b18d96918b05582501e5f5fa6654e"
+blocks_sha256 = "d0e323230c62f07f51015324160ae24e97d54fba3cd564bb733beab2796742d7"
+
+[mainnet-wbtcusdc500-24686000-24901999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 14"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 24686000
+to_block     = 24901999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "2221205a9741c6c7231857d6c92d1b17afdbc575ef1eacae2e136cad516de278"
+liquidity_events_sha256 = "2e40d6931cfd4cf4f56ff3b75c8e605d9e4f4bcb98bf9e9405c6f8dceaafc46d"
+blocks_sha256 = "914d2ba60f3819364722ebbf0edbd7faa30318e9722640c332573b730e0c5dcc"
+
+[mainnet-wbtcusdc500-24902000-25117999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 15"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 24902000
+to_block     = 25117999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "4fc2552de50e45ab4772f14852c7ee099af5e8a21001a608262adbceb00a74ab"
+liquidity_events_sha256 = "e7a101d9f80ddf395fc2f64f90325a169149d9fcb70bf8a25cb68db4207e930b"
+blocks_sha256 = "12bd591904d6975b3a7a02fc60598ea92352fa02af86c5e1f5edc008228f9712"
+
+[mainnet-wbtcusdc500-25118000-25333999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 16"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 25118000
+to_block     = 25333999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "f24c584e928ac6ad49849a12eb175cf8c2c2f43c20cccc502192847cb2c6b099"
+liquidity_events_sha256 = "cc0d8bae6eb9637ea2760bb49e9a75db599786cbce7da3243104ce96cf8389df"
+blocks_sha256 = "bc5f55c799ea13dc97f551214bfe459054353ed0ebf72ee824ee939396af0d57"
+
+[mainnet-wbtcusdc500-25334000-25549999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 17"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 25334000
+to_block     = 25549999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "f724317f5c7baab36193981f6ff993b21a0866694713587023913880120b87e0"
+liquidity_events_sha256 = "2f45d3fa105d2ee1c56e14e42497271ec357767d1af6732eed3d1994e260dff0"
+blocks_sha256 = "4fb83fbfa91dc73fac41d9c1be556f3f09920f1398bc5ad06ecdbae5f6950f25"
+
+[mainnet-wbtcusdc500-25550000-25765999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 18"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 25550000
+to_block     = 25765999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "399d6bed7a4f8158719f3bd6ec30aac90486a6f15d14f60c126ec77f81e69143"
+liquidity_events_sha256 = "d8daaa91b96c461e1ebe9f0ab8a83a3594de8d46f6d0853c614ef6be93527b76"
+blocks_sha256 = "2bd4cf240f112629c53ac4d7853b4219d2622b4f546fff6fd1ff309a25f34575"
+
+[mainnet-wbtcusdc500-25766000-25981999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 19"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 25766000
+to_block     = 25981999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "a550b7938faf5a1e6e0a6cc50b1c136dfb4173bde89d9368883eacf0a11b4df1"
+liquidity_events_sha256 = "1c1ef57ea5bbb324ca6ca18ce47d6bf4651c1345ebf0e5158258d1215bcd55fd"
+blocks_sha256 = "533ba4b4ab5ab880e75dacc25f7d22ef4b0127a358f929bfb458b713f8d30ee8"
+
+[mainnet-wbtcusdc500-25982000-26197999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 20"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 25982000
+to_block     = 26197999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "bbc48aae98cc8fbd53c4bef994a0cd2fb6ced8979c4093c6ce8940dc96c37390"
+liquidity_events_sha256 = "0937593fc040c3f9dbec9dccfb731b4643730f957afd29b4c5da91445c80e6bc"
+blocks_sha256 = "5105b4e5a42134dc48ec53f5bf5d4a9e073be9f41dddffd36f59fc35d6324855"
+
+[mainnet-wbtcusdc500-26198000-26413999]
+label        = "Ethereum mainnet · v4 WBTC/USDC 0.05% · market window 21"
+chain_id     = 1
+pool_manager = "0x000000000004444c5dc75cb358380d2e3de08a90"
+position_manager = "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e"
+pool_id      = "0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1"
+currency0    = { address = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", symbol = "WBTC", decimals = 8 }
+currency1    = { address = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", symbol = "USDC", decimals = 6 }
+fee          = 500
+tick_spacing = 10
+hooks        = "0x0000000000000000000000000000000000000000"
+from_block   = 26198000
+to_block     = 26413999
+header_every = 7200
+fee_values   = [500, 625]
+swaps_sha256 = "2b5b3c6c704ab710842d202a6e858f291c2926e031f165a07ecfec3545c73f56"
+liquidity_events_sha256 = "8a06f9b9296515447475ddcdd407739b936c964b11d87c5806e1439ff68cf562"
+blocks_sha256 = "77a84955ca3040f0bbb963eb88a7f4c8c182f7b3cb06aa4e6eb07e6c90228085"

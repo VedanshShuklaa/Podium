@@ -268,3 +268,44 @@ the checks compare to one part in a million. Rule (a) of the study applies: if t
 liquidity at any row, the seed is halved for every run of that window, here at most four times; a window that still fails
 is named and left out. Rules (b) and (c) apply unchanged, and so does publishing: every window, whatever it shows. These
 windows are reported beside the 20 of the study and never added to its counts.
+
+**Amendment, 2026-12-03T11:48Z, before any market run had finished and before any return was seen.** The first attempt replayed 12 ETH/WBTC
+windows and every one stopped inside the harness, during `three`. Two causes, and what was changed:
+
+- WBTC has 8 decimals. A vault of 0.2 WBTC is 20 million units, and the harness's own check that a deposit leaves the share price
+  unchanged to one part in 100 million fails on the rounding of a few units. Instead of loosening a check that every published run
+  passed, the two markets' tapes now count WBTC with 18 decimals: the square root of every price is multiplied (ETH/WBTC) or
+  divided (WBTC/USDC) by 10^5 and the liquidity multiplied by 10^5. Every price ratio is what it was, the other token is
+  untouched, and only the tick grid sits a fraction of a tick away. The seed can then be the 2,000 dollars' worth of every other
+  run, so it is: 0.02 WBTC and 2,000 USDC. The harness is unchanged (one new option, four curators, belongs to the starter kit and
+  is not used here; `full` was made again with it and is byte-identical).
+- Both pools were thin at times, and one window has a swap after which the pool held no liquidity at all. The vault cannot be small
+  next to an empty pool, so such a window is left out and named under rule (a) without replaying it. Rule (a) otherwise applies as
+  registered: halve the seed at most four times, then leave the window out and name it.
+
+What I knew when writing this: for the 14 ETH/WBTC windows fetched by then, the number of swaps, the liquidity (minimum, first
+percentile, median) and the lowest, highest, first and last price. Some windows hold price spikes of tens of percent made by single
+swaps in a thin moment. They are part of the pool's history and stay in, unless rule (a) removes the window.
+
+**A second pipeline fix, before any WBTC/USDC window with this problem was replayed.** Most WBTC/USDC windows failed our own
+`tick_consistent` check. When a falling price ends a swap exactly on a tick, a v4 pool stores that tick's price and the tick below
+it, which is a distance of exactly 1; the check allowed 1.0 and floating point made it 1.00000001. It now allows a millionth more, and
+a test holds one such swap. Datasets A and B, the study's windows and their checksums are untouched: no row changes, only which
+downloads pass.
+
+## 2026-12-03 — two more markets, results as they came out
+
+Full tables: `docs/markets.md`, `data/results/markets.json`, README "Two more markets". 36 of the 42 windows ran, four runs each, and
+every run passed the checks of §10.5. Six are left out under rule (a), all in 2025: windows 1 to 3 of ETH/WBTC, and windows 1, 3 and
+4 of WBTC/USDC. Every seed that had to be lowered is in the window's row.
+
+- Question 1, `three-entry5`: 0.12 points behind the passive LP on average over both markets (0.13 and 0.10), median 0.15, worst
+  0.76, ahead in 13 of 36. Predicted: within 0.5 on average, never more than 3. Nothing that would have counted against it happened.
+- Question 2, `three-stake3`: 0.31 behind on average, worst 2.11, ahead in 11 of 36.
+- Question 3, protection: one of the three curators held for a month ended more than 10 points behind in 13 of 108 cases (4 of 72
+  without the reckless one); the vault in none of 36, with either setting.
+- Question 4, the frozen design: 0.70 points behind on average, worst 3.32, ahead in 9 of 36. Predicted: less than the 1.92 of
+  ETH/USDC.
+- Reading: the cheaper start generalises to two markets nobody had run. It still does not beat doing nothing more often than not, and
+  it was never going to: it makes trying managers cheap. No parameter was changed after these results, and the live vault keeps its own.
+

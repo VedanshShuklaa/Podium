@@ -13,6 +13,10 @@ data/tape/mainnet-ethusdc500-2[1-5]*/*.csv.gz
 data/tape/mainnet-ethusdc500-26452001-26544000/*.csv.gz
 data/derived/mainnet-ethusdc500-2[1-5]*/
 data/derived/mainnet-ethusdc500-26452001-26544000/
+data/tape/mainnet-ethwbtc500-*/*.csv.gz
+data/tape/mainnet-wbtcusdc500-*/*.csv.gz
+data/derived/mainnet-ethwbtc500-*/
+data/derived/mainnet-wbtcusdc500-*/
 data/results/*/three*/
 data/results/*/five*/
 __pycache__/

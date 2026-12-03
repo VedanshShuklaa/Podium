@@ -67,6 +67,20 @@ class AmountSignTest(unittest.TestCase):
         self.assertFalse(self.ok(0, 0))
 
 
+class TickTest(unittest.TestCase):
+    @staticmethod
+    def ok(tick):
+        s = list(FeeCheckTest.swap(1, 500))
+        # block 22,798,473 of the real WBTC/USDC pool: the swap ended exactly on tick 69,770 and the pool stored 69,769
+        s[7], s[9] = 2593224625772011454236288047850, tick
+        return validate.check_rows([tuple(s)], [], [])[0]["tick_consistent"]
+
+    def test_a_swap_that_ends_exactly_on_a_tick_passes_and_a_wrong_tick_fails(self):
+        self.assertTrue(self.ok(69_769))
+        self.assertTrue(self.ok(69_770))
+        self.assertFalse(self.ok(69_768))
+
+
 class FollowUpTest(unittest.TestCase):
     def test_each_run_gets_its_registered_settings(self):
         frozen = study.env_for("five-flat")
