@@ -93,7 +93,7 @@ export interface Bundle {
   };
   run: { id: string; label: string; rows: [number, number] };
   config: Record<string, string | number>;
-  price: { ts: number[]; tick: number[] };
+  price: { ts: number[]; tick: number[]; /** Millionths travelled by the square root of the price in each step. */ path?: number[] };
   epochs: { epoch: number[]; ts: number[]; twap_tick: number[]; share_price: number[]; vault_growth: number[] };
   sleeves: SleeveSeries[];
   moves: Move[];

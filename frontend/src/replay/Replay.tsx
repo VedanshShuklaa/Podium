@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Bundle, RunIndex, RunInfo, SleeveSeries } from "../types";
 import { CapitalChart, RaceChart, seriesVar } from "./charts";
+import { Play } from "./Play";
 import { day, lastAtOrBefore, monthName, pct, short, span, tickToPrice, usd, weightPct, when } from "../format";
 import { StudySection } from "./Study";
 import "./replay.css";
@@ -192,6 +193,7 @@ function Replay({ bundle }: { bundle: Bundle }) {
   const [playhead, setPlayhead] = useState(t1);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(4);
+  const [mine, setMine] = useState<{ lower: number; upper: number } | undefined>();
   const reduced = useMemo(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false, []);
 
   useEffect(() => {
@@ -262,7 +264,7 @@ function Replay({ bundle }: { bundle: Bundle }) {
         </div>
         <div className="race-body">
           <div className="race-charts">
-            <RaceChart bundle={bundle} playhead={playhead} onScrub={setPlayhead} />
+            <RaceChart bundle={bundle} playhead={playhead} onScrub={setPlayhead} mine={mine} />
             <Legend bundle={bundle} />
             <h3 className="sub">Capital weights after each settlement</h3>
             <CapitalChart bundle={bundle} playhead={playhead} onScrub={setPlayhead} />
@@ -270,6 +272,7 @@ function Replay({ bundle }: { bundle: Bundle }) {
           <Tower bundle={bundle} playhead={playhead} />
         </div>
       </section>
+      {bundle.price.path && <Play bundle={bundle} onRange={setMine} />}
       <div className="lower">
         <Feed bundle={bundle} playhead={playhead} />
         <Results bundle={bundle} />

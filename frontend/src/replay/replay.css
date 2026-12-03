@@ -395,6 +395,46 @@
   color: var(--critical);
 }
 
+/* ------------------------------------------------------------ can you beat doing nothing? */
+.replay .play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px 48px;
+  margin-top: 40px;
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--panel);
+}
+.replay .play p {
+  margin: 0 0 12px;
+}
+.replay .play h2 {
+  margin-bottom: 6px;
+}
+.replay .play label {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 40px;
+}
+.replay .play input {
+  width: 100%;
+  accent-color: var(--focus);
+}
+.replay .play .play-verdict {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.replay .mine {
+  fill: var(--focus);
+  fill-opacity: 0.1;
+  stroke: var(--focus);
+  stroke-width: 1.5;
+}
+
 /* ------------------------------------------------------------ feed and results */
 .replay .lower {
   display: grid;
@@ -678,8 +718,12 @@
     padding: 20px 16px;
   }
   .replay .tower,
-  .replay .study {
+  .replay .study,
+  .replay .play {
     padding: 20px 16px;
+  }
+  .replay .play {
+    grid-template-columns: minmax(0, 1fr);
   }
   .replay .ev,
   .replay .run-facts {

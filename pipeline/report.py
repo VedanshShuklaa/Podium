@@ -186,9 +186,13 @@ def bundle(dataset: str, run: str, summary: dict) -> dict:
     swaps = common.read_csv(common.tape_dir(dataset) / "swaps.csv.gz")
     lo, hi = rj["row_from"], rj["row_to"]
     price: dict[int, tuple[int, int]] = {}
+    path: dict[int, float] = {}  # how far the square root of the price travelled in each 15 minutes, as a share of it: what sets LP fees
+    prev = int(swaps[lo]["sqrt_price_x96"])
     for s in swaps[lo:hi + 1]:
-        ts = int(s["block_timestamp"])
+        ts, sp = int(s["block_timestamp"]), int(s["sqrt_price_x96"])
         price[ts // 900] = (ts, int(s["tick"]))
+        path[ts // 900] = path.get(ts // 900, 0.0) + abs(sp - prev) / sp
+        prev = sp
     pts = [price[k] for k in sorted(price)]
     by_sleeve: dict[int, dict] = {}
     for r in sleeves:
@@ -237,7 +241,7 @@ def bundle(dataset: str, run: str, summary: dict) -> dict:
                        "cross_check": cross, "git_commit": rj.get("git_commit")},
         "run": {"id": run, "label": RUN_LABELS.get(run, run.replace("sweep-eta-", "Learning rate × ")), "rows": [lo, hi]},
         "config": rj["config"],
-        "price": {"ts": [p[0] for p in pts], "tick": [p[1] for p in pts]},
+        "price": {"ts": [p[0] for p in pts], "tick": [p[1] for p in pts], "path": [round(path[k] * 1e6) for k in sorted(path)]},
         "epochs": {"epoch": [int(e["epoch"]) for e in epochs], "ts": [int(e["settle_ts"]) for e in epochs],
                    "twap_tick": [int(e["twap_tick"]) for e in epochs],
                    "share_price": [_wad(e["share_price_wad"]) for e in epochs],

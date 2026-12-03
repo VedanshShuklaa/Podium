@@ -57,7 +57,7 @@ interface TimeProps {
   onScrub: (ts: number) => void;
 }
 
-export function RaceChart({ bundle, playhead, onScrub }: TimeProps) {
+export function RaceChart({ bundle, playhead, onScrub, mine }: TimeProps & { mine?: { lower: number; upper: number } }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   // Beside the standings the two charts are as tall as they are, so neither column ends in a hole.
   const height = width > 760 ? Math.round(Math.min(480, width * 0.52)) : width > 560 ? 400 : 260;
@@ -145,6 +145,9 @@ export function RaceChart({ bundle, playhead, onScrub }: TimeProps) {
                 </g>
               );
             })}
+          {mine && (
+            <rect className="mine" x={M.l} width={width - M.l - M.r} y={y(tickToPrice(mine.upper))} height={y(tickToPrice(mine.lower)) - y(tickToPrice(mine.upper))} />
+          )}
           <path d={ghost} className="price-ghost" />
           <path d={path} className="price" />
         </g>

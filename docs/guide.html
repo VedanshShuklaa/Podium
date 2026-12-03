@@ -1213,7 +1213,7 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
 
   <section class="ch" id="c18" data-toc="Tests and checks">
     <h3><span class="n">18</span><span class="ttl">Tests and independent checks</span></h3>
-    <p>There are <b>174 tests</b>: 128 for the contracts and 46 for the tools. We ran them again on 3 December 2026. 173 passed, and the remaining one is the full-month replay, which runs separately. GitHub repeats the whole set on every push.</p>
+    <p>There are <b>181 tests</b>: 135 for the contracts and 46 for the tools. We ran them again on 3 December 2026. 180 passed, and the remaining one is the full-month replay, which runs separately. GitHub repeats the whole set on every push.</p>
     <p>The strongest ones are <dfn>invariants</dfn>: statements that must be true at all times. The computer plays three depositors, three curators, a trader and a settlement <a class="g" href="#g-keeper">keeper</a> doing random things in random order, and checks the statements after every step. The deepest run made 153,600 random calls for each one with no failure.</p>
     <details class="code" open><summary>The twelve invariants in plain words</summary><div>
       <ol class="small">
@@ -1296,6 +1296,7 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
         <tbody>
           <tr><th scope="row">PodiumHook</th><td data-l="What it is">Hook, vault and POD token</td><td data-l="Address"><a href="https://sepolia.uniscan.xyz/address/0x639d3D988c89c2854544cc9707897A7154201860"><code>0x639d3D988c89c2854544cc9707897A7154201860</code></a></td></tr>
           <tr><th scope="row">PodiumLens</th><td data-l="What it is">Read-only helper the website uses</td><td data-l="Address"><a href="https://sepolia.uniscan.xyz/address/0x142A1Ce557B9A13cdf6704e24A03956536f5eD19"><code>0x142A1Ce557B9A13cdf6704e24A03956536f5eD19</code></a></td></tr>
+          <tr><th scope="row">PodiumSkill</th><td data-l="What it is">Read-only scoreboard: how well each slice was managed with the price risk taken out. The hook never uses it</td><td data-l="Address"><a href="https://sepolia.uniscan.xyz/address/0x06456D80126F8b5bc38df461eD56540729a7c43F"><code>0x06456D80126F8b5bc38df461eD56540729a7c43F</code></a></td></tr>
           <tr><th scope="row">SettleLogic, SleeveOps</th><td data-l="What it is">Two libraries the hook calls, split off to stay under the size limit</td><td data-l="Address"><code>0xe3FAe015960d78A9C5f3cc925a5932990Cf9E346</code><br><code>0x86a4B26D8731C36AaCb519F8e0ACAE775273A532</code></td></tr>
           <tr><th scope="row">mWETH, mUSDC</th><td data-l="What it is">Test coins</td><td data-l="Address"><code>0x784330C80C375BA36E526DCb1Ee879DeB4877c74</code><br><code>0xCf33518D0928D80f658FBFfd1e491f8eea69e294</code></td></tr>
           <tr><th scope="row">SteadyBot, DrifterBot, RecklessBot</th><td data-l="What it is">The three scripted curators. “Set and forget” is DrifterBot.</td><td data-l="Address"><code>0xFb026c30efBACFfd61411164608767B1dE70Da7c</code><br><code>0x9aF11bb3c5445b4f20b9472CA35Cfcad7ece483D</code><br><code>0x75c26E6B8F8AD516E3dd0b3Ab3f2B8dC3443E42c</code></td></tr>
@@ -1303,7 +1304,7 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
           <tr><th scope="row">InitSeedHelper</th><td data-l="What it is">Created and funded the pool in one transaction</td><td data-l="Address"><code>0x402bD8c5168bD06e1a40334f4F39A53b449Ae1f9</code></td></tr>
           <tr><th scope="row">PoolManager</th><td data-l="What it is">Uniswap’s own, not ours</td><td data-l="Address"><code>0x00B036B58a818B1BC34d502D3fE730Db729e62AC</code></td></tr>
         </tbody></table></div>
-      <p>Every deployment transaction is listed in <code>DEPLOYMENTS.md</code>. The source of our 11 contracts is verified on <a href="https://repo.sourcify.dev/1301/0x639d3D988c89c2854544cc9707897A7154201860">Sourcify</a> and <a href="https://unichain-sepolia.blockscout.com/address/0x639d3D988c89c2854544cc9707897A7154201860?tab=contract">Blockscout</a>. That means anyone can read the exact code that is running.</p>
+      <p>Every deployment transaction is listed in <code>DEPLOYMENTS.md</code>. The source of our 12 contracts is verified on <a href="https://repo.sourcify.dev/1301/0x639d3D988c89c2854544cc9707897A7154201860">Sourcify</a> and <a href="https://unichain-sepolia.blockscout.com/address/0x639d3D988c89c2854544cc9707897A7154201860?tab=contract">Blockscout</a>. That means anyone can read the exact code that is running.</p>
     </div></details>
   </section>
 
@@ -1330,7 +1331,7 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
         <span class="pin" style="left:2.6%;top:26%">1</span><span class="pin" style="left:33.6%;top:17.2%">2</span><span class="pin" style="left:60.2%;top:17.2%">3</span><span class="pin" style="left:2.6%;top:85.3%">4</span><span class="pin" style="left:71.2%;top:10.5%">5</span></div>
       <ol class="pins">
         <li><b>Rank.</b> By record. Passive wins ties, and fired curators drop to the bottom.</li>
-        <li><b>vs passive</b> is the record, the number that decides pay and firing. <b>Return</b> is what one unit became under that sleeve, and <b>Weight</b> is its share of the vault.</li>
+        <li><b>vs passive</b> is the record, the number that decides pay and firing. <b>Return</b> is what one unit became under that sleeve, and <b>Weight</b> is its share of the vault. Newer than this picture: <b>Skill</b>, which leaves out what the price alone gave or took. In a test over 56 real months it named the truly best of five managers in 44; fee income, the number most people look at, did so in 6.</li>
         <li><b>Range</b> in dollars, and whether the price is inside it now.</li>
         <li><b>Open slots</b> and the stake needed to take one.</li>
         <li><b>Activity.</b> The last few events on the chain: settlements, moves, deposits, pay, firings.</li>
@@ -1365,7 +1366,7 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
       <div class="shot"><img data-shot="race" width="1500" height="1126" alt="The Replay page: real prices with each curator's range, capital weights below, and standings.">
         <span class="pin" style="left:44%;top:4.4%">1</span><span class="pin" style="left:32%;top:9.8%">2</span><span class="pin" style="left:24%;top:59.3%">3</span><span class="pin" style="left:74%;top:10.3%">4</span></div>
       <ol class="pins">
-        <li><b>Play</b> a 30-day window at 1×, 4× or 16×, or drag the slider. Since this picture was taken, the top of the page also has every month since February 2025: click one to play it.</li>
+        <li><b>Play</b> a 30-day window at 1×, 4× or 16×, or drag the slider. Since this picture was taken, the top of the page also has every month since February 2025: click one to play it. Below the charts there is a small game: pick a range, hold it for the month and see whether it beats doing nothing.</li>
         <li><b>The race.</b> The real price in black and each curator’s range as a coloured band. A thin amber band hugging the price is Reckless.</li>
         <li><b>Capital</b> after every settlement. The step in early November is the firing.</li>
         <li><b>Standings</b> at the moment shown.</li>
@@ -1459,6 +1460,7 @@ make explain E=125 RUN_ID=full            <span class="c"># the one in the test 
           <tr><th scope="row"><code>src/PodiumHook.sol</code></th><td data-l="What is in it">The hook, the vault and the POD token. It holds all the books and is the only contract that can move the money. 23,957 bytes, 619 under the network’s limit.</td></tr>
           <tr><th scope="row"><code>src/libraries/</code></th><td data-l="What is in it"><code>SettleLogic</code> (score, pay, demote, targets), <code>SleeveOps</code> (positions and moving coins), <code>WeightMath</code> (chapter 12), <code>TwapOracle</code> (chapter 14), <code>Mandate</code> (the five rules), <code>SleeveMath</code> (valuing a position)</td></tr>
           <tr><th scope="row"><code>src/PodiumLens.sol</code></th><td data-l="What is in it">Read-only answers for the website, the bots and the tests. The hook never relies on it.</td></tr>
+          <tr><th scope="row"><code>src/PodiumSkill.sol</code></th><td data-l="What is in it">A read-only scoreboard beside the hook. <code>docs/skill.md</code> says how it was tested and where it fails.</td></tr>
           <tr><th scope="row"><code>src/demo/</code></th><td data-l="What is in it">Test coins, the replay router, the create-and-fund helper and the curator bots (three live ones, plus Cautious and Adaptive for the study)</td></tr>
           <tr><th scope="row"><code>script/</code>, <code>scripts/</code></th><td data-l="What is in it">Deployment, the live keeper, the local demo and the local check, and <code>podium.py</code>, which checks the live chain and explains a settlement</td></tr>
           <tr><th scope="row"><code>test/</code></th><td data-l="What is in it">Unit tests, scenarios, invariants, the replay and the planted bugs</td></tr>
@@ -1572,7 +1574,7 @@ make explain E=125 RUN_ID=full            <span class="c"># the one in the test 
       <div><h4>Why not move money faster?</h4><p>We tried six speeds on the headline month. Faster was worse, because the curators led for three weeks and then all lost together. A slow rate also comes with a stronger worst-case promise. The 20-window study shows the other side: at this speed learning adds almost nothing (0.05 points per window). Firing does most of the work.</p></div>
       <div><h4>Who pays the curators?</h4><p>Every POD holder, a tiny bit, because pay is created as new shares. It happens only when a curator’s record reaches a new best above zero.</p></div>
       <div><h4>Can the developer change the rules later?</h4><p>No. There is no admin key, no pause and no upgrade. The other side of that coin is that a bug can’t be patched in place. A new version would be a new contract that people choose to move to.</p></div>
-      <div><h4>Is it safe? Is it audited?</h4><p>It is unaudited hackathon code on a test network. It has 174 tests and deep random testing. We also tested the tests by planting small bugs (chapter 18). It has not had a professional audit. Nobody should put real money into it. <code>SECURITY.md</code> in the repository lists the threats we thought of, what stops each one, and what is still open.</p></div>
+      <div><h4>Is it safe? Is it audited?</h4><p>It is unaudited hackathon code on a test network. It has 181 tests and deep random testing. We also tested the tests by planting small bugs (chapter 18). It has not had a professional audit. Nobody should put real money into it. <code>SECURITY.md</code> in the repository lists the threats we thought of, what stops each one, and what is still open.</p></div>
       <div><h4>Does it protect me if ETH crashes?</h4><p>No. You hold a mix of ETH and dollars in a pool, so you lose when ETH falls, like any LP.</p></div>
       <div><h4>Why may only the hook put money in the pool?</h4><p>So scores can’t be distorted from outside. The cost is that the pool is only as deep as the vault. Whether traders would choose it over bigger pools in real life is something the test doesn’t measure.</p></div>
       <div><h4>Did you tune the settings until it looked good?</h4><p>The result itself suggests not. The settings are the ones in the original design document. They were frozen on 20 November, before the holdout, the headline and the fresh run. After the freeze a review found a real bug (a curator could retire to dodge a loss). It was fixed and every run was made again. All results were identical except for slightly higher gas.</p></div>

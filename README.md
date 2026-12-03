@@ -10,7 +10,7 @@ always leave in kind.
   `.github/workflows/pages.yml` on every push to `main`, or run it locally: `cd frontend && pnpm install && pnpm dev`. Demo
   runbook: [`docs/demo.md`](docs/demo.md).
 - Video: _to be added by the owner._
-- Deployments: [`DEPLOYMENTS.md`](DEPLOYMENTS.md). The source of all 11 contracts is verified on Sourcify and Blockscout.
+- Deployments: [`DEPLOYMENTS.md`](DEPLOYMENTS.md). The source of all 12 contracts is verified on Sourcify and Blockscout.
 - Tools: `python3 scripts/podium.py verify` checks that the live contracts are this repository and recomputes the live
   settlements; `python3 scripts/podium.py explain` tells one settlement in words. Security notes: [`SECURITY.md`](SECURITY.md).
 - Evidence: one month in detail, then [20 more windows](#every-30-day-window-since-february-2025): 1.4 million real
@@ -29,7 +29,8 @@ Three minutes, in this order:
    fell below it, and the contract fired them: no vote, no admin. A keeper replays real ETH prices, so an epoch settles about
    every two minutes.
 2. **The evidence.** In the [Replay tab](https://vedanshshuklaa.github.io/Podium/#replay) press **Replay from the start** at
-   16×, then click other months at the top. 1.5 million real mainnet swaps went through this hook's own bytecode.
+   16×, then click other months at the top. 1.5 million real mainnet swaps went through this hook's own bytecode. Further
+   down, pick a range yourself and see whether it beats doing nothing.
 3. **The code.** Most of the time is the clone. The tests took 45 seconds on a laptop, compiling included.
 
 ```bash
@@ -42,9 +43,9 @@ python3 scripts/podium.py try     # a manager of your own (examples/MyCurator.so
 | Criterion | What we claim | Where to check it |
 |---|---|---|
 | **Original idea** | One vault that hires several managers at once, scores each against a slice nobody manages, moves money by the score and fires at −10%, on-chain and without an admin. The organisers' own list of ideas names a "Multi-Manager Allocator" that none of 759 past entries had built | [How it works](#how-it-works), [spec, §1.2](docs/superpowers/specs/2026-11-14-podium-design.md) |
-| **Unique execution** | The hook owns every position and moves tokens between slices in kind, never by a swap. Real swaps run through the real bytecode, a separate 60-digit model recomputes every weight, and 45 of 45 planted bugs are caught | [`src/PodiumHook.sol`](src/PodiumHook.sol), [independent checks](#independent-checks-spec-105), [`test/mutation/results.md`](test/mutation/results.md) |
+| **Unique execution** | The hook owns every position and moves tokens between slices in kind, never by a swap. Real swaps run through the real bytecode, a separate 60-digit model recomputes every weight, and 45 of 45 planted bugs are caught. A read-only contract beside it names the truly best manager in 44 of 56 months, without an outside price | [`src/PodiumHook.sol`](src/PodiumHook.sol), [independent checks](#independent-checks-spec-105), [`test/mutation/results.md`](test/mutation/results.md), [`docs/skill.md`](docs/skill.md) |
 | **Impact** | Protection from picking a bad manager, measured on real prices in three markets, and what it takes to run this with real money | [The table below](#what-it-changes-for-a-depositor), [`docs/mainnet.md`](docs/mainnet.md) |
-| **Functionality** | Live, the source of all 11 contracts verified, deposits, exits and curator slots open to anyone, and a tool that recomputes every live settlement | [`DEPLOYMENTS.md`](DEPLOYMENTS.md), [`docs/curate.md`](docs/curate.md), [`SECURITY.md`](SECURITY.md) |
+| **Functionality** | Live, the source of all 12 contracts verified, deposits, exits and curator slots open to anyone, and a tool that recomputes every live settlement | [`DEPLOYMENTS.md`](DEPLOYMENTS.md), [`docs/curate.md`](docs/curate.md), [`SECURITY.md`](SECURITY.md) |
 | **Pitch** | Video: _to be added by the owner._ A deck, and a guide for readers who are new to all of this | [`docs/podium-deck.pdf`](docs/podium-deck.pdf), [`docs/guide.html`](docs/guide.html) |
 
 ### What it changes for a depositor
@@ -62,6 +63,15 @@ without betting on one.
 
 ‡ Chosen after seeing the ETH/USDC months, then tested on the other two markets, whose rules were written down and pushed first. "Doing nothing" is a plain full-range LP in the same pool.
 <!-- protection:end -->
+
+### Who was really the best manager?
+
+Fee income, which is what dashboards show, named the truly best of five managers in 6 of those 56 months and put our reckless
+script first in all of them. [`PodiumSkill`](src/PodiumSkill.sol), a read-only contract beside the hook, takes the price risk out
+on-chain, with no outside price and no guess about who is a bot. It named the best in **44 of 56**, against 21 for the record the
+vault pays on, about 11 for a random pick and 31 for always taking the widest range. The referee was Binance's price, minute by
+minute, which none of the scores sees. The 30-minute interval was chosen after looking at these months, and it rates the month that
+ended, not the next one. How it works, the test and where it fails: [`docs/skill.md`](docs/skill.md). The app shows it as **Skill**.
 
 ---
 
@@ -142,7 +152,7 @@ Run `full`, tape rows 0–47,255 (`a9a8a605a287…`). Generated by `make report`
 | Demotions | 1 |
 | Vault liquidity / real pool liquidity | mean 0.48%, max 1.59% |
 | `settle()` gas (median) | 421,473 ≈ $0.063 at the median base fee, $0.332 at p90 |
-| Scale | 47,255 swaps replayed, 179 settlements, 174 tests |
+| Scale | 47,255 swaps replayed, 179 settlements, 181 tests |
 <!-- results:end -->
 
 **What this run says.** In a month where ETH fell from about $2,355 to $1,851, every scripted curator did worse than
