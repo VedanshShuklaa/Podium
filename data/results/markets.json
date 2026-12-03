@@ -618,7 +618,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.028461745928183513,
           "2": 0.02585464946984084,
@@ -652,7 +657,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": -0.06597180624785592,
           "2": -0.06726116367535384,
@@ -680,7 +690,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": -0.021933632735125164,
           "2": -0.012902647894290964,
@@ -710,7 +725,12 @@
     "wbtcusdc": [
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": -0.04481069844883934,
           "2": 0.04871584577331678,
@@ -744,7 +764,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.03778274374010038,
           "2": 0.0347312018422552,
@@ -772,7 +797,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.014678999276765303,
           "2": 0.014483109247513282,
@@ -800,7 +830,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.03267108612276104,
           "2": 0.036925271597608056,
@@ -828,7 +863,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": -0.05904264263592651,
           "2": -0.04293864467960817,
@@ -856,7 +896,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": -0.07768626772527032,
           "2": -0.0768420770903896,
@@ -884,7 +929,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.03217553042619192,
           "2": 0.022804853109248402,
@@ -912,7 +962,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.05115184318457611,
           "2": 0.04618796269026215,
@@ -940,7 +995,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": -0.2683265749870509,
           "2": -0.2638911165707266,
@@ -980,7 +1040,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.05754902913014148,
           "2": 0.07897580535693027,
@@ -1014,7 +1079,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.04732582649585626,
           "2": 0.05702331462595933,
@@ -1042,7 +1112,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.038206923930764525,
           "2": 0.040050082788558594,
@@ -1070,7 +1145,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": -0.11943751178345752,
           "2": -0.10121026196610783,
@@ -1098,7 +1178,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.001036898579254375,
           "2": 0.013915086667052101,
@@ -1126,7 +1211,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.02559199858137684,
           "2": 0.02355919404776019,
@@ -1154,7 +1244,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.03273911959864462,
           "2": 0.018540478905570312,
@@ -1191,7 +1286,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": 0.02024840175240894,
           "2": 0.02307310835579024,
@@ -1219,7 +1319,12 @@
       },
       {
         "checks_ok": true,
-        "cross_check": null,
+        "cross_check": {
+          "extra": 0,
+          "host": "rpc.mevblocker.io",
+          "mismatched": 0,
+          "missing": 0
+        },
         "curators_alone": {
           "1": -0.12812490842887725,
           "2": -0.13710408532911966,

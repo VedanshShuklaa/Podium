@@ -43,6 +43,16 @@
       "method": "eth_getBlockByNumber",
       "requests": 30,
       "role": "headers"
+    },
+    {
+      "compared": "swaps",
+      "extra": 0,
+      "host": "rpc.mevblocker.io",
+      "method": "eth_getLogs",
+      "mismatched": 0,
+      "missing": 0,
+      "requests": 19,
+      "role": "cross-check"
     }
   ],
   "tool": {
