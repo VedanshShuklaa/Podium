@@ -17,6 +17,8 @@ has two curator slots left, and you free yours with **Retire**, three settlement
 
 ## Checks before the take
 
+- Never say a curator can't take money. It can't withdraw coins, and it is fired at −10%. One that also trades can still take
+  from its own slice ([`SECURITY.md`](../SECURITY.md), first open item).
 - The keeper terminal shows a "settled epoch" line every two minutes and no "error" lines.
 - The vault page shows "next settlement in m:ss" counting down, not "settlement due".
 - The wallet is on Unichain Sepolia, holds some ETH, and is not the deployer account.

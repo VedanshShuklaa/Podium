@@ -331,7 +331,7 @@ b { font-weight: 700; }
     <li><b>Conservation:</b> settlement changes each token’s total by at most a few raw units.</li>
     <li><b>Fee growth</b> after the whole tape matches the closed form.</li>
     <li><b>Skill,</b> a read-only contract: in 44 of 56 months it names the truly best of five managers. Fee income does in 6.</li>
-    <li><b>181 tests</b>, invariants I1 to I12, a deep run of 512 × 300. Planting bugs found 7 gaps in the tests; now all 45 are caught.</li>
+    <li><b>184 tests</b>, invariants I1 to I12, a deep run of 512 × 300. Planting bugs found 7 gaps in the tests; now all 45 are caught.</li>
   </ul>
   <div class="code abs" style="left:1040px;top:300px;width:784px">
 <pre>git clone --recurse-submodules \
@@ -395,7 +395,7 @@ make report RUN=full</pre>
       <li>An audit</li>
     </ul></div>
   </div>
-  <p class="abs" style="left:96px;top:720px;width:1400px">Returns are those of a marginal LP, not at scale; three pools of one fee tier. There is no admin, no pause and no upgrade, so exits can never be blocked and a bug cannot be patched in place. Unaudited hackathon code.</p>
+  <p class="abs" style="left:96px;top:720px;width:1400px">Returns are those of a marginal LP, not at scale; three pools of one fee tier. There is no admin, no pause and no upgrade, so exits can never be blocked and a bug cannot be patched in place. Known hole: a curator who also trades can take from its own slice, about 4% of the vault in an epoch (SECURITY.md). Unaudited hackathon code.</p>
   <div class="tape" data-at="1794672000" data-label="Nov 14: what the month can and cannot say"></div>
 </section>
 

@@ -8,12 +8,13 @@ that would cost to run, and what real prices already say about the settings. Not
 | Step | Why | Where it stands |
 |---|---|---|
 | **1. An audit** | There is no admin, no pause and no upgrade, so a bug cannot be patched in place. The audit comes before the money | Not started. The scope is 985 lines of code: the hook and its six libraries. Ready for it: [`SECURITY.md`](../SECURITY.md), 12 invariants, an independent model of the weights, 45 of 45 planted bugs caught |
-| **2. Kinder settings** | With the live values a new curator starts with 14% of the vault and can cost about 1.4% before it is fired, while the burned half of its stake gives back 0.5% | Constructor values, no new code. Starting a curator at 5% was tested on real prices in three markets ([`markets.md`](markets.md)) |
-| **3. A harder price source** | The scores use the pool's own 30-minute average. In a thin pool that can be pushed | Not built. Either a longer window, or a second pool's average that `settle()` must agree with |
-| **4. A cap on the first vault** | Nothing in the hook limits how much can be deposited | Not built. A maximum set at deployment would bound the first months' risk |
-| **5. Real curators** | Three scripts are not a market | None yet. There is a starter kit ([`curate.md`](curate.md)), and slots are open on the live testnet vault |
+| **2. A price check on moves** | `setRange` doesn't compare the spot price with the average, so a curator who also trades can take about 1% of the vault with one move and 4% in an epoch ([`SECURITY.md`](../SECURITY.md), reproduced in `SelfTrade.t.sol`) | Not built. Three lines, tried in a scratch copy |
+| **3. Kinder settings** | With the live values a new curator starts with 14% of the vault and can cost about 1.4% before it is fired, while the burned half of its stake gives back 0.5% | Constructor values, no new code. Starting a curator at 5% was tested on real prices in three markets ([`markets.md`](markets.md)) |
+| **4. A harder price source** | The scores use the pool's own 30-minute average. In a thin pool that can be pushed | Not built. Either a longer window, or a second pool's average that `settle()` must agree with |
+| **5. A cap on the first vault** | Nothing in the hook limits how much can be deposited | Not built. A maximum set at deployment would bound the first months' risk |
+| **6. Real curators** | Three scripts are not a market | None yet. There is a starter kit ([`curate.md`](curate.md)), and slots are open on the live testnet vault |
 
-Steps 3 and 4 are small changes to a hook that is deliberately frozen. They mean a new deployment, with every replay run again.
+Steps 2, 4 and 5 are small changes to a hook that is deliberately frozen. They mean a new deployment, with every replay run again.
 
 ## What it costs to run
 
@@ -61,7 +62,7 @@ a pool worth having on Unichain.
 
 ## Order of work
 
-1. Settings, second price source and deposit cap, with tests and every replay made again.
+1. Price check on moves, settings, second price source and deposit cap, with tests and every replay made again.
 2. The audit, and its fixes.
 3. One capped vault on Unichain with two or three invited curators, starting at 5% each.
 4. Three months of public records before anyone raises the cap, which again means a new vault.

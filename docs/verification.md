@@ -175,14 +175,16 @@ PASS: the live vault is this code, and it did what the rules say
 ## Re-run on 2026-12-03, evening, with the skill scoreboard
 
 From the working tree that adds `src/PodiumSkill.sol`, its tests and the starter kit (15:10Z to 15:30Z). The hook and its libraries are
-still as they were at `a5f3076`.
+still as they were at `a5f3076`. The `forge test` and pipeline lines were run again later that evening, with the three tests of
+`SelfTrade.t.sol` that reproduce the known hole ([`SECURITY.md`](../SECURITY.md)).
 
 ```
 $ forge test
 Ran 7 tests for test/hook/Skill.t.sol:SkillTest
-Ran 22 test suites in 27.90s (49.18s CPU time): 134 tests passed, 0 failed, 1 skipped (135 total tests)
+Ran 3 tests for test/hook/SelfTrade.t.sol:SelfTradeTest
+Ran 23 test suites in 28.32s (47.99s CPU time): 137 tests passed, 0 failed, 1 skipped (138 total tests)
 $ python3 -m unittest discover -s pipeline/tests -t .
-Ran 46 tests in 1.440s
+Ran 46 tests in 1.420s
 OK
 $ make validate | tail -1
 VALID
