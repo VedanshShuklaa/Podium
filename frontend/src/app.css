@@ -334,14 +334,17 @@ main {
 }
 .pod {
   position: relative;
-  height: 330px;
+  height: 318px;
   margin: 20px -6px 0; /* steps sit 6px inside their quarter: this puts the outer two on the card's text edges */
 }
+/* Height is data: the block is cut down from the top by --cut, and its number and its curator move with the cut */
 .step {
   position: absolute;
   bottom: 0;
   width: calc(25% - 12px);
-  border-radius: 20px 20px 8px 8px;
+  height: 192px;
+  clip-path: inset(var(--cut) 0 0 0 round 20px 20px 8px 8px);
+  transition: clip-path 760ms var(--eio);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -350,10 +353,19 @@ main {
   font-size: 40px;
   line-height: 1;
 }
-.step-last {
+.step > span {
+  transform: translateY(var(--cut));
+  transition: transform 760ms var(--eio);
+}
+.step-low {
   font-size: 14px;
   padding-top: 7px;
   font-weight: 700;
+}
+.floor {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink2);
 }
 .small-only {
   display: none;
@@ -376,6 +388,8 @@ main {
   line-height: 1.2;
 }
 .who-rec {
+  padding: 0 8px;
+  border-radius: 999px;
   font-size: 15px;
   font-weight: 700;
 }
@@ -1046,6 +1060,9 @@ main {
   margin: 0;
   color: var(--ink2);
 }
+.wait + .pod {
+  margin-top: 67px; /* the floor of the blocks is where it will be */
+}
 .wait-step {
   background: var(--s2);
 }
@@ -1150,7 +1167,10 @@ main {
     font-size: 28px;
   }
   .pod {
-    height: 280px;
+    height: 306px;
+  }
+  .wait + .pod {
+    margin-top: 106px;
   }
   .step {
     font-size: 28px;
@@ -1161,7 +1181,7 @@ main {
   .small-only {
     display: inline;
   }
-  .step-last {
+  .step-low {
     font-size: 14px;
   }
   .av {
@@ -1183,6 +1203,8 @@ main {
     scroll-behavior: auto;
   }
   .who,
+  .step,
+  .step > span,
   .seg,
   .trow,
   .track span,

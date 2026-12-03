@@ -6,7 +6,7 @@ import { useVault, useWallet } from "./chain/vault";
 import { CuratePage } from "./Curate";
 import { ReplayPage } from "./replay/Replay";
 import { Mark, NetIcon, Spinner, Wordmark, shortAddr } from "./ui";
-import { STEP_H, VaultPage, type Live } from "./Vault";
+import { VaultPage, block, type Live } from "./Vault";
 
 type Route = "vault" | "curate" | "replay";
 
@@ -52,9 +52,9 @@ function Loading({ route }: { route: Route }) {
             Reading the vault from Unichain Sepolia
           </p>
           {vault && (
-            <div className="pod" style={{ marginTop: 92 }} aria-hidden="true">
-              {STEP_H.map((h, col) => (
-                <div key={col} className="step wait-step" style={{ left: `calc(${col * 25}% + 6px)`, height: h }} />
+            <div className="pod" aria-hidden="true">
+              {[120, 150, 28, 28].map((h, col) => (
+                <div key={col} className="step wait-step" style={block(col, h)} />
               ))}
             </div>
           )}

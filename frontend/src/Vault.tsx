@@ -99,13 +99,21 @@ export function VaultPage({ live }: { live: Live }) {
 // ------------------------------------------------------------------ hero
 
 const COL: Record<number, number> = { 1: 1, 2: 0, 3: 2, 4: 3 };
-export const STEP_H = [120, 168, 88, 28];
+const TALLEST = 192;
+const STUB = 28;
+/** The podium's floor is the demotion line and passive always stands 120px above it, so a curator's block shows how far it is
+ *  from being fired and whether it stands above or below the benchmark. */
+const blockHeight = (s: SleeveView | undefined, demoteAt: number) =>
+  !s || isOut(s) ? STUB : Math.min(TALLEST, Math.max(STUB, 120 * (1 + s.record / demoteAt)));
+/** Every block is TALLEST high and cut down to its height from the top, so a change of height can animate without layout. */
+export const block = (col: number, height: number) =>
+  ({ left: `calc(${col * 25}% + 6px)`, "--cut": `${TALLEST - height}px` }) as CSSProperties;
 /** The four blocks, left to right. A sleeve that is out of the race stands on a grey one. */
 const STEPS = [
   { rank: 2, bg: "#F9CFE3", fg: "#A80F5B" },
   { rank: 1, bg: "#E0157A", fg: "#FFFFFF" },
   { rank: 3, bg: "#FDE6F1", fg: "#A80F5B" },
-  { rank: 4, bg: "#EFEFF3", fg: "#5D5D6B" },
+  { rank: 4, bg: "#FDEBF4", fg: "#A80F5B" },
 ];
 
 function finding(s: Snapshot): string {
@@ -134,6 +142,9 @@ function Hero({ live }: { live: Live }) {
   const top4 = snap.sleeves.slice(0, 4);
   const rankSig = useMemo(() => new Map(snap.sleeves.map((x, i) => [x.id, String(i)])), [snap.sleeves]);
   const hop = useBlink(rankSig, 800);
+  const recSig = useMemo(() => new Map(snap.sleeves.map((x) => [x.id, pc(x.record)])), [snap.sleeves]);
+  const scored = useBlink(recSig, 1800);
+  const demoteAt = snap.config.demoteThreshold;
 
   const due = snap.epochStart + snap.config.epochLength;
   const left = due - now;
@@ -175,20 +186,24 @@ function Hero({ live }: { live: Live }) {
       <div className="pod" role="img" aria-label={"Standings: " + top4.map((s, i) => `${i + 1} ${s.name}`).join(", ")}>
         {STEPS.map((st, col) => {
           const s = top4[st.rank - 1];
-          const out = !!s && isOut(s);
+          const out = !s || isOut(s);
+          const h = blockHeight(s, demoteAt);
+          const tall = h >= 60; // room for the number
           return (
             <div
               key={st.rank}
-              className={"step" + (st.rank === 4 ? " step-last" : "")}
-              style={{ left: `calc(${col * 25}% + 6px)`, height: STEP_H[col], background: out ? "#EFEFF3" : st.bg, color: out ? "#5D5D6B" : st.fg }}
+              className={"step" + (tall ? "" : " step-low")}
+              style={{ ...block(col, h), background: out ? "#EFEFF3" : st.bg, color: out ? "#5D5D6B" : st.fg }}
             >
-              {st.rank < 4 ? (
-                st.rank
+              {tall ? (
+                <span>{st.rank}</span>
               ) : (
-                <>
-                  <span className="wide-only">{out ? "Out of the race" : s ? "Demotion watch" : ""}</span>
-                  <span className="small-only">{s ? 4 : ""}</span>
-                </>
+                s && (
+                  <span>
+                    <span className="wide-only">{out ? "Out of the race" : "Demotion watch"}</span>
+                    <span className="small-only">{st.rank}</span>
+                  </span>
+                )
               )}
             </div>
           );
@@ -197,16 +212,27 @@ function Hero({ live }: { live: Live }) {
           const col = COL[i + 1];
           const out = isOut(s);
           return (
-            <div key={s.id} className={"who" + (hop.has(s.id) ? " hop" : "")} style={{ transform: `translate(${col * 100}%, -${STEP_H[col]}px)` }}>
+            <div
+              key={s.id}
+              className={"who" + (hop.has(s.id) ? " hop" : "")}
+              style={{ transform: `translate(${col * 100}%, -${blockHeight(s, demoteAt)}px)` }}
+            >
               <Avatar id={s.id} name={s.name} />
               <div className="who-name">{s.name}</div>
-              <div className={"who-rec " + (s.kind === "passive" ? "muted" : out ? "neg" : s.record > 0 ? "pos" : "")}>
+              <div
+                className={
+                  "who-rec " +
+                  (s.status === Status.Demoted ? "neg" : out || s.kind === "passive" ? "muted" : s.record > 0 ? "pos" : "") +
+                  (scored.has(s.id) ? " flash" : "")
+                }
+              >
                 {s.kind === "passive" ? "Benchmark" : s.status === Status.Demoted ? "Demoted" : s.status === Status.Exited ? "Exited" : pc(s.record)}
               </div>
             </div>
           );
         })}
       </div>
+      <p className="floor">The floor is demotion: {pc(-demoteAt, 0)} against passive.</p>
 
       <div className="cap-head">
         <span className="cap-text">
