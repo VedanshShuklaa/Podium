@@ -222,3 +222,49 @@ frozen runs did not change; the harness edit that adds `STAKE_BPS` and `ENTRY_PR
 - Reading: the main cause of the frozen design's gap was the stake, as the arithmetic said. A smaller entry weight also
   brings the vault closer to passive simply because it holds more passive, and it would be slower to reward a good
   curator. Neither setting is in the live deployment, whose config is immutable.
+
+## 2026-12-03 — registration: two more markets (written before any of these runs)
+
+Written at 2026-12-03T11:29Z. Every run so far uses one pool, and the two settings of the follow-up above were chosen after seeing
+the windows they were tested on. This is the same design on prices nobody has run it on.
+
+**Markets.** A sample of 720 recent mainnet blocks listed the 22 busiest Uniswap v4 pools. These are the ones with the fee
+(500) and tick spacing (10) of every other run and no hook, apart from ETH/USDC itself and ETH/USDT, whose price is the
+same as ETH/USDC's:
+
+- ETH/WBTC, `0x599326d9cd5e1ea0893305c87d5ec3199e7f05e94d72159f35dea381479a615e`, initialised in block 21,768,516;
+- WBTC/USDC, `0x3ea74c37fbb79dfcd6d760870f0f4e00cf4c3960b3259d0d43f211c0547394c1`, initialised in block 21,790,843.
+
+**Seen before writing this.** The number of swaps, the active liquidity and the price at one block, in samples from six of
+the windows: between about 1,700 and 35,000 swaps a month, few and thin in the earliest windows. No return of any kind.
+
+**Windows.** The 20 windows of the study, plus the blocks of the headline month (26,198,000 to 26,413,999): 21 per market.
+
+**Runs, per window.** The frozen curators at their frozen widths (dataset A's), the frozen mandate and settings:
+
+| Run | Curators | Difference from `full` |
+|---|---|---|
+| `three` | 3 | none |
+| `three-entry5` | 3 | a new curator starts at 5.1% of the vault instead of 14.3% |
+| `three-stake3` | 3 | a 3% stake instead of 1% |
+| `five-solo` | 5 | no learning, no demotion: what a depositor who picked one curator and stayed would have got |
+
+**Questions, in this order,** each per market and over both, against the standalone full-range LP of §10.5: windows won,
+mean, median and worst difference.
+
+1. Does `three-entry5` hold up outside the windows that suggested it?
+2. Does `three-stake3`?
+3. Protection: how many curator-windows (the first three curators of `five-solo`, and again without the reckless one) end
+   more than 10 and more than 5 points behind, against how many windows of the vault (`three` and `three-entry5`)?
+4. The frozen design itself, `three`.
+
+**Predictions.** `three-entry5` within 0.5 points of passive on average and never more than 3 behind; `three` behind by less
+than the 1.92 points of the ETH/USDC study, because these prices moved less and the gap there grew with the size of the
+move (found after the fact); no window of the vault more than 10 points behind. A mean below −1 point or a window below −5
+for `three-entry5` counts against the setting.
+
+**Seeds.** 20,000 USDC and 0.2 WBTC. They are larger than the 2,000 USDC of the other runs because WBTC has 8 decimals and
+the checks compare to one part in a million. Rule (a) of the study applies: if the vault exceeds 10% of the real pool's
+liquidity at any row, the seed is halved for every run of that window, here at most four times; a window that still fails
+is named and left out. Rules (b) and (c) apply unchanged, and so does publishing: every window, whatever it shows. These
+windows are reported beside the 20 of the study and never added to its counts.
