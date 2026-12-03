@@ -81,4 +81,14 @@ contract SettleLogicTest is Test {
         assertFalse(o.scored[1]);
         assertEq(o.rows[1].score, 0);
     }
+
+    function test_aRecordOfExactlyTheThresholdIsDemoted() public pure {
+        // Growing like passive leaves a few units of rounding in the excess: start that far from the line to land on it.
+        int256 x = SettleLogic.run(rows(1.01e18, 0, IPodium.Status.Active), params()).excess[1];
+        SettleLogic.Out memory o = SettleLogic.run(rows(1.01e18, -0.1e18 - x, IPodium.Status.Active), params());
+        assertEq(o.rows[1].record, -0.1e18);
+        assertEq(uint8(o.rows[1].status), uint8(IPodium.Status.Demoted));
+        o = SettleLogic.run(rows(1.01e18, -0.1e18 - x + 1, IPodium.Status.Active), params());
+        assertEq(uint8(o.rows[1].status), uint8(IPodium.Status.Active));
+    }
 }

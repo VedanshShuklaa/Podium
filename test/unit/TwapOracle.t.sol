@@ -100,4 +100,22 @@ contract TwapOracleTest is Test {
         assertGe(tw, lo);
         assertLe(tw, hi);
     }
+
+    /// With a touch every half window, nothing older than one window survives, whatever the phase of the checkpoints.
+    function test_checkpointsRotateEveryHalfWindow() public {
+        for (uint256 phase; phase < 2; ++phase) {
+            OracleHarness h = new OracleHarness(1800);
+            h.init(-198_000);
+            for (uint256 i; i < 5 + phase; ++i) {
+                vm.warp(block.timestamp + 900);
+                h.swapTo(-198_000);
+            }
+            h.swapTo(-190_000);
+            for (uint256 i; i < 2; ++i) {
+                vm.warp(block.timestamp + 900);
+                h.touch();
+                assertEq(h.twap(), -190_000);
+            }
+        }
+    }
 }

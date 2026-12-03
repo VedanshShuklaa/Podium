@@ -142,9 +142,14 @@ contract PodiumInvariants is PodiumTestBase {
         assertLe(tw, hi);
     }
 
-    function afterInvariant() external view {
-        // a run that never got past the gates would prove little
+    function afterInvariant() external {
         assertGt(h.calls(), 0);
+        // A run that never settled would prove little, and now and then 100 random calls never pick settle(). So a keeper
+        // finishes such a run: whatever the calls did, the vault must be settleable within a few tries.
+        for (uint256 i; i < 4 && h.settlements() == 0; ++i) {
+            h.settle();
+        }
         assertGt(h.settlements(), 0, "no settlement reached");
+        invariant_noRecordedViolation();
     }
 }

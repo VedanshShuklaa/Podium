@@ -61,4 +61,11 @@ contract MandateTest is Test {
         // misaligned AND too narrow AND far away: code 1
         assertEq(Mandate.check(-100005, -100000, rules(), state(-198700, -198700, 0), true), 1);
     }
+
+    function test_rangesExactlyAtTheLimitsPass() public view {
+        // Centred exactly 1,000 ticks from the average, then shifted exactly 1,500 from where the epoch started.
+        assertEq(Mandate.check(-197_800, -197_600, rules(), state(-198_700, -198_700, 0), true), 0);
+        assertEq(Mandate.check(-197_300, -197_100, rules(), state(-197_200, -198_700, 0), true), 0);
+        assertEq(Mandate.check(-197_290, -197_090, rules(), state(-197_200, -198_700, 0), true), 4);
+    }
 }
