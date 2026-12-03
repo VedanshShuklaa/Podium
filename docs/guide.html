@@ -1205,7 +1205,7 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
 
   <section class="ch" id="c18" data-toc="Tests and checks">
     <h3><span class="n">18</span><span class="ttl">Tests and independent checks</span></h3>
-    <p>There are <b>146 tests</b>: 119 for the contracts and 27 for the data tools. We ran them again on 3 December 2026. 145 passed, and the remaining one is the full-month replay, which runs separately. GitHub repeats the whole set on every push.</p>
+    <p>There are <b>167 tests</b>: 126 for the contracts and 41 for the tools. We ran them again on 3 December 2026. 166 passed, and the remaining one is the full-month replay, which runs separately. GitHub repeats the whole set on every push.</p>
     <p>The strongest ones are <dfn>invariants</dfn>: statements that must be true at all times. The computer plays three depositors, three curators, a trader and a settlement <a class="g" href="#g-keeper">keeper</a> doing random things in random order, and checks the statements after every step. The deepest run made 153,600 random calls for each one with no failure.</p>
     <details class="code" open><summary>The twelve invariants in plain words</summary><div>
       <ol class="small">
@@ -1223,6 +1223,7 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
         <li>The average price lies between the lowest and highest price seen in its window.</li>
       </ol>
     </div></details>
+    <p><b>We tested the tests too.</b> A script makes a copy of the code, puts one small bug in it (a missing check, a number rounded the wrong way) and runs every test. If nothing fails, the tests have a hole. The first run caught 38 of 46 bugs. Seven misses were real holes and got a new test each. The eighth bug couldn’t change anything, so it was dropped. Now all 45 are caught. None of this was a bug in Podium itself.</p>
     <p>Independent checks, mostly written in Python, go over the published runs:</p>
     <ul>
       <li>The weights at every settlement were recomputed with 60-digit arithmetic. They differ by at most 3 units in the 18th decimal place.</li>
@@ -1256,13 +1257,13 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
     <p>The website is at <a href="https://vedanshshuklaa.github.io/Podium/">vedanshshuklaa.github.io/Podium</a>. The contracts are on Unichain Sepolia, the test version of Unichain, deployed on 27 November 2026. The coins are called <b>mWETH</b> and <b>mUSDC</b>. They are stand-ins that anyone can create for free, and they are worth nothing.</p>
     <div class="stage">
       <h4 style="margin:0 0 4px">State of the live vault</h4>
-      <p class="cap" style="margin:0 0 16px">Read from the chain on 2 December 2026 at 15:29 UTC. It changes as soon as somebody uses it.</p>
+      <p class="cap" style="margin:0 0 16px">Read from the chain at block 69,400,984, on 2 December 2026 at 23:16 UTC. Our <a class="g" href="#g-keeper">keeper</a> is running, so it changes every two minutes.</p>
       <dl class="tiles two">
-        <div class="tile"><dt>Clock</dt><dd>Epoch 172, overdue</dd><dd class="s">Open since 30 November, 16:06 UTC, because the keeper script is switched off. Anyone can press Settle. A simulated call went through.</dd></div>
-        <div class="tile"><dt>Worth</dt><dd>$1,762.06</dd><dd class="s">−13.71% since launch, passive −10.53%. All in test coins.</dd></div>
-        <div class="tile"><dt>Price in the demo pool</dt><dd>$1,907.67</dd><dd class="s">Standing still until somebody trades.</dd></div>
+        <div class="tile"><dt>Clock</dt><dd>Epoch 196, on time</dd><dd class="s">A new epoch starts every two minutes while the keeper runs. If it stops, anyone can press Settle.</dd></div>
+        <div class="tile"><dt>Worth</dt><dd>$1,769.69</dd><dd class="s">−13.34% since launch, passive −10.06%. All in test coins.</dd></div>
+        <div class="tile"><dt>Price in the demo pool</dt><dd>$1,920.12</dd><dd class="s">The keeper moves it every 20 seconds.</dd></div>
         <div class="tile"><dt>Passive</dt><dd>81.2% of the vault</dd><dd class="s">Full range, always earning when there are swaps.</dd></div>
-        <div class="tile"><dt>Set and forget</dt><dd>18.8%, record −2.96%</dd><dd class="s">Out of range: it covers $2,206 to $2,492.</dd></div>
+        <div class="tile"><dt>Set and forget</dt><dd>18.8%, record −2.66%</dd><dd class="s">Out of range: it covers $2,206 to $2,492.</dd></div>
         <div class="tile"><dt>Steady and Reckless</dt><dd>Demoted</dd><dd class="s">At −10.18% and −19.83%. Half their stakes are burned.</dd></div>
         <div class="tile"><dt>Curator slots</dt><dd>2 of 5 open</dd><dd class="s">Sleeves 4 and 5.</dd></div>
         <div class="tile"><dt>Outside deposits</dt><dd>None yet</dd><dd class="s">The share count is fully explained by our own seed, stakes, burns and curator pay.</dd></div>
@@ -1294,7 +1295,7 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
           <tr><th scope="row">InitSeedHelper</th><td data-l="What it is">Created and funded the pool in one transaction</td><td data-l="Address"><code>0x402bD8c5168bD06e1a40334f4F39A53b449Ae1f9</code></td></tr>
           <tr><th scope="row">PoolManager</th><td data-l="What it is">Uniswap’s own, not ours</td><td data-l="Address"><code>0x00B036B58a818B1BC34d502D3fE730Db729e62AC</code></td></tr>
         </tbody></table></div>
-      <p>Every deployment transaction is listed in <code>DEPLOYMENTS.md</code>.</p>
+      <p>Every deployment transaction is listed in <code>DEPLOYMENTS.md</code>. The source of our 11 contracts is verified on <a href="https://repo.sourcify.dev/1301/0x639d3D988c89c2854544cc9707897A7154201860">Sourcify</a> and <a href="https://unichain-sepolia.blockscout.com/address/0x639d3D988c89c2854544cc9707897A7154201860?tab=contract">Blockscout</a>. That means anyone can read the exact code that is running.</p>
     </div></details>
   </section>
 
@@ -1389,7 +1390,7 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
       <li><b>Every 2 minutes</b> it calls <code>settle()</code>.</li>
       <li><b>With <code>--loop</code></b> it plays the tape backwards when it reaches the end, then forwards again. The price stays continuous and the demo never stops.</li>
     </ul>
-    <p>The first full pass finished on 28 November: 170 settlements and 4,945 transactions without one failing. It was used briefly again on 30 November and has been off since. <b>With the keeper off, the website still works</b>: you can deposit, withdraw, register and settle. Only the price stands still.</p>
+    <p>The first full pass finished on 28 November: 170 settlements and 4,945 transactions without one failing. It was used briefly again on 30 November. Since 3 December a slower and cheaper version runs in the background: the tape plays 12 times faster than real time and not 120, so a two-minute epoch carries about 24 minutes of price history. <b>With the keeper off, the website still works</b>: you can deposit, withdraw, register and settle. Only the price stands still.</p>
   </section>
 
   <section class="ch" id="c22" data-toc="Run it yourself">
@@ -1400,7 +1401,11 @@ footer { margin-top: 128px; color: var(--ink2); font-size: 15px; }
     <h4>Make the live demo move</h4>
     <pre class="cmd"><code>set -a; source .env; set +a
 python3 scripts/keeper-live.py --loop     <span class="c"># Ctrl+C to stop, run again to resume</span></code></pre>
-    <p>It uses the deployer’s key from <code>.env</code> and costs about 0.0004 test ETH an hour. The account held 0.0053 on 2 December, which is roughly 13 hours. Use a <b>different</b> account in your browser wallet, because the <a class="g" href="#g-keeper">keeper</a> counts its own transactions and a second sender would confuse it.</p>
+    <p>That is the fast version, the one to film with. It costs about 0.0004 test ETH an hour. To keep the site moving for visitors there is a cheap version that runs in the background for about 0.00008 an hour:</p>
+    <pre class="cmd"><code>make keeper-start     <span class="c"># Linux with systemd; a reboot stops it</span>
+make keeper-log
+make keeper-stop      <span class="c"># always before starting the fast one</span></code></pre>
+    <p>Both use the deployer’s key from <code>.env</code>. The account held 0.0053 test ETH on 2 December, which is about 64 hours of the cheap version or 13 of the fast one. Use a <b>different</b> account in your browser wallet, because the <a class="g" href="#g-keeper">keeper</a> counts its own transactions and a second sender would confuse it.</p>
     <h4>Rehearse on a private copy that costs nothing</h4>
     <pre class="cmd"><code>anvil --fork-url https://sepolia.unichain.org --port 8545 --block-time 1
 cd frontend &amp;&amp; VITE_RPC_URL=http://127.0.0.1:8545 pnpm dev --port 5174</code></pre>
@@ -1409,11 +1414,17 @@ cd frontend &amp;&amp; VITE_RPC_URL=http://127.0.0.1:8545 pnpm dev --port 5174</
     <pre class="cmd"><code>forge test                                <span class="c"># about 25 seconds</span>
 make replay RUN=full                      <span class="c"># the whole month through the hook, about 30 seconds</span>
 make reference RUN=full &amp;&amp; make report RUN=full
-python3 scripts/check-local.py            <span class="c"># deploys everything to a throwaway chain and checks it</span></code></pre>
+python3 scripts/check-local.py            <span class="c"># deploys everything to a throwaway chain and checks it</span>
+make mutation                             <span class="c"># plants 45 small bugs, about 6 minutes</span></code></pre>
     <p>All of it works offline, from files in the repository.</p>
+    <h4>Check the live chain</h4>
+    <pre class="cmd"><code>make verify-live                          <span class="c"># the code, and the last 200 settlements</span>
+make explain                              <span class="c"># the newest settlement in plain words</span>
+make explain E=125 RUN_ID=full            <span class="c"># the one in the test month that fired Reckless</span></code></pre>
+    <p>The first two read the public test network directly and need no help from our website. <code>verify-live</code> also builds the contracts from the repository and compares the result with the code on the chain. On 3 December its full version (<code>ARGS=--all</code>) covered 172 settlements, 417 <a class="g" href="#g-sleeve">sleeve</a> updates, 2 firings and 93 fee payments. All of them followed the rules, and the weights differed from our own calculation by at most 3 units in the 18th decimal place.</p>
     <h4>Before you record or present</h4>
     <ul>
-      <li>Start the keeper five minutes early. Its terminal should print a “settled <a class="g" href="#g-epoch">epoch</a>” line every two minutes.</li>
+      <li>Run <code>make keeper-stop</code>, then start the fast keeper five minutes early. Its terminal should print a “settled <a class="g" href="#g-epoch">epoch</a>” line every two minutes.</li>
       <li>The vault page should count down to the next settlement and not say “settlement due”.</li>
       <li>Your wallet is on Unichain Sepolia, has a little test ETH, and isn’t the deployer account.</li>
       <li>After a deposit, wait one block (about a second) before withdrawing.</li>
@@ -1438,8 +1449,8 @@ python3 scripts/check-local.py            <span class="c"># deploys everything t
           <tr><th scope="row"><code>src/libraries/</code></th><td data-l="What is in it"><code>SettleLogic</code> (score, pay, demote, targets), <code>SleeveOps</code> (positions and moving coins), <code>WeightMath</code> (chapter 12), <code>TwapOracle</code> (chapter 14), <code>Mandate</code> (the five rules), <code>SleeveMath</code> (valuing a position)</td></tr>
           <tr><th scope="row"><code>src/PodiumLens.sol</code></th><td data-l="What is in it">Read-only answers for the website, the bots and the tests. The hook never relies on it.</td></tr>
           <tr><th scope="row"><code>src/demo/</code></th><td data-l="What is in it">Test coins, the replay router, the create-and-fund helper and the curator bots (three live ones, plus Cautious and Adaptive for the study)</td></tr>
-          <tr><th scope="row"><code>script/</code>, <code>scripts/</code></th><td data-l="What is in it">Deployment, the live keeper, the local demo and the local check</td></tr>
-          <tr><th scope="row"><code>test/</code></th><td data-l="What is in it">Unit tests, scenarios, invariants and the replay</td></tr>
+          <tr><th scope="row"><code>script/</code>, <code>scripts/</code></th><td data-l="What is in it">Deployment, the live keeper, the local demo and the local check, and <code>podium.py</code>, which checks the live chain and explains a settlement</td></tr>
+          <tr><th scope="row"><code>test/</code></th><td data-l="What is in it">Unit tests, scenarios, invariants, the replay and the planted bugs</td></tr>
           <tr><th scope="row"><code>pipeline/</code>, <code>sim/</code></th><td data-l="What is in it">Data download and reports, and the independent checks, in Python</td></tr>
           <tr><th scope="row"><code>data/</code></th><td data-l="What is in it">The tape, files derived from it, and every published result</td></tr>
           <tr><th scope="row"><code>frontend/</code></th><td data-l="What is in it">The website: React and viem, with no backend</td></tr>
@@ -1550,7 +1561,7 @@ python3 scripts/check-local.py            <span class="c"># deploys everything t
       <div><h4>Why not move money faster?</h4><p>We tried six speeds on the headline month. Faster was worse, because the curators led for three weeks and then all lost together. A slow rate also comes with a stronger worst-case promise. The 20-window study shows the other side: at this speed learning adds almost nothing (0.05 points per window). Firing does most of the work.</p></div>
       <div><h4>Who pays the curators?</h4><p>Every POD holder, a tiny bit, because pay is created as new shares. It happens only when a curator’s record reaches a new best above zero.</p></div>
       <div><h4>Can the developer change the rules later?</h4><p>No. There is no admin key, no pause and no upgrade. The other side of that coin is that a bug can’t be patched in place. A new version would be a new contract that people choose to move to.</p></div>
-      <div><h4>Is it safe? Is it audited?</h4><p>It is unaudited hackathon code on a test network. It has 146 tests and deep random testing. It has not had a professional audit. Nobody should put real money into it.</p></div>
+      <div><h4>Is it safe? Is it audited?</h4><p>It is unaudited hackathon code on a test network. It has 167 tests and deep random testing. We also tested the tests by planting small bugs (chapter 18). It has not had a professional audit. Nobody should put real money into it. <code>SECURITY.md</code> in the repository lists the threats we thought of, what stops each one, and what is still open.</p></div>
       <div><h4>Does it protect me if ETH crashes?</h4><p>No. You hold a mix of ETH and dollars in a pool, so you lose when ETH falls, like any LP.</p></div>
       <div><h4>Why may only the hook put money in the pool?</h4><p>So scores can’t be distorted from outside. The cost is that the pool is only as deep as the vault. Whether traders would choose it over bigger pools in real life is something the test doesn’t measure.</p></div>
       <div><h4>Did you tune the settings until it looked good?</h4><p>The result itself suggests not. The settings are the ones in the original design document. They were frozen on 20 November, before the holdout, the headline and the fresh run. After the freeze a review found a real bug (a curator could retire to dodge a loss). It was fixed and every run was made again. All results were identical except for slightly higher gas.</p></div>
@@ -1651,7 +1662,7 @@ python3 scripts/check-local.py            <span class="c"># deploys everything t
 </section>
 
 <footer>
-  <p>Written on 2 December 2026 from the code, the tests, the committed results and the live chain. Figures come from the repository’s result files unless the text says they were calculated for this guide. Podium is unaudited hackathon code, and the tokens on the demo are worthless by design.</p>
+  <p>Written on 2 December 2026 and updated on 3 December, from the code, the tests, the committed results and the live chain. Figures come from the repository’s result files unless the text says they were calculated for this guide. Podium is unaudited hackathon code, and the tokens on the demo are worthless by design.</p>
   <p><a href="https://github.com/VedanshShuklaa/Podium">Repository</a> · <a href="https://vedanshshuklaa.github.io/Podium/">Live app</a> · <a href="#top">Back to the top</a></p>
 </footer>
 </main>

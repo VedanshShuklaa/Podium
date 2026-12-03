@@ -214,5 +214,37 @@
     }
   }
 
+  // ------------------------------------------------------------ the 20-window study: points against a plain passive LP
+  for (const box of document.querySelectorAll(".studychart")) {
+    const ws = window.STUDY.windows;
+    const [W, H, L, R, T, B] = [1124, 560, 74, 10, 16, 56];
+    const rel = ws.map((w) => [w.vault, w.average, w.worst, w.best].map((v) => (v - w.passive) * 100));
+    const top = Math.ceil(Math.max(0, ...rel.map((r) => r[3])) / 10) * 10;
+    const bottom = Math.floor(Math.min(0, ...rel.map((r) => r[2])) / 10) * 10;
+    const x = (i) => L + ((W - L - R) * (i + 0.5)) / ws.length;
+    const y = (p) => T + ((H - T - B) * (top - p)) / (top - bottom);
+    const month = new Intl.DateTimeFormat("en-GB", { month: "short", year: "2-digit", timeZone: "UTC" });
+    let out = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;font-size:21px;fill:var(--ink2)">`;
+    for (let p = top; p >= bottom; p -= 10) {
+      out += `<line x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}" stroke="${p ? "#e4e4ea" : "#131318"}" stroke-width="${p ? 1 : 2.5}"/>`;
+      out += `<text x="${L - 14}" y="${y(p) + 7}" text-anchor="end">${p === 0 ? "0" : (p > 0 ? "+" : "−") + Math.abs(p)}</text>`;
+    }
+    ws.forEach((w, i) => {
+      const [v, a, lo, hi] = rel[i];
+      out += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(hi)}" y2="${y(lo)}" stroke="#c9c9d3" stroke-width="4"/>`;
+      out += `<circle cx="${x(i)}" cy="${y(a)}" r="9" fill="#fff" stroke="#5d5d6b" stroke-width="4"/>`;
+      out += `<circle cx="${x(i)}" cy="${y(v)}" r="11" fill="#e0157a" stroke="#fff" stroke-width="4"/>`;
+      if (i % 3 === 0) out += `<text x="${x(i)}" y="${H - 12}" text-anchor="middle">${month.format(new Date(w.from * 1000))}</text>`;
+    });
+    box.innerHTML = out + "</svg>";
+  }
+  // <span data-study="vs_passive.mean" data-as="points">: a figure from window.STUDY by its path.
+  const AS = { count: (v) => String(v), millions: (v) => (v / 1e6).toFixed(1), points: (v) => Math.abs(v * 100).toFixed(1),
+    points2: (v) => Math.abs(v * 100).toFixed(2) };
+  for (const node of document.querySelectorAll("[data-study]")) {
+    const v = node.dataset.study.split(".").reduce((o, k) => o[k], window.STUDY);
+    node.textContent = AS[node.dataset.as || "count"](v);
+  }
+
   document.documentElement.dataset.drawn = "true";
 })();

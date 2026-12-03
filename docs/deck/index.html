@@ -330,7 +330,7 @@ b { font-weight: 700; }
     <li><b>Passive</b> matches an independent model every epoch, within 1e-6.</li>
     <li><b>Conservation:</b> settlement changes each token’s total by at most a few raw units.</li>
     <li><b>Fee growth</b> after the whole tape matches the closed form.</li>
-    <li><b>129 tests</b>, invariants I1 to I12 under a six-actor handler, and a deep run of 512 × 300.</li>
+    <li><b>167 tests</b>, invariants I1 to I12, a deep run of 512 × 300. Planting bugs found 7 gaps in the tests; now all 45 are caught.</li>
   </ul>
   <div class="code abs" style="left:1040px;top:300px;width:784px">
 <pre>git clone --recurse-submodules \
@@ -345,7 +345,21 @@ make report RUN=full</pre>
   <div class="tape" data-at="1794672000" data-label="Nov 14: every figure reproducible"></div>
 </section>
 
-<!-- 13. What is real. -->
+<!-- 13. The 20 months before. Figures come from window.STUDY. -->
+<section class="slide">
+  <h2 class="abs" style="left:96px;top:96px;width:1500px">Then we ran the 20 months before.</h2>
+  <p class="lead abs" style="left:96px;top:300px;width:530px"><span data-study="swaps" data-as="millions"></span> million more real swaps, in 20 windows of 30 days, through the same frozen hook. The plan was written down before the first run.</p>
+  <ul class="checks abs" style="left:96px;top:540px;width:530px">
+    <li>The vault beat the average curator in <b><span data-study="vs_average.wins"></span> of 20</b>, and in <span data-study="vs_average_without_reckless.wins"></span> without the reckless one.</li>
+    <li>It beat a plain passive LP in <b><span data-study="vs_passive.wins"></span> of 20</b>, and was <span data-study="vs_passive.mean" data-as="points"></span> points behind on average.</li>
+    <li>On the same windows, a stake that covers the damage cuts that gap to <span data-study="follow.three-stake3.mean" data-as="points2"></span>, and a smaller start to <span data-study="follow.three-entry5.mean" data-as="points2"></span>.</li>
+  </ul>
+  <div class="studychart abs" style="left:700px;top:296px;width:1124px"></div>
+  <p class="cap abs" style="left:774px;top:872px;width:1040px">Points against a standalone full-range LP (the dark line). Pink: the vault. Hollow: the average of the three curators. Grey: best to worst curator.</p>
+  <div class="tape" data-at="1792068371" data-label="Oct 15: the 20 windows end where the tape begins"></div>
+</section>
+
+<!-- 14. What is real. -->
 <section class="slide">
   <h2 class="abs" style="left:96px;top:96px;width:1300px">What is real, and what is not.</h2>
   <div class="cols abs" style="left:96px;top:300px;width:1728px">
@@ -366,11 +380,11 @@ make report RUN=full</pre>
       <li>An audit</li>
     </ul></div>
   </div>
-  <p class="abs" style="left:96px;top:720px;width:1400px">Returns are those of a marginal LP in this market, not at scale; one pool, one month. There is no admin, no pause and no upgrade, so exits can never be blocked and a bug cannot be patched in place. Unaudited hackathon code.</p>
+  <p class="abs" style="left:96px;top:720px;width:1400px">Returns are those of a marginal LP in this market, not at scale; one pool. There is no admin, no pause and no upgrade, so exits can never be blocked and a bug cannot be patched in place. Unaudited hackathon code.</p>
   <div class="tape" data-at="1794672000" data-label="Nov 14: what the month can and cannot say"></div>
 </section>
 
-<!-- 14. Live. -->
+<!-- 15. Live. -->
 <section class="slide">
   <h2 class="abs" style="left:96px;top:96px;width:760px">Live on Unichain Sepolia. Try it.</h2>
   <p class="lead abs" style="left:96px;top:300px;width:720px">Deposit and withdraw, register a curator and run a sleeve inside the mandate, or replay the month. Epochs there are 120 seconds, and a keeper replays the tape so the board keeps moving.</p>

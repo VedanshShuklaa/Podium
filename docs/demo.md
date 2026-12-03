@@ -59,6 +59,14 @@ pass finished at about $1,851; the backward lap climbs back towards $2,355 over 
 0.0004 ETH an hour; the deployer had 0.0054 ETH on 2026-11-30. Progress is in the terminal; append
 `| tee -a cache/keeper-live.log` to keep a log.
 
+To keep the vault moving between takes, or for visitors, run the cheap mode in the background instead: `make keeper-start`
+(about 0.00008 ETH an hour, the tape at 12× speed, still a settlement every two minutes), `make keeper-log` and
+`make keeper-stop`. It needs Linux with systemd, and a reboot stops it. Stop it before a take and start the fast one above:
+two keepers would use the same nonces.
+
+After a settlement on camera, `python3 scripts/podium.py explain` says in words who beat passive, where capital moved and who
+was paid or fired.
+
 The keeper settles each epoch within a few seconds of it ending, so the **Settle epoch N** button on the vault page
 rarely shows while it runs. To film a settlement by hand, stop the keeper (Ctrl+C), wait for the countdown to reach
 zero, press the button, then start the keeper again.

@@ -41,6 +41,12 @@ Other transactions:
 Checked on-chain after deployment: `poolManager()` and `currency0()` return the addresses above, `totalSupply()` is
 `21226576260513` (seed plus 3 × stake), and `getConfig()` starts with `epochLength = 120` and `twapWindow = 20`.
 
+### Verified source
+
+All 11 contracts Podium deployed (every row above except the PoolManager) are verified on [Sourcify](https://repo.sourcify.dev/1301/0x639d3D988c89c2854544cc9707897A7154201860)
+and on [Blockscout](https://unichain-sepolia.blockscout.com/address/0x639d3D988c89c2854544cc9707897A7154201860?tab=contract)
+(2026-12-03). `python3 scripts/podium.py verify` compares their runtime code with this repository's build.
+
 ### Keeper
 
 `scripts/keeper-live.py` runs the time-compressed replay against this deployment: tape time runs 120 times faster

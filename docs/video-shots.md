@@ -1,9 +1,9 @@
 # Video shot list (owner records, own voice, at most 5 minutes)
 
 Set up first with [`demo.md`](demo.md): a funded wallet that is not the deployer, `pnpm dev` in `frontend/`, and
-`python3 scripts/keeper-live.py --loop` running for five minutes before the take so the vault is moving. Rehearse
-the curator part on a fork, or on the live chain: it has two curator slots left, and you free yours with **Retire**,
-three settlements, then **Withdraw stake**.
+`python3 scripts/keeper-live.py --loop` running for five minutes before the take so the vault is moving (if the cheap
+background keeper is on, run `make keeper-stop` first). Rehearse the curator part on a fork, or on the live chain: it
+has two curator slots left, and you free yours with **Retire**, three settlements, then **Withdraw stake**.
 
 | Time | Shot | What to show and say |
 |---|---|---|
