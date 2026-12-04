@@ -2,9 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1920">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Podium: a real month through the real hook (UHI11)</title>
 <style>
+/* Nine 16:9 slides in pitch order: the month, the problem, the solution, the architecture, the settlement, what is
+   different, the evidence, the build, the close. The real ETH price of the month runs along the foot of every slide,
+   inked up to that slide's moment. On screen it presents one slide at a time (arrow keys, space or click; F for full
+   screen; ?all shows every slide). Printed by export.sh, it is one 1920 x 1080 page per slide. */
 @font-face { font-family: "Rethink Sans"; src: url(fonts/RethinkSans-400.ttf) format("truetype"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Rethink Sans"; src: url(fonts/RethinkSans-500.ttf) format("truetype"); font-weight: 500; font-display: block; }
 @font-face { font-family: "Rethink Sans"; src: url(fonts/RethinkSans-600.ttf) format("truetype"); font-weight: 600; font-display: block; }
@@ -16,42 +20,41 @@
   --bg: #ffffff; --s1: #f7f7f9; --s2: #efeff3; --s3: #e4e4ea;
   --ink: #131318; --ink2: #5d5d6b;
   --pink: #e0157a; --pinkbg: #fdebf4; --pinkink: #a80f5b;
-  --neg: #b3261e; --pos: #0b7a45;
+  --neg: #b3261e; --negbg: #fbe9e7; --pos: #0b7a45;
+  --k: 1;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body {
   background: var(--s3); color: var(--ink);
   font-family: "Rethink Sans", sans-serif; font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-  font-variant-ligatures: no-contextual;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-variant-ligatures: no-contextual;
 }
-code { font-family: inherit; font-weight: 600; white-space: nowrap; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0, "dlig" 0; }
-::selection { background: var(--pink); color: #fff; }
-a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+code { font-family: inherit; font-weight: 700; white-space: nowrap; font-variant-ligatures: none; }
+a { color: inherit; text-decoration: none; }
+b { font-weight: 800; }
 
+/* ---------- the slide, its frame and its tape */
 .slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); margin: 0 auto 48px; break-after: page; }
-@media print { body { background: none; } .slide { margin: 0; } }
 .abs { position: absolute; }
-
-h1, h2 { font-weight: 800; letter-spacing: -0.035em; word-spacing: 0.04em; line-height: 0.93; text-wrap: balance; }
+.frame { position: absolute; inset: 92px 96px 196px; display: flex; flex-direction: column; }
+.eyebrow { font-size: 28px; font-weight: 800; color: var(--pink); letter-spacing: 0.02em; margin-bottom: 16px; }
+h1, h2 { font-weight: 800; letter-spacing: -0.035em; word-spacing: 0.04em; line-height: 0.95; text-wrap: balance; }
 h1 { font-size: 128px; }
-h2 { font-size: 88px; }
+h2 { font-size: 80px; max-width: 1600px; }
+.body { flex: 1; min-height: 0; margin-top: 48px; }
 .lead { font-size: 32px; line-height: 1.4; text-wrap: pretty; }
-p, li { font-size: 26px; line-height: 1.45; text-wrap: pretty; }
 .cap { font-size: 22px; line-height: 1.4; color: var(--ink2); }
-b { font-weight: 700; }
 
 /* The tape: every slide's foot, inked up to that slide's moment. */
 .tape { position: absolute; left: 96px; right: 96px; bottom: 36px; height: 124px; }
 .tape svg { position: absolute; inset: 0; }
 .tape-label { position: absolute; top: 0; font-size: 22px; white-space: nowrap; }
 
-/* Cover */
+/* ---------- 1 the month (cover) */
 .brand { display: flex; align-items: center; gap: 14px; font-size: 44px; font-weight: 800; letter-spacing: -0.035em; }
 .brand svg { width: 56px; height: 56px; }
-.pill { display: inline-flex; align-items: center; height: 72px; padding: 0 36px; border-radius: 36px; background: var(--pink); color: #fff; font-size: 28px; font-weight: 700; text-decoration: none; }
-.pill.quiet { background: var(--pinkbg); color: var(--pinkink); }
+.pill { display: inline-flex; align-items: center; height: 72px; padding: 0 36px; border-radius: 36px; background: var(--pink); color: #fff; font-size: 28px; font-weight: 700; }
 .tag { display: flex; align-items: flex-end; gap: 18px; font-size: 32px; font-weight: 700; line-height: 1.15; }
 .tag small { display: block; margin-top: 6px; font-size: 24px; font-weight: 500; color: var(--ink2); }
 .glyph { display: flex; align-items: flex-end; gap: 4px; flex: none; }
@@ -61,15 +64,23 @@ b { font-weight: 700; }
 .ring { flex: none; width: 40px; height: 40px; margin-bottom: 4px; border: 6px solid var(--neg); border-radius: 50%; }
 .bigtape svg { position: absolute; inset: 0; }
 
-/* Figures */
-.dots { display: grid; grid-template-columns: repeat(29, 20px); gap: 8px; }
-.dots i { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--s3); }
-.dots i.on { background: var(--ink); }
-.widths { display: grid; grid-template-columns: 150px 1fr; align-items: center; row-gap: 18px; }
-.widths dt { font-size: 26px; font-weight: 700; line-height: 1.15; }
-.widths dt span { display: block; font-size: 20px; font-weight: 500; color: var(--ink2); }
-.widths dd { height: 30px; border-radius: 15px; background: var(--ink); }
+/* ---------- 2 problem */
+.two { display: grid; grid-template-columns: 1fr 720px; gap: 110px; }
+.points { display: grid; gap: 40px; align-content: start; }
+.points p { font-size: 34px; line-height: 1.38; color: var(--ink2); }
+.points p b { color: var(--ink); }
+.points .src { display: block; font-size: 22px; margin-top: 8px; }
+.stat { background: var(--s1); border-radius: 36px; padding: 52px 60px; align-self: start; }
+.stat .big { font-size: 150px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; color: var(--neg); }
+.stat .what { font-size: 36px; line-height: 1.3; font-weight: 700; margin-top: 26px; }
+.stat .cap { margin-top: 22px; }
 
+/* ---------- 3 solution */
+.sol { display: grid; grid-template-columns: 1fr 740px; gap: 110px; height: 100%; }
+.steps { list-style: none; counter-reset: step; display: grid; gap: 26px; margin-top: 34px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 60px 1fr; font-size: 31px; line-height: 1.32; }
+.steps li::before { content: counter(step); font-weight: 800; color: var(--pink); }
+.steps li b.neg { color: var(--neg); }
 .podium { display: flex; align-items: flex-end; gap: 14px; }
 .podium .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
 .podium .col.s0 { flex: 1.3; }
@@ -80,90 +91,102 @@ b { font-weight: 700; }
 .podium .s0 .block { background: var(--pink); }
 .podium .out .block { background: var(--s2); }
 .podium .out .who span { color: var(--neg); font-weight: 700; }
-.podium.small .who { font-size: 22px; margin-bottom: 10px; }
-.podium.small .block { border-radius: 16px 16px 0 0; }
 
-.rules { list-style: none; display: grid; gap: 20px; }
-.rules li { display: flex; align-items: center; gap: 24px; font-size: 32px; line-height: 1.2; }
-.rules li b { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--pinkbg); color: var(--pinkink); font-size: 30px; font-weight: 800; }
+/* ---------- 4 architecture */
+.arch { display: grid; grid-template-columns: 380px 1fr 470px; height: 100%; }
+.actors { display: grid; grid-template-rows: repeat(3, 1fr); gap: 22px; }
+.actor { background: var(--s1); border-radius: 26px; padding: 22px 30px; display: flex; flex-direction: column; justify-content: center; }
+.actor h3 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+.actor p { font-size: 24px; line-height: 1.32; color: var(--ink2); margin-top: 4px; }
+.wires { position: relative; }
+.wires svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wire-label { position: absolute; font-size: 22px; font-weight: 700; color: var(--ink2); background: var(--bg); padding: 2px 8px; white-space: nowrap; }
+.hook { position: absolute; inset: 0 70px 0 300px; border: 5px solid var(--ink); border-radius: 30px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+.hook h3 { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; }
+.hook .sub { font-size: 25px; color: var(--ink2); margin-top: -10px; }
+.sleeves { display: grid; gap: 12px; }
+.sleeve { border-radius: 16px; padding: 12px 18px; font-size: 27px; font-weight: 800; display: grid; gap: 2px; }
+.sleeve span { font-size: 21px; font-weight: 600; opacity: 0.85; }
+.sl-p { background: var(--s3); }
+.sl-c { background: var(--pinkbg); color: var(--pinkink); }
+.hook .owns { margin-top: auto; font-size: 25px; line-height: 1.32; font-weight: 700; }
+.pm { background: var(--ink); color: #fff; border-radius: 30px; padding: 30px 32px; display: flex; flex-direction: column; gap: 14px; }
+.pm h3 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.pm .cb { border-top: 1px solid rgb(255 255 255 / 0.2); padding-top: 12px; }
+.pm code { font-size: 24px; color: #f7b5d3; }
+.pm p { font-size: 22px; line-height: 1.28; color: rgb(255 255 255 / 0.78); margin-top: 3px; }
 
-.steps { list-style: none; counter-reset: step; display: grid; gap: 22px; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 64px 1fr; font-size: 30px; line-height: 1.3; }
-.steps li::before { content: counter(step); font-weight: 800; color: var(--pink); }
-
-.shot { overflow: hidden; border-radius: 28px; background: var(--s1); }
-.shot img { display: block; }
-
-.moves { display: grid; grid-template-columns: repeat(22, 28px); gap: 9px; }
-.moves i { display: block; width: 28px; height: 28px; border-radius: 6px; }
-.moves i.reckless { background: var(--ink2); }
-.moves i.steady { background: var(--ink); }
-.moves i.refused { border: 4px solid var(--neg); border-radius: 50%; }
-.key { display: flex; flex-wrap: wrap; gap: 14px 34px; font-size: 24px; }
-.key span { display: inline-flex; align-items: center; gap: 12px; }
-.key i { display: inline-block; width: 24px; height: 24px; border-radius: 5px; }
-
+/* ---------- 5 settlement */
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+.fstep { background: var(--s1); border-radius: 26px; padding: 22px 24px 24px; position: relative; }
+.fstep .n { font-size: 24px; font-weight: 800; color: var(--pink); }
+.fstep h3 { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
+.fstep p { font-size: 23px; line-height: 1.32; color: var(--ink2); margin-top: 8px; }
+.fstep:not(:last-child)::after { content: ""; position: absolute; right: -18px; top: 50%; width: 14px; height: 14px; border-top: 5px solid var(--ink); border-right: 5px solid var(--ink); transform: translateY(-50%) rotate(45deg); }
+.rec-cap { margin-top: 30px; font-size: 26px; line-height: 1.35; color: var(--ink2); }
+.rec-cap b { color: var(--ink); }
+.records { position: relative; height: 250px; margin-top: 50px; }
 .records svg { position: absolute; inset: 0; }
 .records .axis { position: absolute; left: 0; transform: translateY(-130%); font-size: 22px; font-weight: 700; color: var(--ink2); }
 .records .axis.cut { color: var(--neg); }
 .records .end { position: absolute; transform: translateY(-50%); font-size: 24px; white-space: nowrap; }
 .records .end span { font-weight: 500; }
 
-.results { border-collapse: separate; border-spacing: 0 8px; font-size: 28px; }
-.results th, .results td { padding: 14px 26px; text-align: right; white-space: nowrap; }
-.results thead th { padding-top: 0; padding-bottom: 0; font-size: 22px; font-weight: 600; color: var(--ink2); }
-.results tbody th { text-align: left; font-weight: 600; }
-.results tbody th span { font-weight: 400; color: var(--ink2); }
-.results tbody tr > * { background: var(--s1); }
-.results tbody tr > :first-child { border-radius: 18px 0 0 18px; }
-.results tbody tr > :last-child { border-radius: 0 18px 18px 0; }
-.results tbody tr.vault > * { background: var(--pinkbg); }
-.results tbody tr.vault th, .results tbody tr.vault td:nth-child(2) { font-weight: 800; }
-.results .neg { color: var(--neg); }
+/* ---------- 6 comparison */
+.cmp { width: 100%; border-collapse: collapse; font-size: 33px; }
+.cmp th { text-align: left; font-size: 26px; font-weight: 800; color: var(--ink2); padding: 0 24px 16px 0; }
+.cmp th.us { color: var(--pink); }
+.cmp td { padding: 21px 24px 21px 0; border-top: 2px solid var(--s3); line-height: 1.25; vertical-align: top; }
+.cmp td:first-child { font-weight: 700; width: 470px; }
+.cmp td:nth-child(2) { color: var(--ink2); width: 560px; }
+.cmp td:nth-child(3) { font-weight: 800; }
 
-.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; border-radius: 28px; overflow: hidden; }
-.strip > div { display: flex; flex-direction: column; padding: 30px 28px 32px; }
-.strip .eta { font-size: 30px; font-weight: 800; }
-.strip .eta span { display: block; margin-top: 4px; font-size: 20px; font-weight: 600; }
-.strip .mini { position: relative; height: 130px; margin-top: auto; }
-.strip .mini svg { position: absolute; inset: 0; }
-.strip .k { margin-top: 22px; font-size: 22px; }
-.strip .v { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; }
-.strip .p { margin-top: 8px; font-size: 24px; }
-/* Six exposures, each a step darker, all from the app's tokens (#fbdceb and #c9116c are its pink hover states). */
-.strip .x0 { background: var(--pinkbg); }
-.strip .x1 { background: #fbdceb; }
-.strip .x2 { background: var(--pink); color: #fff; }
-.strip .x3 { background: #c9116c; color: #fff; }
-.strip .x4 { background: var(--pinkink); color: #fff; }
-.strip .x5 { background: var(--ink); color: #fff; }
+/* ---------- 7 evidence */
+.ev { display: grid; grid-template-columns: 560px 1fr; gap: 64px; height: 100%; }
+.ev .figs { display: grid; gap: 34px; align-content: start; }
+.ev .figs p.num { font-size: 104px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin: 0; }
+.ev .figs p.num small { font-size: 36px; letter-spacing: -0.02em; color: var(--ink2); font-weight: 700; }
+.ev .figs p { font-size: 28px; line-height: 1.32; color: var(--ink2); margin-top: 8px; }
+.ev .figs p b { color: var(--ink); }
+.protect svg { width: 100%; height: auto; }
 
-.code { border-radius: 28px; background: var(--s1); padding: 36px 40px; }
-.code pre { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 23px; line-height: 1.6; white-space: pre; }
-.code pre .c { color: var(--ink2); }
+/* ---------- 8 build */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.card { background: var(--s1); border-radius: 30px; padding: 34px 36px 38px; }
+.card h3 { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; }
+.card ul { list-style: none; margin-top: 16px; display: grid; gap: 12px; }
+.card li { font-size: 27px; line-height: 1.32; color: var(--ink2); padding-left: 26px; position: relative; }
+.card li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 10px; height: 10px; border-radius: 3px; background: var(--pink); }
+.card li b { color: var(--ink); }
+.limit { margin-top: 28px; border-radius: 26px; padding: 24px 34px; background: #fff7e6; font-size: 27px; line-height: 1.4; }
+.limit b { color: #8a5a00; }
 
-.checks { list-style: none; display: grid; gap: 26px; }
-.checks li { font-size: 28px; line-height: 1.35; }
+/* ---------- 9 close */
+.close .brand { left: 96px; top: 92px; }
+.close h1 { left: 96px; top: 250px; }
+.links { left: 96px; top: 600px; display: grid; gap: 20px; }
+.links div { display: grid; grid-template-columns: 330px auto; font-size: 38px; align-items: baseline; }
+.links span { font-size: 28px; color: var(--ink2); font-weight: 600; }
+.links a { font-weight: 800; letter-spacing: -0.01em; }
+.close .meta { right: 96px; top: 104px; font-size: 26px; color: var(--ink2); text-align: right; }
 
-.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
-.cols h3 { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 22px; }
-.cols ul { list-style: none; display: grid; gap: 18px; }
-.cols li { font-size: 26px; line-height: 1.4; }
-.cols .real h3 { color: var(--ink); }
-.cols .model h3 { color: var(--pinkink); }
-.cols .absent h3 { color: var(--ink2); }
+/* ---------- presenting on screen */
+@media screen {
+  body.present { overflow: hidden; background: #0d0d10; }
+  body.present .slide { position: fixed; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%) scale(var(--k)); display: none; }
+  body.present .slide.on { display: block; }
+  body.present.idle { cursor: none; }
+}
+@media print { body { background: none; } .slide { display: block !important; position: relative !important; transform: none !important; margin: 0 !important; left: auto !important; top: auto !important; } }
 </style>
 </head>
 <body>
 
-<!-- 1. Cover: the month at full width (the locked first viewport). -->
+<!-- 1. The month: what Podium is, and a real month of mainnet prices through it. -->
 <section class="slide">
   <h1 class="abs" style="left:96px;top:76px">A real month,<br>through the real hook.</h1>
   <p class="lead abs" style="left:96px;top:357px;width:1100px">Podium is a Uniswap v4 hook that lets curators compete for one vault’s capital. Here are 47,256 real mainnet ETH/USDC swaps through it.</p>
-  <div class="brand abs" style="right:96px;top:88px">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#e0157a"/><path d="M9 33V19.5A1.5 1.5 0 0 1 10.5 18H18V10.5A1.5 1.5 0 0 1 19.5 9H28.5A1.5 1.5 0 0 1 30 10.5V24H37.5A1.5 1.5 0 0 1 39 25.5V33A3 3 0 0 1 36 36H12A3 3 0 0 1 9 33Z" fill="#fff"/></svg>
-    podium
-  </div>
+  <div class="brand abs" style="right:96px;top:88px"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#e0157a"/><path d="M9 33V19.5A1.5 1.5 0 0 1 10.5 18H18V10.5A1.5 1.5 0 0 1 19.5 9H28.5A1.5 1.5 0 0 1 30 10.5V24H37.5A1.5 1.5 0 0 1 39 25.5V33A3 3 0 0 1 36 36H12A3 3 0 0 1 9 33Z" fill="#fff"/></svg>podium</div>
   <p class="cap abs" style="right:96px;top:168px;text-align:right">UHI11 hookathon, Active Management &amp; Curation</p>
   <a class="pill abs" style="right:96px;top:226px" href="https://vedanshshuklaa.github.io/Podium/">Open the live app</a>
   <div class="tag abs" data-pin="1792155803" data-tone="neg" style="left:176px;top:512px;color:var(--neg)"><span class="ring"></span><span>Oct 16: a move refused<small>20 ticks wide; the mandate needs 60</small></span></div>
@@ -173,245 +196,238 @@ b { font-weight: 700; }
   <div class="tag abs" style="right:96px;top:996px">Nov 14, $1,851: vault −13.30%, passive −10.74%</div>
 </section>
 
-<!-- 2. Before the tape: how liquidity is managed today. -->
+<!-- 2. The problem. -->
 <section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1240px">Liquidity managers are picked on trust.</h2>
-  <p class="lead abs" style="left:96px;top:300px;width:800px">A depositor picks a manager by reputation and cannot check the record first. Managers wrap Uniswap from outside, and nothing standard says how one is paid or fired.</p>
-  <p class="abs" style="left:96px;top:520px;width:800px">And most liquidity is barely managed. Real LPs in this pool chose these range widths:</p>
-  <dl class="widths abs" style="left:96px;top:620px;width:800px">
-    <dt>60<span>10th percentile</span></dt><dd style="width:9px"></dd>
-    <dt>1,220<span>median</span></dt><dd style="width:155px"></dd>
-    <dt>5,110<span>90th percentile</span></dt><dd style="width:650px"></dd>
-  </dl>
-  <p class="cap abs" style="left:96px;top:858px;width:800px">Width in ticks, over 232 additions.</p>
-  <div class="abs" style="left:1012px;top:300px;width:812px">
-    <div class="dots" data-n="377" data-on="7"></div>
-    <p class="abs" style="top:400px;width:812px;font-size:26px">In 30 days, 377 liquidity transactions. Only the <b>7 dark dots</b> removed and re-added liquidity in one transaction.</p>
-    <p class="cap abs" style="top:490px;width:812px">Mainnet ETH/USDC 0.05% v4 pool, Oct 15 to Nov 14. A rebalance split across two transactions is not counted.</p>
+  <div class="frame">
+    <p class="eyebrow">The problem</p>
+    <h2>Picking a liquidity manager is a blind bet.</h2>
+    <div class="body two">
+      <div class="points">
+        <p><b>You choose by reputation.</b> The record only shows after your money is in.</p>
+        <p><b>One manager per vault,</b> wrapped around Uniswap from the outside. Nothing standard says how a manager is paid or fired.</p>
+        <p><b>So people pick brands.</b> In on-chain lending, 97 curators manage $9.1B and the three largest hold 75% of it.<span class="src">Castle Labs, from DefiLlama data of 1 Dec 2026</span></p>
+      </div>
+      <div class="stat">
+        <div class="big">1 in 5</div>
+        <p class="what">months, a manager picked blind ended more than 10 points behind doing nothing.</p>
+        <p class="cap">37 of 168: our three scripted managers, a month at a time, on real prices in three markets. Doing nothing is a plain full-range LP in the same pool.</p>
+      </div>
+    </div>
   </div>
   <div class="tape" data-at="1792068360" data-label="Oct 15, 12:46 UTC: the first swap"></div>
 </section>
 
-<!-- 3. The vault opens. -->
+<!-- 3. The solution, with the capital podium as it starts the month. -->
 <section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:820px">One vault, four sleeves, one share.</h2>
-  <p class="lead abs" style="left:96px;top:300px;width:800px">A deposit buys a slice of every sleeve in the vault’s own mix, with no price input. A withdrawal pays a slice of every sleeve in both tokens, at any time. No curator can block it.</p>
-  <p class="abs" style="left:96px;top:525px;width:800px"><b>Passive</b> holds the full range and nobody controls it. It is the benchmark every curator is scored against.</p>
-  <p class="abs" style="left:96px;top:640px;width:800px"><b>Three curators</b> run one range each. Here they are scripted bots that read only on-chain state, at real LPs’ widths: Steady and Set and forget at 1,220 ticks, Reckless at 60.</p>
-  <p class="cap abs" style="left:96px;top:800px;width:800px">The hook owns every position in its pool. Adding liquidity directly and donating both revert.</p>
-  <div class="podium abs" data-epoch="0" data-scale="1000" style="left:1000px;top:120px;width:824px;height:780px"></div>
+  <div class="frame">
+    <p class="eyebrow">The solution</p>
+    <div class="body sol" style="margin-top:0">
+      <div>
+        <h2>One vault, several managers, one benchmark.</h2>
+        <ol class="steps">
+          <li><span>Depositors hold <b>one share token,</b> never pick a manager, and can leave in kind at any time.</span></li>
+          <li><span>Each curator stakes shares and runs <b>one price range,</b> inside a mandate the hook enforces.</span></li>
+          <li><span>Every epoch the hook scores each slice against a <b>passive slice nobody controls,</b> and moves capital toward whoever earned more.</span></li>
+          <li><span><b class="neg">10% behind passive: fired,</b> half the stake burned.</span></li>
+        </ol>
+      </div>
+      <div class="podium" data-epoch="0" data-scale="900" style="height:780px;margin-top:-30px"></div>
+    </div>
+  </div>
   <div class="tape" data-at="1792068360" data-label="Oct 15, 12:46 UTC: starting weights"></div>
 </section>
 
-<!-- 4. The first move, and the mandate it must keep. -->
+<!-- 4. The architecture: what the hook owns and which v4 callbacks it takes. -->
 <section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:860px">Curators move one range, inside five rules.</h2>
-  <ol class="rules abs" style="left:96px;top:316px;width:840px">
-    <li><b>1</b>Ticks aligned to the pool’s spacing</li>
-    <li><b>2</b>At least 60 ticks wide</li>
-    <li><b>3</b>Centred within 1,000 ticks of the TWAP</li>
-    <li><b>4</b>At most 1,500 ticks of shift in an epoch</li>
-    <li><b>5</b>An hour since the curator’s last move</li>
-  </ol>
-  <p class="abs" style="left:96px;top:740px;width:820px">Break one and <code>setRange</code> reverts with <code>MandateViolation(code)</code>. A move never swaps: the position goes idle and the largest liquidity that fits comes back.</p>
-  <figure class="abs" style="left:1000px;top:120px;width:824px">
-    <div class="shot" style="height:520px"><img src="shots/mandate-refused.png" alt="The Curate page: five mandate checks, two failing, and the hook's refusal" style="width:1652px;margin-top:-389px"></div>
-    <figcaption class="cap" style="margin-top:20px">The Curate page in the live app checks all five before you send; the hook enforces them either way. The Sepolia demo runs a compressed clock (2-minute epochs, 30 seconds between moves), so it shows 30 s where the rule is an hour.</figcaption>
-  </figure>
-  <div class="tape" data-at="1792083875" data-label="Oct 15, 17:04 UTC: the first move"></div>
-</section>
-
-<!-- 5. A move refused, and every move of the month. -->
-<section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:820px">The hook said no, 21 times.</h2>
-  <p class="lead abs" style="left:96px;top:300px;width:800px">At 13:03 Reckless asked for a range 20 ticks wide. Rule 2 needs 60, so the call reverted with <code>MandateViolation(2)</code>. Seventeen minutes later it asked for 60 and got it.</p>
-  <p class="abs" style="left:96px;top:560px;width:800px">Every refusal in the month was a deliberate test of the rules: 11 ranges too narrow, 10 centred too far from the TWAP.</p>
-  <div class="abs" style="left:1012px;top:300px;width:812px">
-    <div class="moves"></div>
-    <div class="key" style="margin-top:36px">
-      <span><i style="background:var(--ink2)"></i>Reckless, 198 accepted</span>
-      <span><i style="background:var(--ink)"></i>Steady, 23 accepted</span>
-      <span><i style="border:4px solid var(--neg);border-radius:50%"></i>21 refused</span>
+  <div class="frame">
+    <p class="eyebrow">How it works</p>
+    <h2>The hook owns every position in its pool.</h2>
+    <div class="body arch">
+      <div class="actors">
+        <div class="actor"><h3>Depositors</h3><p>hold one share of every slice</p></div>
+        <div class="actor"><h3>Curators</h3><p>stake shares, run one range each</p></div>
+        <div class="actor"><h3>Anyone</h3><p>a keeper, a depositor, a bot</p></div>
+      </div>
+      <div class="wires">
+        <svg viewBox="0 0 870 560" preserveAspectRatio="none" aria-hidden="true">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#131318"/></marker></defs>
+          <line x1="0" y1="85" x2="290" y2="85" stroke="#131318" stroke-width="4" marker-end="url(#ah)"/>
+          <line x1="0" y1="280" x2="290" y2="280" stroke="#131318" stroke-width="4" marker-end="url(#ah)"/>
+          <line x1="0" y1="475" x2="290" y2="475" stroke="#131318" stroke-width="4" marker-end="url(#ah)"/>
+          <line x1="805" y1="280" x2="870" y2="280" stroke="#131318" stroke-width="4" marker-end="url(#ah)"/>
+        </svg>
+        <span class="wire-label" style="left:14px;top:34px">deposit · withdraw in kind</span>
+        <span class="wire-label" style="left:14px;top:219px">setRange · else reverts</span>
+        <span class="wire-label" style="left:14px;top:403px">settle(), every 4 h</span>
+        <div class="hook">
+          <h3>PodiumHook</h3>
+          <p class="sub">one vault, one pool</p>
+          <div class="sleeves">
+            <div class="sleeve sl-p">Passive<span>full range, nobody controls it</span></div>
+            <div class="sleeve sl-c">Curator sleeves 1 to 5<span>one price range each</span></div>
+          </div>
+          <p class="owns">Moves tokens between sleeves itself, in kind, never through a swap.</p>
+        </div>
+      </div>
+      <div class="pm">
+        <h3>Uniswap v4 PoolManager callbacks</h3>
+        <div class="cb"><code>afterInitialize</code><p>binds the pool to the hook</p></div>
+        <div class="cb"><code>beforeAddLiquidity</code><p>reverts: only the hook adds liquidity</p></div>
+        <div class="cb"><code>afterSwap</code><p>keeps the hook's own price average</p></div>
+        <div class="cb"><code>beforeDonate</code><p>reverts: a donation could buy a score</p></div>
+      </div>
     </div>
-    <p class="cap" style="margin-top:18px">All 242 moves of the month, in order. Set and forget never moved.</p>
   </div>
   <div class="tape" data-at="1792155803" data-tone="neg" data-label="Oct 16, 13:03 UTC: a move refused"></div>
 </section>
 
-<!-- 6. Settlement. -->
+<!-- 5. The settlement, and what it did to the curators' records. -->
 <section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1000px">Every four hours, anyone can settle.</h2>
-  <ol class="steps abs" style="left:96px;top:316px;width:900px">
-    <li>Collect each sleeve’s fees.</li>
-    <li>Value every sleeve: its token amounts at spot, priced at a 30-minute TWAP.</li>
-    <li>Score each curator: its log return minus passive’s.</li>
-    <li>Re-weight with Hedge. Passive keeps at least 20%, a curator gets at most 50%.</li>
-    <li>Move tokens between sleeves, in kind. Nothing is swapped.</li>
-  </ol>
-  <p class="cap abs" style="left:96px;top:790px;width:900px">179 settlements this month, median gas 421,473 (about $0.06). Settlement is refused while spot is more than 150 ticks from the TWAP.</p>
-  <div class="podium abs" data-epoch="6" data-scale="1000" style="left:1100px;top:120px;width:724px;height:780px"></div>
-  <div class="tape" data-at="1792169579" data-label="Oct 16, 16:52 UTC: epoch 6 settles"></div>
-</section>
-
-<!-- 7. Curators ahead, capital slow. -->
-<section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1300px">Curators led passive for three weeks.</h2>
-  <p class="lead abs" style="left:96px;top:300px;width:1080px">By Nov 5, Steady was 2.24% ahead and Set and forget 2.27%. Capital still moved slowly: a curator’s weight against passive grows with <code>exp(2.48 × score)</code>, so Steady only went from 14.3% to 15.3%.</p>
-  <p class="cap abs" style="left:1296px;top:308px;width:528px">Slow on purpose. The rule’s worst-case regret bound over the run is 1.1108 (log); this run measured 0.0290.</p>
-  <div class="records abs" data-until="1793881067" style="left:96px;top:500px;width:1728px;height:370px"></div>
-  <div class="tape" data-at="1793881067" data-label="Nov 5, 12:17 UTC: curators ahead"></div>
-</section>
-
-<!-- 8. The demotion. -->
-<section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1320px">A curator 10% behind passive is fired by the pool.</h2>
-  <p class="lead abs" style="left:96px;top:300px;width:780px">In four hours ETH fell from $2,417 to $2,249, and Reckless’s record went from −8.43% to −11.63%. At the 16:18 settlement the hook demoted it.</p>
-  <p class="abs" style="left:96px;top:480px;width:780px">Half its stake and all its unvested fees were burned, which raises every other holder’s share price. Its capital went back to the others, in kind.</p>
-  <div class="abs" style="left:980px;top:330px;width:400px">
-    <p style="font-size:26px;font-weight:700">Before, 12:17</p>
-    <div class="podium small" data-epoch="124" data-scale="700" style="margin-top:20px;height:520px"></div>
-  </div>
-  <div class="abs" style="left:1424px;top:330px;width:400px">
-    <p style="font-size:26px;font-weight:700">After, 16:18</p>
-    <div class="podium small" data-epoch="125" data-scale="700" style="margin-top:20px;height:520px"></div>
+  <div class="frame">
+    <p class="eyebrow">Every epoch</p>
+    <h2>Every four hours, anyone can call <code>settle()</code>.</h2>
+    <div class="body">
+      <div class="flow">
+        <div class="fstep"><p class="n">1</p><h3>Collect</h3><p>the fees every sleeve earned</p></div>
+        <div class="fstep"><p class="n">2</p><h3>Value</h3><p>each sleeve at a 30-minute average price</p></div>
+        <div class="fstep"><p class="n">3</p><h3>Score</h3><p>each curator's log return minus passive's</p></div>
+        <div class="fstep"><p class="n">4</p><h3>Re-weight</h3><p>exponential weights; passive keeps 20%+</p></div>
+        <div class="fstep"><p class="n">5</p><h3>Move</h3><p>tokens between sleeves, in kind, no swap</p></div>
+      </div>
+      <p class="rec-cap"><b>Beat passive:</b> a 10% fee on gains above the high-water mark. <b style="color:var(--neg)">10% behind:</b> demoted, half the stake burned, no vote. The month's records, up to the firing:</p>
+      <div class="records" data-until="1793895527"></div>
+    </div>
   </div>
   <div class="tape" data-at="1793895527" data-tone="neg" data-label="Nov 5, 16:18 UTC: Reckless demoted"></div>
 </section>
 
-<!-- 9. The fall. -->
+<!-- 6. What is different. -->
 <section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1500px">Then ETH kept falling, and passive took the lead for good.</h2>
-  <p class="lead abs" style="left:96px;top:300px;width:1180px">Each curator holds a concentrated range, so as the price fell each held more ETH than passive did. From Nov 5 to Nov 10 ETH went from $2,417 to $2,112, and three weeks of lead were gone.</p>
-  <div class="records abs" data-until="1794288251" style="left:96px;top:500px;width:1728px;height:370px"></div>
+  <div class="frame">
+    <p class="eyebrow">What is different</p>
+    <h2>The record picks the manager, not you.</h2>
+    <div class="body">
+      <table class="cmp">
+        <thead><tr><th></th><th>A single-manager vault, usually</th><th class="us">Podium</th></tr></thead>
+        <tbody>
+          <tr><td>Who picks the manager</td><td>You, by reputation</td><td>The record, every epoch</td></tr>
+          <tr><td>Measured against</td><td>No standard benchmark</td><td>A passive slice in the same pool</td></tr>
+          <tr><td>Strategy limits</td><td>Set by the manager</td><td>A mandate the hook enforces</td></tr>
+          <tr><td>A manager who keeps losing</td><td>Stays until you notice</td><td>Fired at −10%, half the stake burned</td></tr>
+          <tr><td>Moving money to a better one</td><td>Withdraw, swap, deposit again</td><td>In kind inside the hook, no swap</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
   <div class="tape" data-at="1794288251" data-label="Nov 10, 05:24 UTC: passive leads"></div>
 </section>
 
-<!-- 10. The result, as it came out. -->
+<!-- 7. The evidence: 56 months, one manager picked blind against the vault. -->
 <section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1400px">Every curator trailed passive. So did the vault.</h2>
-  <table class="results abs" style="left:72px;top:290px">
-    <thead><tr><th></th><th>Return</th><th>Record against passive</th><th>Final weight</th></tr></thead>
-    <tbody>
-      <tr class="vault"><th>The vault <span>(what a depositor got)</span></th><td>−13.30%</td><td></td><td></td></tr>
-      <tr><th>Passive sleeve</th><td>−10.74%</td><td>0</td><td>69.5%</td></tr>
-      <tr><th>Full-range LP on its own</th><td>−11.57%</td><td></td><td></td></tr>
-      <tr><th>Steady <span>wide and patient</span></th><td>−15.70%</td><td>−5.72%</td><td>15.1%</td></tr>
-      <tr><th>Set and forget <span>the typical LP</span></th><td>−15.07%</td><td>−4.97%</td><td>15.4%</td></tr>
-      <tr><th>Reckless <span>narrow and chasing</span></th><td>−14.12%</td><td>−11.63%</td><td class="neg">Demoted</td></tr>
-    </tbody>
-  </table>
-  <p class="cap abs" style="left:96px;top:830px;width:1040px">Curator returns are each sleeve on its own since it was funded. Run full, tape rows 0 to 47,255.</p>
-  <p class="abs" style="left:1240px;top:304px;width:584px">Published as it came out. The mechanisms did their jobs: every out-of-mandate move refused, the reckless curator demoted and slashed, tokens conserved at every settlement, and depositors free to leave at every point.</p>
-  <p class="abs" style="left:1240px;top:594px;width:584px">The rule moved capital away from the curators, but slowly, so 30 to 43% of the vault stayed with them while ETH fell from $2,355 to $1,851.</p>
+  <div class="frame">
+    <p class="eyebrow">The evidence</p>
+    <h2>On real prices, the bad month disappears.</h2>
+    <div class="body ev">
+      <div class="figs">
+        <div><p class="num" style="color:var(--neg)">37 <small>of 168</small></p><p>months, <b>a manager picked blind</b> ended more than 10 points behind doing nothing</p></div>
+        <div><p class="num" style="color:var(--pink)">0 <small>of 56</small></p><p>months for <b>the Podium vault</b></p></div>
+        <p class="cap" style="font-size:24px">1.5 million real mainnet swaps through the hook's own bytecode, in three markets. On average the vault did not beat doing nothing: it removes the cost of a bad pick.</p>
+      </div>
+      <div class="protect" data-rows="2"></div>
+    </div>
+  </div>
   <div class="tape" data-at="1794663959" data-label="Nov 14, 13:45 UTC: the last settlement"></div>
 </section>
 
-<!-- 11. The test strip: the same month at six learning rates. -->
+<!-- 8. The build. -->
 <section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1500px">A faster learning rate would not have saved this month.</h2>
-  <div class="strip abs" style="left:96px;top:290px;width:1728px;height:440px">
-    <div class="x0"><p class="eta">Rate × 0</p><div class="mini" data-eta="0"></div><p class="k">Vault</p><p class="v">−13.18%</p><p class="p">Passive −10.44%</p></div>
-    <div class="x1"><p class="eta">× 0.5</p><div class="mini" data-eta="0.5"></div><p class="k">Vault</p><p class="v">−13.23%</p><p class="p">Passive −10.55%</p></div>
-    <div class="x2"><p class="eta">× 1<span>the frozen setting</span></p><div class="mini" data-eta="1" data-dark="1"></div><p class="k">Vault</p><p class="v">−13.30%</p><p class="p">Passive −10.74%</p></div>
-    <div class="x3"><p class="eta">× 2</p><div class="mini" data-eta="2" data-dark="1"></div><p class="k">Vault</p><p class="v">−13.39%</p><p class="p">Passive −11.13%</p></div>
-    <div class="x4"><p class="eta">× 4</p><div class="mini" data-eta="4" data-dark="1"></div><p class="k">Vault</p><p class="v">−13.56%</p><p class="p">Passive −11.88%</p></div>
-    <div class="x5"><p class="eta">× 8</p><div class="mini" data-eta="8" data-dark="1"></div><p class="k">Vault</p><p class="v">−13.98%</p><p class="p">Passive −12.84%</p></div>
+  <div class="frame">
+    <p class="eyebrow">Built</p>
+    <h2>Live, verified, and open about its limit.</h2>
+    <div class="body">
+      <div class="cards3">
+        <div class="card"><h3>Live</h3><ul>
+          <li>On <b>Unichain Sepolia</b>, 12 contracts with verified source</li>
+          <li>Deposits and curator slots open to anyone</li>
+          <li>A keeper replays this tape: an epoch every 2 minutes</li>
+        </ul></div>
+        <div class="card"><h3>Verified</h3><ul>
+          <li><b>184 tests:</b> unit, hook, invariant, replay</li>
+          <li><b>45 of 45</b> planted bugs caught</li>
+          <li>Every weight matches a 60-digit model; a script recomputes every live settlement</li>
+        </ul></div>
+        <div class="card"><h3>A truer scoreboard</h3><ul>
+          <li><b>PodiumSkill,</b> read-only, takes price luck out of each record</li>
+          <li>It named the truly best of five managers in <b>44 of 56</b> months</li>
+          <li>Fee income, what dashboards show: <b>6</b></li>
+        </ul></div>
+      </div>
+      <p class="limit"><b>Known limit, disclosed.</b> A curator who also trades can take about 4% of the vault in an epoch from its own slice before it is fired. A test reproduces it, and the fix is written up in SECURITY.md.</p>
+    </div>
   </div>
-  <p class="abs" style="left:96px;top:768px;width:1060px">The same tape at six learning rates, each cell the whole month: the vault (thick line) against the passive sleeve (thin). All three curators lost together, so moving capital faster could not rescue the vault.</p>
-  <p class="cap abs" style="left:1240px;top:772px;width:584px">Parameters were frozen before the holdout, headline and fresh runs. Out of sample, on five fresh days fetched after the freeze, two of three curators beat passive. The vault still trailed, −1.87% against −1.51%.</p>
-  <div class="tape" data-at="1794672000" data-label="Nov 14: the month, replayed six times"></div>
-</section>
-
-<!-- 12. The checks. -->
-<section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1300px">Don’t take the chart’s word for it.</h2>
-  <ul class="checks abs" style="left:96px;top:300px;width:860px">
-    <li><b>Weights</b> on chain match a 60-digit reimplementation of the rule at every settlement, within 1e-9.</li>
-    <li><b>Passive</b> matches an independent model every epoch, within 1e-6.</li>
-    <li><b>Conservation:</b> settlement changes each token’s total by at most a few raw units.</li>
-    <li><b>Fee growth</b> after the whole tape matches the closed form.</li>
-    <li><b>Skill,</b> a read-only contract: in 44 of 56 months it names the truly best of five managers. Fee income does in 6.</li>
-    <li><b>184 tests</b>, invariants I1 to I12, a deep run of 512 × 300. Planting bugs found 7 gaps in the tests; now all 45 are caught.</li>
-  </ul>
-  <div class="code abs" style="left:1040px;top:300px;width:784px">
-<pre>git clone --recurse-submodules \
-  https://github.com/VedanshShuklaa/Podium
-cd Podium
-forge test
-make replay RUN=full    <span class="c"># about 30 s</span>
-make reference RUN=full
-make report RUN=full</pre>
-  </div>
-  <p class="cap abs" style="left:1040px;top:690px;width:784px">Offline, from committed files. The tape’s checksums are pinned, and a second RPC operator matched every swap.</p>
   <div class="tape" data-at="1794672000" data-label="Nov 14: every figure reproducible"></div>
 </section>
 
-<!-- 13. The 20 months before. Figures come from window.STUDY. -->
-<section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1500px">Then we ran the 20 months before.</h2>
-  <p class="lead abs" style="left:96px;top:300px;width:530px"><span data-study="swaps" data-as="millions"></span> million more real swaps, in 20 windows of 30 days, through the same frozen hook. The plan was written down before the first run.</p>
-  <ul class="checks abs" style="left:96px;top:540px;width:530px">
-    <li>The vault beat the average curator in <b><span data-study="vs_average.wins"></span> of 20</b>, and in <span data-study="vs_average_without_reckless.wins"></span> without the reckless one.</li>
-    <li>It beat a plain passive LP in <b><span data-study="vs_passive.wins"></span> of 20</b>, and was <span data-study="vs_passive.mean" data-as="points"></span> points behind on average.</li>
-    <li>On the same windows, a stake that covers the damage cuts that gap to <span data-study="follow.three-stake3.mean" data-as="points2"></span>, and a smaller start to <span data-study="follow.three-entry5.mean" data-as="points2"></span>.</li>
-  </ul>
-  <div class="studychart abs" style="left:700px;top:296px;width:1124px"></div>
-  <p class="cap abs" style="left:774px;top:872px;width:1040px">Points against a standalone full-range LP (the dark line). Pink: the vault. Hollow: the average of the three curators. Grey: best to worst curator.</p>
-  <div class="tape" data-at="1792068371" data-label="Oct 15: the 20 windows end where the tape begins"></div>
-</section>
-
-<!-- 14. What it protects you from. Figures come from window.PROTECT. -->
-<section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1640px">Picked blind, 1 month in 5 goes badly. In the vault, none of 56.</h2>
-  <p class="lead abs" style="left:96px;top:300px;width:530px">Each dot is one month in one of three markets: how far it ended from a plain position that nobody manages.</p>
-  <ul class="checks abs" style="left:96px;top:500px;width:530px">
-    <li>Pick one of our three managers blind: <b><span data-study="counts.one_of_three.over_10" data-from="protect"></span> of <span data-study="counts.one_of_three.n" data-from="protect"></span></b> months end more than 10 points behind. Without the reckless one, <span data-study="counts.without_reckless.over_10" data-from="protect"></span> of <span data-study="counts.without_reckless.n" data-from="protect"></span>.</li>
-    <li>The Podium vault: <b><span data-study="counts.vault.over_10" data-from="protect"></span> of <span data-study="counts.vault.n" data-from="protect"></span></b>.</li>
-    <li>Not higher returns: the vault beat doing nothing in <span data-study="counts.vault.ahead" data-from="protect"></span> of <span data-study="counts.vault.n" data-from="protect"></span>.</li>
-  </ul>
-  <div class="protect abs" style="left:700px;top:276px;width:1124px"></div>
-  <p class="cap abs" style="left:720px;top:852px;width:1084px">Points against a standalone full-range LP in the same pool (the dark line). Pale dots: the deliberately reckless manager. The 5% setting was chosen on the 20 ETH/USDC months, then tested on 36 months of ETH/WBTC and WBTC/USDC.</p>
-  <div class="tape" data-at="1792068371" data-label="Oct 15: the same months, one manager at a time"></div>
-</section>
-
-<!-- 15. What is real. -->
-<section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:1300px">What is real, and what is not.</h2>
-  <div class="cols abs" style="left:96px;top:300px;width:1728px">
-    <div class="real"><h3>Real</h3><ul>
-      <li>The price and timestamp of all 47,256 swaps</li>
-      <li>The pool’s fee, tick spacing and decimals</li>
-      <li>The hook: the same bytecode that is tested</li>
-      <li>Mainnet base fees, for gas</li>
-    </ul></div>
-    <div class="model"><h3>Modelled</h3><ul>
-      <li>The curators: three scripted bots, their decisions code</li>
-      <li>The capital: a hypothetical 2,000 USDC vault</li>
-      <li>The tokens: mock mWETH and mUSDC</li>
-    </ul></div>
-    <div class="absent"><h3>Absent</h3><ul>
-      <li>Competing liquidity in the vault’s pool</li>
-      <li>Real users, TVL and partners</li>
-      <li>An audit</li>
-    </ul></div>
+<!-- 9. The close. -->
+<section class="slide close">
+  <div class="brand abs"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#e0157a"/><path d="M9 33V19.5A1.5 1.5 0 0 1 10.5 18H18V10.5A1.5 1.5 0 0 1 19.5 9H28.5A1.5 1.5 0 0 1 30 10.5V24H37.5A1.5 1.5 0 0 1 39 25.5V33A3 3 0 0 1 36 36H12A3 3 0 0 1 9 33Z" fill="#fff"/></svg>podium</div>
+  <p class="meta abs">UHI11 hookathon<br>Built solo</p>
+  <h1 class="abs">Curators race.<br>Capital follows proof.</h1>
+  <div class="links abs">
+    <div><span>Live app</span><a href="https://vedanshshuklaa.github.io/Podium/">vedanshshuklaa.github.io/Podium</a></div>
+    <div><span>Code, tests, data</span><a href="https://github.com/VedanshShuklaa/Podium">github.com/VedanshShuklaa/Podium</a></div>
   </div>
-  <p class="abs" style="left:96px;top:720px;width:1400px">Returns are those of a marginal LP, not at scale; three pools of one fee tier. There is no admin, no pause and no upgrade, so exits can never be blocked and a bug cannot be patched in place. Known hole: a curator who also trades can take from its own slice, about 4% of the vault in an epoch (SECURITY.md). Unaudited hackathon code.</p>
-  <div class="tape" data-at="1794672000" data-label="Nov 14: what the month can and cannot say"></div>
-</section>
-
-<!-- 16. Live. -->
-<section class="slide">
-  <h2 class="abs" style="left:96px;top:96px;width:760px">Live on Unichain Sepolia. Try it.</h2>
-  <p class="lead abs" style="left:96px;top:300px;width:720px">Deposit and withdraw, register a curator and run a sleeve inside the mandate, or replay the month. Epochs there are 120 seconds, and a keeper replays the tape so the board keeps moving.</p>
-  <a class="pill abs" style="left:96px;top:566px" href="https://vedanshshuklaa.github.io/Podium/">vedanshshuklaa.github.io/Podium</a>
-  <a class="pill quiet abs" style="left:96px;top:660px" href="https://github.com/VedanshShuklaa/Podium">github.com/VedanshShuklaa/Podium</a>
-  <p class="cap abs" style="left:96px;top:782px;width:720px">Two curator slots are still open on the live vault. Unaudited; the tokens are mock.</p>
-  <div class="shot abs" style="left:900px;top:120px;width:924px;height:601px"><img src="shots/vault.png" alt="The Vault page: the podium of sleeves against passive and the vault's capital weights" style="width:1461px;margin-left:-73px;margin-top:-85px"></div>
-  <p class="cap abs" style="left:900px;top:745px;width:924px">A fork of the live vault, where a keeper replays the tape on 2-minute epochs. Its standings are its own: here Set and forget leads passive, a test wallet has just joined as a curator, and Steady and Reckless have both been demoted.</p>
-  <div class="tape" data-at="1794672000" data-label="The tape, now replaying live"></div>
+  <div class="tape" data-at="1794672000" data-label="The tape, now replaying live on Unichain Sepolia"></div>
 </section>
 
 <script src="data.js"></script>
-<script src="deck.js"></script>
+<script>
+// Draw the figures once the fonts are in, while every slide is still laid out (deck.js measures the boxes), then
+// present one slide at a time. ?all keeps every slide stacked, as print does.
+document.fonts.ready.then(() => {
+  const s = document.createElement("script");
+  s.src = "deck.js";
+  s.onload = present;
+  document.body.appendChild(s);
+});
+
+function present() {
+  if (new URLSearchParams(location.search).has("all")) return;
+  const slides = [...document.querySelectorAll(".slide")];
+  document.body.classList.add("present");
+  const fit = () => document.documentElement.style.setProperty("--k", Math.min(innerWidth / 1920, innerHeight / 1080));
+  let i = 0;
+  const show = (n) => {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, j) => el.classList.toggle("on", j === i));
+    history.replaceState(null, "", "#" + (i + 1));
+  };
+  const fromHash = () => show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+  addEventListener("resize", fit);
+  addEventListener("hashchange", fromHash);
+  fit();
+  fromHash();
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "f" || e.key === "F") {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen?.().catch(() => {});
+    }
+  });
+  addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    show(e.clientX < innerWidth / 3 ? i - 1 : i + 1);
+  });
+  let idle = 0;
+  addEventListener("mousemove", () => {
+    document.body.classList.remove("idle");
+    clearTimeout(idle);
+    idle = setTimeout(() => document.body.classList.add("idle"), 1500);
+  });
+}
+</script>
 </body>
 </html>

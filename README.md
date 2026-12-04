@@ -9,7 +9,8 @@ always leave in kind.
   and run a curator sleeve) plus the replay of real mainnet flow: pick any of 21 thirty-day windows and play it. Built by
   `.github/workflows/pages.yml` on every push to `main`, or run it locally: `cd frontend && pnpm install && pnpm dev`. Demo
   runbook: [`docs/demo.md`](docs/demo.md).
-- Video: _to be added by the owner._
+- Video: <https://www.youtube.com/watch?v=Q3IO9Jdt5Qc>, five minutes: the pitch, then a live demo on Unichain Sepolia
+  (a settlement, a deposit, the hook refusing an out-of-mandate range, a curator registering, the replay).
 - Deployments: [`DEPLOYMENTS.md`](DEPLOYMENTS.md). The source of all 12 contracts is verified on Sourcify and Blockscout.
 - Tools: `python3 scripts/podium.py verify` checks that the live contracts are this repository and recomputes the live
   settlements; `python3 scripts/podium.py explain` tells one settlement in words. Security notes: [`SECURITY.md`](SECURITY.md).
@@ -46,7 +47,7 @@ python3 scripts/podium.py try     # a manager of your own (examples/MyCurator.so
 | **Unique execution** | The hook owns every position and moves tokens between slices in kind, never by a swap. Real swaps run through the real bytecode, a separate 60-digit model recomputes every weight, and 45 of 45 planted bugs are caught. A read-only contract beside it names the truly best manager in 44 of 56 months, without an outside price | [`src/PodiumHook.sol`](src/PodiumHook.sol), [independent checks](#independent-checks-spec-105), [`test/mutation/results.md`](test/mutation/results.md), [`docs/skill.md`](docs/skill.md) |
 | **Impact** | Protection from picking a bad manager, measured on real prices in three markets, one known hole in it written down and reproduced, and what it takes to run this with real money | [The table below](#what-it-changes-for-a-depositor), [`SECURITY.md`](SECURITY.md), [`docs/mainnet.md`](docs/mainnet.md) |
 | **Functionality** | Live, the source of all 12 contracts verified, deposits, exits and curator slots open to anyone, and a tool that recomputes every live settlement | [`DEPLOYMENTS.md`](DEPLOYMENTS.md), [`docs/curate.md`](docs/curate.md), [`SECURITY.md`](SECURITY.md) |
-| **Pitch** | Video: _to be added by the owner._ A deck, and a guide for readers who are new to all of this | [`docs/podium-deck.pdf`](docs/podium-deck.pdf), [`docs/guide.html`](docs/guide.html) |
+| **Pitch** | A five-minute video (the pitch, then a live demo), a deck, and a guide for readers who are new to all of this | [Video](https://www.youtube.com/watch?v=Q3IO9Jdt5Qc), [`docs/podium-deck.pdf`](docs/podium-deck.pdf), [`docs/guide.html`](docs/guide.html) |
 
 ### What it changes for a depositor
 

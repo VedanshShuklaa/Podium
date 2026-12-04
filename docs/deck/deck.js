@@ -247,6 +247,7 @@
       { name: "The vault, live settings", dots: P.vault.map((g) => [g, "#e0157a"]), c: P.counts.vault },
       { name: "The vault, new managers start at 5%", dots: P.entry5.map((g) => [g, "#e0157a"]), c: P.counts.vault_entry5 },
     ];
+    rows.splice(Number(box.dataset.rows || rows.length)); // data-rows="2": the blind pick and the live vault only
     const lo = Math.floor(Math.min(...P.one.map((d) => d[0])) / 10) * 10;
     const hi = Math.ceil(Math.max(...P.one.map((d) => d[0])) / 10) * 10;
     const x = (p) => L + ((W - L - R) * (p - lo)) / (hi - lo);

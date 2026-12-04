@@ -102,9 +102,9 @@ The first reads on a fresh fork take 10–20 s while anvil fetches state; after 
 - Deposits take both tokens in the vault's current mix: type the mWETH amount and the mUSDC amount fills itself.
 - Shares from a deposit cannot leave the address in the same block. Wait one block (about a second) before a
   withdraw.
-- A new sleeve shows as **You** on the leaderboard. It starts at zero weight and is first scored at the next
-  settlement; its weight then grows only as its record against passive grows, so expect small numbers within a
-  five-minute video.
+- A new sleeve shows as **You** on the leaderboard at 0% weight and "Out of range" (its range holds no liquidity
+  yet) until the next settlement, which gives it a starting share (about 15% on the demo deployment). After that its
+  weight follows its record against passive.
 - The checklist on the Curate page refuses a bad range before anything is sent. **Ask the hook anyway** puts the same
   call to the contract as a free simulation (nothing is signed or sent) and shows the hook's own refusal, for
   example "Range refused: centred too far from the market price."
